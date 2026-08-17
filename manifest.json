@@ -3,8 +3,8 @@
   "short_name": "アニメLog",
   "start_url": "/animebacklog/",
   "display": "standalone",
-  "background_color": "#000000",
-  "theme_color": "#0a0a12",
+  "background_color": "#0c0e13",
+  "theme_color": "#0c0e13",
   "icons": [
     {
       "src": "icon-192.png",

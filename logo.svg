@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36" role="img" aria-labelledby="title">
+  <title id="title">Anime Backlog</title>
+  <path fill="#665bb8" d="M3 7h6v23H3z"/>
+  <path fill="#8b7cf6" d="M8 3h25v30H8z"/>
+  <path fill="#0c0e13" d="m15 10 11 7-11 7z"/>
+  <path fill="none" stroke="#0c0e13" stroke-width="2" stroke-linecap="square" d="M14 28h13"/>
+</svg>

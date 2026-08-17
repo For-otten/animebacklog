@@ -1,13 +1,14 @@
 // ── Anime Backlog Service Worker ──
-// v6: HTML sempre buscado da rede quando online (cache: no-store bypassa HTTP cache),
-//     mas salvo no SW cache para funcionar offline normalmente.
-const CACHE_NAME = 'anime-backlog-v6';
+// v39: categorias mobile ampliadas, centralizadas e responsivas à quantidade.
+//      O HTML continua network-first e disponível offline pelo cache da PWA.
+const CACHE_NAME = 'anime-backlog-v39';
 
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
   './manifest.json',
-  './logo.png'
+  './logo.svg',
+  './icon-192.png'
 ];
 
 // ── INSTALL ──
