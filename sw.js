@@ -1,7 +1,7 @@
 // ── Anime Backlog Service Worker ──
-// v86: status recebe um gradiente escuro com a cor semântica da lista.
+// v95: Plataformas sobem para a arte e títulos fecham a composição por baixo.
 //      O HTML continua network-first e disponível offline pelo cache da PWA.
-const CACHE_NAME = 'anime-backlog-v86';
+const CACHE_NAME = 'anime-backlog-v95';
 
 const ASSETS_TO_CACHE = [
   './',

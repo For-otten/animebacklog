@@ -8193,6 +8193,358 @@
         box-shadow: 0 12px 28px rgba(0, 0, 0, 0.4);
       }
     }
+
+    /* ── PANORAMA EDITORIAL DESKTOP V87 ─────────────────────────
+       Arte com mais presença, contexto em uma única faixa atmosférica e
+       controles organizados abaixo, sem reproduzir o card mobile em escala. */
+    @media (min-width: 901px) {
+      .anime-card:not(.status-assistir):not(.status-concluido) {
+        grid-template-rows: auto auto auto auto;
+        overflow: hidden;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 14px;
+        background: #11141a;
+      }
+
+      .anime-card:not(.status-assistir):not(.status-concluido) .card-cover,
+      .anime-card:not(.status-assistir):not(.status-concluido).art-landscape .card-cover,
+      .anime-card:not(.status-assistir):not(.status-concluido).art-ultrawide .card-cover,
+      .anime-card:not(.status-assistir):not(.status-concluido).art-peer-ratio .card-cover {
+        grid-row: 1;
+        height: auto !important;
+        aspect-ratio: 3.55 / 1 !important;
+        border-radius: 13px 13px 0 0;
+      }
+
+      .anime-card:not(.status-assistir):not(.status-concluido) .card-cover > img,
+      .anime-card:not(.status-assistir):not(.status-concluido).art-peer-ratio .card-cover > img {
+        object-fit: cover !important;
+        object-position: var(--cover-x, 50%) var(--cover-y, var(--cover-auto-y, 45%));
+      }
+
+      .anime-card:not(.status-assistir):not(.status-concluido).no-card-art .card-cover {
+        min-height: 112px;
+        aspect-ratio: 5.6 / 1 !important;
+      }
+
+      .anime-card:not(.status-assistir):not(.status-concluido) .card-heading {
+        grid-row: 1;
+        padding: 16px 17px;
+        justify-content: flex-end;
+      }
+
+      .anime-card:not(.status-assistir):not(.status-concluido) .card-title {
+        font-size: clamp(18px, 1.45vw, 22px);
+      }
+
+      .anime-card:not(.status-assistir):not(.status-concluido) .card-platform-icons {
+        position: absolute;
+        top: 11px;
+        right: 12px;
+        z-index: 14;
+        display: flex !important;
+        align-items: center;
+        flex-wrap: nowrap;
+        gap: 4px;
+        max-width: calc(100% - 24px);
+        padding: 4px 6px;
+        overflow: hidden;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 8px;
+        background: rgba(7, 9, 13, 0.74);
+        box-shadow: 0 8px 22px rgba(0, 0, 0, 0.26);
+        backdrop-filter: blur(12px);
+      }
+
+      .anime-card:not(.status-assistir):not(.status-concluido) .card-platform-icons .platform-icon {
+        width: 22px;
+        height: 22px;
+        min-width: 22px;
+        max-width: 22px;
+        padding: 3px;
+        border: 0;
+        border-radius: 4px;
+        background: transparent;
+        box-shadow: none;
+      }
+
+      .anime-card:not(.status-assistir):not(.status-concluido) .card-mobile-metadata {
+        position: relative;
+        isolation: isolate;
+        z-index: 3;
+        grid-column: 1;
+        grid-row: 2;
+        display: flex !important;
+        align-items: center;
+        width: 100%;
+        min-height: 48px;
+        margin: 0;
+        padding: 8px 15px;
+        gap: 10px;
+        overflow: hidden;
+        background: #151820;
+        opacity: 1 !important;
+        transform: none !important;
+        box-sizing: border-box;
+      }
+
+      .anime-card:not(.status-assistir):not(.status-concluido) .card-mobile-metadata:empty {
+        display: none !important;
+      }
+
+      .anime-card:not(.status-assistir):not(.status-concluido) .card-platforms-mobile {
+        display: none !important;
+      }
+
+      .anime-card:not(.status-assistir):not(.status-concluido) .card-mobile-metadata:not(:has(.card-genres-mobile)) {
+        display: none !important;
+      }
+
+      .anime-card:not(.status-assistir):not(.status-concluido) .card-mobile-metadata::before {
+        content: '';
+        position: absolute;
+        inset: -28px;
+        z-index: -2;
+        background-image: var(--card-cover-image);
+        background-position: center 76%;
+        background-size: cover;
+        filter: blur(22px) brightness(0.42) saturate(0.82);
+        opacity: 0.72;
+        transform: scale(1.16);
+        pointer-events: none;
+      }
+
+      .anime-card:not(.status-assistir):not(.status-concluido) .card-mobile-metadata::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        background: linear-gradient(90deg, rgba(10, 12, 17, 0.84), rgba(10, 12, 17, 0.62));
+        pointer-events: none;
+      }
+
+      .anime-card:not(.status-assistir):not(.status-concluido) .card-platforms-mobile,
+      .anime-card:not(.status-assistir):not(.status-concluido) .card-genres-mobile {
+        display: flex;
+        align-items: center;
+        flex-wrap: nowrap;
+        gap: 0;
+        margin: 0;
+        overflow: hidden;
+      }
+
+      .anime-card:not(.status-assistir):not(.status-concluido) .card-platforms-mobile + .card-genres-mobile {
+        padding-left: 10px;
+        border-left: 1px solid rgba(255, 255, 255, 0.16);
+      }
+
+      .anime-card:not(.status-assistir):not(.status-concluido) .card-platform-mobile,
+      .anime-card:not(.status-assistir):not(.status-concluido) .genre-tag-mobile,
+      .anime-card:not(.status-assistir):not(.status-concluido) .card-genres-mobile.genre-count-3 .genre-tag-mobile.has-genre-icon {
+        min-width: 0;
+        min-height: 24px;
+        padding: 4px 9px;
+        border: 0;
+        border-radius: 0;
+        background: transparent;
+        box-shadow: none;
+        color: rgba(255, 255, 255, 0.78);
+        font-size: 10px;
+        backdrop-filter: none;
+      }
+
+      .anime-card:not(.status-assistir):not(.status-concluido) .card-platform-mobile:first-child,
+      .anime-card:not(.status-assistir):not(.status-concluido) .genre-tag-mobile:first-child {
+        padding-left: 0;
+      }
+
+      .anime-card:not(.status-assistir):not(.status-concluido) .card-platform-mobile + .card-platform-mobile,
+      .anime-card:not(.status-assistir):not(.status-concluido) .genre-tag-mobile + .genre-tag-mobile {
+        border-left: 1px solid rgba(255, 255, 255, 0.14);
+      }
+
+      .anime-card.status-acompanhando { --status-accent: #9f95ff; --status-accent-rgb: 159, 149, 255; }
+      .anime-card.status-esperando { --status-accent: #e9bd67; --status-accent-rgb: 233, 189, 103; }
+      .anime-card.status-dropado { --status-accent: #ef7181; --status-accent-rgb: 239, 113, 129; }
+
+      .anime-card:not(.status-assistir):not(.status-concluido) .status-control {
+        grid-column: 1;
+        grid-row: 3;
+        width: 100%;
+        margin: 0;
+        padding: 7px 15px;
+        border-top: 1px solid rgba(255, 255, 255, 0.06);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+        background: linear-gradient(100deg,
+          rgba(var(--status-accent-rgb, 139, 145, 160), 0.14),
+          rgba(var(--status-accent-rgb, 139, 145, 160), 0.05) 52%,
+          #11141a 100%);
+        box-sizing: border-box;
+      }
+
+      .anime-card:not(.status-assistir):not(.status-concluido) .status-control-label {
+        display: inline;
+        min-width: 54px;
+        color: #7f8592;
+        font-size: 8px;
+        letter-spacing: 0.75px;
+        text-transform: uppercase;
+      }
+
+      .anime-card:not(.status-assistir):not(.status-concluido) .status-editor {
+        position: relative;
+        padding-left: 12px;
+      }
+
+      .anime-card:not(.status-assistir):not(.status-concluido) .status-editor::before {
+        content: '';
+        position: absolute;
+        top: 50%;
+        left: 0;
+        width: 2px;
+        height: 14px;
+        background: var(--status-accent, #8b91a0);
+        transform: translateY(-50%);
+      }
+
+      .anime-card:not(.status-assistir):not(.status-concluido) .status-value {
+        min-height: 30px;
+      }
+
+      .anime-card:not(.status-assistir):not(.status-concluido) .card-counters {
+        grid-row: 4;
+        margin: 0;
+        padding: 12px 14px 14px;
+      }
+
+      .anime-card:not(.status-assistir):not(.status-concluido) .card-counters.metric-count-1 {
+        grid-template-columns: minmax(220px, 250px);
+        justify-content: start;
+      }
+
+      .anime-card.status-assistir .card-mobile-metadata {
+        position: relative;
+        isolation: isolate;
+        display: flex;
+        align-items: center;
+        width: calc(100% + 30px);
+        min-height: 42px;
+        margin: 0 -15px;
+        padding: 7px 11px;
+        gap: 8px;
+        overflow: hidden;
+        background: #151820;
+        box-sizing: border-box;
+      }
+
+      .anime-card.status-assistir .card-mobile-metadata:empty {
+        display: none;
+      }
+
+      .anime-card.status-assistir .card-mobile-metadata::before {
+        content: '';
+        position: absolute;
+        inset: -24px;
+        z-index: -2;
+        background-image: var(--card-cover-image);
+        background-position: center 72%;
+        background-size: cover;
+        filter: blur(20px) brightness(0.4) saturate(0.78);
+        opacity: 0.68;
+        transform: scale(1.18);
+      }
+
+      .anime-card.status-assistir .card-mobile-metadata::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        background: rgba(10, 12, 17, 0.68);
+      }
+
+      .anime-card.status-assistir .card-platforms-mobile,
+      .anime-card.status-assistir .card-genres-mobile {
+        display: flex;
+        align-items: center;
+        flex-wrap: nowrap;
+        gap: 0;
+        margin: 0;
+        min-width: 0;
+        overflow: hidden;
+      }
+
+      /* No card vertical, as plataformas já estão identificadas sobre a capa.
+         Repeti-las na faixa estreita sacrifica os gêneros sem acrescentar contexto. */
+      .anime-card.status-assistir .card-platforms-mobile {
+        display: none;
+      }
+
+      .anime-card.status-assistir .card-mobile-metadata:not(:has(.card-genres-mobile)) {
+        display: none;
+      }
+
+      .anime-card.status-assistir .card-genres-mobile {
+        width: 100%;
+        justify-content: center;
+      }
+
+      .anime-card.status-assistir .card-platform-mobile,
+      .anime-card.status-assistir .genre-tag-mobile,
+      .anime-card.status-assistir .card-genres-mobile.genre-count-3 .genre-tag-mobile.has-genre-icon {
+        display: inline-flex;
+        align-items: center;
+        width: auto;
+        min-width: 0;
+        min-height: 24px;
+        padding: 4px 6px;
+        gap: 4px;
+        border: 0;
+        border-radius: 0;
+        background: transparent;
+        color: rgba(255, 255, 255, 0.76);
+        font-size: 8.5px;
+        white-space: nowrap;
+      }
+
+      .anime-card.status-assistir .genre-tag-mobile {
+        flex: 0 1 auto;
+        justify-content: center;
+      }
+
+      .anime-card.status-assistir .genre-tag-mobile .genre-label {
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .anime-card.status-assistir .genre-tag-mobile .genre-icon {
+        width: 11px;
+        height: 11px;
+        flex: 0 0 11px;
+      }
+
+      .anime-card.status-assistir .card-platform-mobile:first-child,
+      .anime-card.status-assistir .genre-tag-mobile:first-child {
+        padding-left: 0;
+      }
+
+      .anime-card.status-assistir .card-platform-mobile + .card-platform-mobile,
+      .anime-card.status-assistir .genre-tag-mobile + .genre-tag-mobile {
+        border-left: 1px solid rgba(255, 255, 255, 0.14);
+      }
+    }
+
+    /* Densidade de catálogo em telas amplas: aproximadamente três cards em
+       1366/1440 px e quatro em 1920 px, sem reduzir controles a miniaturas. */
+    @media (min-width: 1100px) {
+      #grid-acompanhando,
+      #grid-esperando,
+      #grid-dropado {
+        grid-template-columns: repeat(auto-fill, minmax(390px, 1fr));
+        gap: 20px;
+      }
+
+    }
   </style>
 </head>
 
@@ -9583,6 +9935,7 @@
       const fallbackImage = usesPosterCard
         ? (anime.posterImage && anime.image ? anime.image : '')
         : (anime.bannerImage && anime.image ? anime.image : '');
+      card.classList.add(cardImage ? 'has-card-art' : 'no-card-art');
       const coverHTML = cardImage
         ? `<img src="${escHtml(cardImage)}" data-src="${escHtml(cardImage)}" data-art-mode="${usesPosterCard ? 'poster' : 'hero'}"${fallbackImage ? ` data-fallback="${escHtml(fallbackImage)}"` : ''} alt="${escHtml(anime.title)}"
          onerror="if(this.dataset.fallback&&this.src!==this.dataset.fallback){this.dataset.artChecked='1';this.src=this.dataset.fallback;this.dataset.fallback='';return}this.style.display='none';this.nextElementSibling.style.display='flex'"
@@ -9677,9 +10030,10 @@
     <div class="card-body">
       <div class="card-heading">
         <div class="card-title">${escHtml(anime.title)}</div>
+        ${isBacklog ? `<div class="card-mobile-metadata">${platformsMobileHTML}${genresMobileHTML}</div>` : ''}
       </div>
       ${!isBacklog ? `<div class="card-counters metric-count-${metricCount}">${seasonRow}${episodeRow}${chapterRow}</div>` : ''}
-      <div class="card-mobile-metadata">${platformsMobileHTML}${genresMobileHTML}</div>
+      ${!isBacklog ? `<div class="card-mobile-metadata">${platformsMobileHTML}${genresMobileHTML}</div>` : ''}
       ${selectBlock}
     </div>`;
       return card;
