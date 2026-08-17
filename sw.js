@@ -1,7 +1,7 @@
 // ── Anime Backlog Service Worker ──
-// v39: categorias mobile ampliadas, centralizadas e responsivas à quantidade.
+// v56: ordem consistente de temporada e episódio em todas as composições.
 //      O HTML continua network-first e disponível offline pelo cache da PWA.
-const CACHE_NAME = 'anime-backlog-v39';
+const CACHE_NAME = 'anime-backlog-v56';
 
 const ASSETS_TO_CACHE = [
   './',

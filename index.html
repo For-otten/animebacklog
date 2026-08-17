@@ -5816,6 +5816,1952 @@
         margin-left: calc(50% - 50vw);
       }
     }
+
+    /* ── CABEÇALHO COMPACTO + STATUS COERENTE V40 ─────────────── */
+    .logo-mark {
+      display: block;
+      object-fit: cover;
+      border-radius: 9px;
+    }
+
+    .header-btns {
+      margin-left: auto;
+    }
+
+    .header-search {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      flex: 0 0 auto;
+      padding: 0;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      background: var(--surface2);
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: color 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+    }
+
+    .header-search svg {
+      width: 18px;
+      height: 18px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.8;
+      stroke-linecap: square;
+    }
+
+    .header-search:hover,
+    .header-search[aria-expanded="true"] {
+      border-color: rgba(139, 124, 246, 0.48);
+      background: rgba(139, 124, 246, 0.1);
+      color: #b7afff;
+    }
+
+    .header-search.has-query::after {
+      content: '';
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 2px var(--surface2);
+    }
+
+    header .search-box {
+      display: none;
+    }
+
+    header.search-open .search-box {
+      position: absolute;
+      z-index: 30;
+      top: calc(100% + 8px);
+      left: 50%;
+      display: block;
+      width: min(420px, calc(100vw - 28px));
+      max-width: none;
+      padding: 5px;
+      border: 1px solid rgba(139, 124, 246, 0.3);
+      border-radius: 10px;
+      background: rgba(15, 17, 23, 0.98);
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.48);
+      transform: translateX(-50%);
+    }
+
+    header.search-open .header-collapsible,
+    header.header-collapsed.search-open .header-collapsible {
+      overflow: visible;
+      pointer-events: auto;
+    }
+
+    header.search-open .search-input {
+      border: 0;
+      background: var(--surface2);
+    }
+
+    .anime-card.status-acompanhando,
+    .stat-pill[data-tab="acompanhando"] { --list-accent: #a99eff; }
+    .anime-card.status-assistir,
+    .stat-pill[data-tab="assistir"] { --list-accent: var(--blue); }
+    .anime-card.status-esperando,
+    .stat-pill[data-tab="esperando"] { --list-accent: var(--yellow); }
+    .anime-card.status-concluido,
+    .stat-pill[data-tab="concluido"] { --list-accent: var(--green); }
+    .anime-card.status-dropado,
+    .stat-pill[data-tab="dropado"] { --list-accent: var(--red); }
+
+    /* A antiga faixa da capa some; a cor agora identifica o controle que move a obra. */
+    .anime-card .card-cover::before {
+      display: none !important;
+    }
+
+    .anime-card .status-select {
+      border-color: color-mix(in srgb, var(--list-accent) 42%, var(--border));
+      box-shadow: inset 2px 0 0 var(--list-accent);
+    }
+
+    .stat-pill.active {
+      border-bottom-color: var(--list-accent);
+    }
+
+    .stat-count {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 18px;
+      min-height: 18px;
+      margin-left: 3px;
+      line-height: 1;
+      text-align: center;
+    }
+
+    .status-concluido {
+      border-color: color-mix(in srgb, var(--green) 22%, var(--border)) !important;
+    }
+
+    .status-concluido .concluded-overlay {
+      border: 1px solid rgba(97, 211, 164, 0.34);
+      border-radius: 5px;
+      background: rgba(8, 18, 15, 0.82);
+      color: #8ce8c1;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+      backdrop-filter: blur(10px);
+    }
+
+    .status-concluido .concluded-copy {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .status-concluido .concluded-copy strong::before {
+      content: '✓';
+      margin-right: 4px;
+    }
+
+    .status-concluido .concluded-copy time {
+      color: #fff;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .concluded-date-missing {
+      color: var(--text-muted);
+      font-size: 8px;
+    }
+
+    @media (max-width: 600px) {
+      .stat-count {
+        display: none;
+      }
+
+      header.search-open {
+        gap: 0;
+      }
+
+      header.header-collapsed:not(.search-open) .header-collapsible {
+        display: none;
+      }
+
+      header.header-collapsed.search-open .header-collapsible {
+        display: block;
+      }
+
+      header.search-open .header-collapsible {
+        max-height: 0 !important;
+      }
+
+      header.search-open .header-actions {
+        display: none;
+      }
+
+      .header-search,
+      .sync-mini,
+      .header-add,
+      .header-toggle {
+        width: 34px;
+        height: 34px;
+        border: 0;
+        border-radius: 4px;
+        background: transparent;
+      }
+
+      .header-search:focus-visible {
+        box-shadow: inset 0 0 0 1px rgba(169, 158, 255, 0.7);
+        outline: none;
+      }
+
+      header.search-open .search-box {
+        top: calc(100% + 4px);
+        width: calc(100vw - 20px);
+        padding: 4px;
+        border-radius: 6px;
+      }
+
+      header.search-open .search-input {
+        height: 40px;
+        border-radius: 3px;
+      }
+
+      .section-label {
+        align-items: center;
+        gap: 11px;
+      }
+
+      .section-label::after {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 19px;
+        height: 19px;
+        padding: 0 4px 1px;
+        margin-left: 1px;
+        border: 1px solid var(--border);
+        border-radius: 4px;
+        background: var(--surface2);
+        line-height: 1;
+      }
+
+      .stat-pill.active::after {
+        background: var(--list-accent);
+      }
+
+      .stat-pill.active .stat-icon {
+        color: var(--list-accent);
+      }
+
+      /* O FAB continua ao alcance do polegar, mas ocupa apenas um pequeno canto. */
+      .mobile-bottom-bar {
+        inset: auto 8px calc(72px + env(safe-area-inset-bottom)) auto;
+        width: 48px;
+        height: 48px;
+        padding: 0;
+        background: none;
+        transition: opacity 0.16s ease, transform 0.18s ease;
+      }
+
+      .btn-mobile-add {
+        width: 46px;
+        height: 46px;
+        padding: 0;
+        border-radius: 10px;
+      }
+
+      .btn-mobile-add span {
+        display: none;
+      }
+
+      body.filter-is-open main {
+        z-index: 160;
+      }
+
+      body.filter-is-open .mobile-bottom-bar {
+        opacity: 0;
+        transform: translateY(10px);
+        pointer-events: none;
+      }
+
+      /* Contadores: largura determinada pela quantidade, não pelo espaço sobrando. */
+      .anime-card:not(.status-assistir):not(.status-concluido) .card-counters {
+        display: grid;
+        justify-content: center;
+        gap: 7px;
+      }
+
+      .anime-card:not(.status-assistir):not(.status-concluido) .card-counters.metric-count-1 {
+        grid-template-columns: minmax(0, 220px);
+      }
+
+      .anime-card:not(.status-assistir):not(.status-concluido) .card-counters.metric-count-2 {
+        grid-template-columns: repeat(2, minmax(0, 180px));
+      }
+
+      .anime-card:not(.status-assistir):not(.status-concluido) .card-counters.metric-count-3 {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .status-acompanhando .counter-row,
+      .status-acompanhando .counter-row:not(:first-child) {
+        grid-template-columns: 28px minmax(30px, 1fr) 28px;
+        grid-template-areas:
+          "label label label"
+          "minus value plus";
+        row-gap: 3px;
+        column-gap: 3px;
+        min-height: 58px;
+        padding: 5px;
+      }
+
+      .status-acompanhando .counter-label {
+        text-align: center;
+        padding: 0;
+      }
+
+      .status-acompanhando .counter-btn {
+        width: 28px;
+        height: 28px;
+        opacity: 1;
+        transform: none;
+        pointer-events: auto;
+      }
+
+      .status-acompanhando .counter-input {
+        height: 28px;
+        padding: 0;
+        font-size: 14px;
+      }
+
+      .anime-card:not(.status-acompanhando):not(.status-assistir):not(.status-concluido) .counter-row {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        min-height: 58px;
+        padding: 7px 6px;
+        gap: 5px;
+      }
+
+      .anime-card:not(.status-acompanhando):not(.status-assistir):not(.status-concluido) .counter-label {
+        width: 100%;
+        margin: 0;
+        text-align: center;
+      }
+
+      .anime-card:not(.status-acompanhando):not(.status-assistir):not(.status-concluido) .counter-input {
+        width: auto;
+        min-width: 0;
+        height: auto;
+        padding: 0;
+        border: 0;
+        background: transparent;
+        opacity: 1;
+        box-shadow: none;
+        font-size: 16px;
+        text-align: center;
+      }
+
+      /* Concluídos preservam a data como uma pequena placa de memória. */
+      .status-concluido .concluded-overlay {
+        top: 8px;
+        right: 8px;
+        bottom: auto;
+        left: auto;
+        display: flex !important;
+        padding: 5px 7px;
+      }
+
+      .status-concluido .concluded-copy strong {
+        font-size: 6px;
+        letter-spacing: 0.35px;
+      }
+
+      .status-concluido .concluded-copy time {
+        font-size: 8px;
+        font-weight: 800;
+      }
+    }
+
+    @media (max-width: 350px) {
+      .status-acompanhando .card-counters.metric-count-3 .counter-row {
+        grid-template-columns: 24px minmax(27px, 1fr) 24px;
+        column-gap: 2px;
+      }
+
+      .status-acompanhando .card-counters.metric-count-3 .counter-btn {
+        width: 24px;
+        height: 26px;
+      }
+    }
+
+    /* ── ACERVO DE CONCLUSÕES V41 ──────────────────────────────── */
+    .anime-card .status-select {
+      box-shadow: none !important;
+    }
+
+    .status-acompanhando .status-select { border-color: rgba(169, 158, 255, 0.48) !important; }
+    .status-assistir .status-select { border-color: rgba(111, 158, 232, 0.48) !important; }
+    .status-esperando .status-select { border-color: rgba(233, 189, 103, 0.48) !important; }
+    .status-concluido .status-select { border-color: rgba(97, 211, 164, 0.48) !important; }
+    .status-dropado .status-select { border-color: rgba(239, 113, 129, 0.48) !important; }
+
+    .anime-card.status-concluido {
+      border-color: var(--border) !important;
+    }
+
+    .completion-summary {
+      display: none;
+    }
+
+    .status-concluido .concluded-overlay {
+      display: none !important;
+    }
+
+    .completion-check {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      flex: 0 0 34px;
+      border: 1px solid rgba(97, 211, 164, 0.28);
+      border-radius: 6px;
+      background: rgba(97, 211, 164, 0.1);
+      color: #77dcb3;
+    }
+
+    .completion-check svg {
+      width: 18px;
+      height: 18px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: square;
+      stroke-linejoin: miter;
+    }
+
+    .completion-copy {
+      display: flex;
+      min-width: 0;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .completion-copy strong {
+      color: #77dcb3;
+      font-size: 9px;
+      font-weight: 900;
+      line-height: 1;
+      letter-spacing: 0.9px;
+      text-transform: uppercase;
+    }
+
+    .completion-copy time,
+    .completion-copy .concluded-date-missing {
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 800;
+      line-height: 1.15;
+      font-variant-numeric: tabular-nums;
+    }
+
+    @media (min-width: 601px) {
+      .anime-card.status-concluido {
+        grid-template-rows: auto auto auto auto;
+      }
+
+      .status-concluido .completion-summary {
+        grid-column: 1;
+        grid-row: 2;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin: 12px 14px 0;
+        padding-bottom: 12px;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .status-concluido .card-counters,
+      .status-concluido .card-counters.metric-count-1,
+      .status-concluido .card-counters.metric-count-2,
+      .status-concluido .card-counters.metric-count-3 {
+        grid-row: 3;
+      }
+
+      .status-concluido .status-control {
+        grid-row: 4;
+      }
+    }
+
+    @media (max-width: 600px) {
+      #grid-concluido {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 12px;
+      }
+
+      .anime-card.status-concluido {
+        display: grid;
+        grid-template-columns: clamp(106px, 30vw, 118px) minmax(0, 1fr);
+        grid-template-rows: auto auto 1fr auto;
+        min-height: 194px;
+        overflow: hidden;
+        border: 1px solid var(--border) !important;
+        border-radius: 9px;
+        background: var(--surface);
+      }
+
+      .status-concluido .card-body {
+        display: contents;
+      }
+
+      .status-concluido .card-cover,
+      .status-concluido.art-portrait .card-cover,
+      .status-concluido.art-landscape .card-cover,
+      .status-concluido.art-ultrawide .card-cover,
+      .status-concluido.art-square .card-cover {
+        grid-column: 1;
+        grid-row: 1 / 5;
+        align-self: stretch;
+        width: 100%;
+        height: 100%;
+        min-height: 194px;
+        margin: 0;
+        aspect-ratio: auto;
+        border: 0;
+        border-right: 1px solid var(--border);
+        border-radius: 8px 0 0 8px;
+      }
+
+      .status-concluido .card-cover::after {
+        background: none;
+      }
+
+      .status-concluido .card-cover::before {
+        content: '';
+        position: absolute;
+        z-index: 0;
+        inset: -12px;
+        display: block !important;
+        width: auto;
+        height: auto;
+        background-image: var(--cover-image);
+        background-position: center;
+        background-size: cover;
+        filter: blur(12px) brightness(0.42) saturate(0.8);
+        transform: scale(1.08);
+      }
+
+      .status-concluido .card-cover > img {
+        z-index: 1;
+        object-fit: contain;
+        object-position: center;
+      }
+
+      .status-concluido .card-platform-icons,
+      .status-concluido .card-genre-overlay,
+      .status-concluido .status-badge {
+        display: none !important;
+      }
+
+      .status-concluido .card-heading {
+        position: relative;
+        z-index: 1;
+        grid-column: 2;
+        grid-row: 1;
+        align-self: start;
+        display: block;
+        min-width: 0;
+        padding: 13px 13px 5px;
+        background: transparent;
+      }
+
+      .status-concluido .card-title {
+        width: 100%;
+        margin: 0;
+        overflow: hidden;
+        color: var(--text);
+        font-size: 16px;
+        font-weight: 900;
+        line-height: 1.18;
+        letter-spacing: -0.25px;
+        text-overflow: ellipsis;
+        text-shadow: none;
+      }
+
+      .status-concluido .completion-summary {
+        grid-column: 2;
+        grid-row: 2;
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        margin: 0 13px;
+        padding: 5px 0 10px;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .status-concluido .completion-check {
+        width: 30px;
+        height: 30px;
+        flex-basis: 30px;
+      }
+
+      .status-concluido .completion-check svg {
+        width: 16px;
+        height: 16px;
+      }
+
+      .status-concluido .completion-copy strong {
+        font-size: 8px;
+      }
+
+      .status-concluido .completion-copy time,
+      .status-concluido .completion-copy .concluded-date-missing {
+        font-size: 12px;
+      }
+
+      .status-concluido .card-counters,
+      .status-concluido .card-counters.metric-count-1,
+      .status-concluido .card-counters.metric-count-2,
+      .status-concluido .card-counters.metric-count-3 {
+        grid-column: 2;
+        grid-row: 3;
+        display: flex;
+        flex-direction: column;
+        align-self: stretch;
+        width: auto;
+        gap: 0;
+        margin: 0;
+        padding: 4px 13px 2px;
+        background: transparent;
+      }
+
+      .status-concluido .counter-row {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        min-height: 29px;
+        padding: 4px 0;
+        gap: 8px;
+        border: 0;
+        background: transparent;
+      }
+
+      .status-concluido .counter-row + .counter-row {
+        border-top: 1px solid rgba(255, 255, 255, 0.05);
+      }
+
+      .status-concluido .counter-label {
+        width: auto;
+        color: var(--text-muted);
+        font-size: 8px;
+        font-weight: 800;
+        line-height: 1.1;
+        text-align: left;
+      }
+
+      .status-concluido .counter-input {
+        width: auto;
+        min-width: 28px;
+        height: auto;
+        padding: 0;
+        border: 0;
+        background: transparent;
+        color: var(--text);
+        font-size: 16px;
+        font-weight: 900;
+        line-height: 1;
+        text-align: right;
+        opacity: 1;
+        box-shadow: none;
+      }
+
+      .status-concluido .status-control {
+        grid-column: 2;
+        grid-row: 4;
+        display: block;
+        width: auto;
+        margin: 5px 13px 12px;
+        padding: 8px 0 0;
+        border-top: 1px solid var(--border);
+      }
+
+      .status-concluido .status-select {
+        width: 100%;
+        height: 34px;
+        padding: 7px 28px 7px 10px;
+        border-width: 1px;
+        border-style: solid;
+        border-radius: 4px;
+        background-color: rgba(97, 211, 164, 0.06);
+        color: #77dcb3;
+        font-size: 10px;
+      }
+    }
+
+    /* ── CONCLUSÃO COMO MEMÓRIA, NÃO COMO FORMULÁRIO V42 ─────── */
+    .completed-content {
+      display: flex;
+      min-width: 0;
+      flex-direction: column;
+    }
+
+    .completed-content .completion-summary {
+      display: flex;
+      align-items: center;
+    }
+
+    .completion-metrics {
+      display: grid;
+      min-width: 0;
+    }
+
+    .completion-metric {
+      display: flex;
+      min-width: 0;
+      align-items: baseline;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .completion-metric strong {
+      color: var(--text);
+      font-size: 21px;
+      font-weight: 900;
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .completion-metric span {
+      overflow: hidden;
+      color: var(--text-muted);
+      font-size: 8px;
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: 0.45px;
+      text-overflow: ellipsis;
+      text-transform: uppercase;
+    }
+
+    @media (min-width: 601px) {
+      .anime-card.status-concluido {
+        display: flex;
+        flex-direction: column;
+      }
+
+      .status-concluido .card-cover,
+      .status-concluido.art-portrait .card-cover,
+      .status-concluido.art-landscape .card-cover,
+      .status-concluido.art-ultrawide .card-cover,
+      .status-concluido.art-square .card-cover {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 2 / 3;
+        border-radius: 15px 15px 0 0;
+      }
+
+      .status-concluido .completed-content {
+        flex: 1;
+        gap: 0;
+        padding: 14px;
+      }
+
+      .status-concluido .completed-content .card-title {
+        position: static;
+        width: 100%;
+        margin: 0;
+        color: var(--text);
+        font-size: 18px;
+        line-height: 1.2;
+        text-shadow: none;
+      }
+
+      .status-concluido .completed-content .completion-summary {
+        justify-content: flex-start;
+        gap: 10px;
+        margin: 13px 0 0;
+        padding: 12px 0;
+        border-top: 1px solid var(--border);
+        border-bottom: 1px solid var(--border);
+      }
+
+      .status-concluido .completion-metrics {
+        grid-template-columns: repeat(var(--metric-columns, 1), minmax(0, 1fr));
+        padding: 14px 0;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .status-concluido .completion-metrics.metric-count-2 { --metric-columns: 2; }
+      .status-concluido .completion-metrics.metric-count-3 { --metric-columns: 3; }
+
+      .status-concluido .completion-metric {
+        flex-direction: column;
+        align-items: center;
+        gap: 5px;
+      }
+
+      .status-concluido .completion-metric + .completion-metric {
+        border-left: 1px solid var(--border);
+      }
+
+      .status-concluido .completed-content .status-control {
+        width: 100%;
+        margin: 12px 0 0;
+        padding: 0;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .anime-card.status-concluido {
+        display: grid;
+        grid-template-columns: clamp(108px, 30vw, 118px) minmax(0, 1fr);
+        grid-template-rows: minmax(205px, auto);
+        min-height: 205px;
+      }
+
+      .status-concluido .card-cover,
+      .status-concluido.art-portrait .card-cover,
+      .status-concluido.art-landscape .card-cover,
+      .status-concluido.art-ultrawide .card-cover,
+      .status-concluido.art-square .card-cover {
+        grid-column: 1;
+        grid-row: 1;
+        width: 100%;
+        height: 100%;
+        min-height: 205px;
+        border-radius: 8px 0 0 8px;
+      }
+
+      .status-concluido .completed-content {
+        grid-column: 2;
+        grid-row: 1;
+        justify-content: flex-start;
+        gap: 0;
+        padding: 13px 13px 12px;
+      }
+
+      .status-concluido .completed-content .card-title {
+        position: static;
+        width: 100%;
+        margin: 0;
+        color: var(--text);
+        font-size: 16px;
+        font-weight: 900;
+        line-height: 1.2;
+        letter-spacing: -0.25px;
+        text-shadow: none;
+      }
+
+      .status-concluido .completed-content .completion-summary {
+        width: 100%;
+        justify-content: center;
+        gap: 9px;
+        margin: 10px 0 0;
+        padding: 9px 0;
+        border-top: 1px solid var(--border);
+        border-bottom: 1px solid var(--border);
+      }
+
+      .status-concluido .completed-content .completion-check {
+        width: 28px;
+        height: 28px;
+        flex-basis: 28px;
+      }
+
+      .status-concluido .completed-content .completion-copy strong {
+        font-size: 8px;
+      }
+
+      .status-concluido .completed-content .completion-copy time,
+      .status-concluido .completed-content .completion-copy .concluded-date-missing {
+        font-size: 11px;
+      }
+
+      .status-concluido .completion-metrics,
+      .status-concluido .completion-metrics.metric-count-1,
+      .status-concluido .completion-metrics.metric-count-2,
+      .status-concluido .completion-metrics.metric-count-3 {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0;
+        padding: 8px 0;
+      }
+
+      .status-concluido .completion-metric {
+        min-height: 27px;
+      }
+
+      .status-concluido .completion-metric + .completion-metric {
+        border-top: 1px solid rgba(255, 255, 255, 0.05);
+      }
+
+      .status-concluido .completion-metric strong {
+        font-size: 18px;
+      }
+
+      .status-concluido .completed-content .status-control {
+        width: 100%;
+        margin: auto 0 0;
+        padding: 8px 0 0;
+        border-top: 1px solid var(--border);
+      }
+
+      .status-concluido .completed-content .status-select {
+        width: 100%;
+        height: 32px;
+        margin: 0;
+        padding: 6px 27px 6px 9px;
+        font-size: 9px;
+      }
+    }
+
+    /* ── REGISTRO EDITORIAL DE CONCLUSÃO V43 ─────────────────── */
+    .status-concluido .completed-content {
+      cursor: pointer;
+    }
+
+    .status-concluido .completed-title {
+      position: absolute;
+      z-index: 3;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      color: #fff;
+      font-weight: 900;
+      line-height: 1.15;
+      letter-spacing: -0.25px;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.9);
+      pointer-events: none;
+    }
+
+    .status-concluido .card-cover::after {
+      z-index: 2;
+      background: linear-gradient(to top, rgba(5, 6, 9, 0.92) 0%, rgba(5, 6, 9, 0.48) 25%, transparent 54%);
+    }
+
+    .completion-date {
+      display: flex;
+      min-width: 0;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .completion-date > span {
+      color: #77dcb3;
+      font-size: 8px;
+      font-weight: 900;
+      line-height: 1;
+      letter-spacing: 1.15px;
+      text-transform: uppercase;
+    }
+
+    .completion-date time,
+    .completion-date em {
+      color: var(--text);
+      font-size: 14px;
+      font-style: normal;
+      font-weight: 700;
+      line-height: 1.25;
+      text-transform: lowercase;
+    }
+
+    .status-concluido .completion-metrics,
+    .status-concluido .completion-metrics.metric-count-1,
+    .status-concluido .completion-metrics.metric-count-2,
+    .status-concluido .completion-metrics.metric-count-3 {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 8px 16px;
+      border: 0;
+    }
+
+    .status-concluido .completion-metric,
+    .status-concluido .completion-metric + .completion-metric {
+      display: inline-flex;
+      min-height: 0;
+      flex-direction: row;
+      align-items: baseline;
+      justify-content: flex-start;
+      gap: 5px;
+      border: 0;
+    }
+
+    .status-concluido .completion-metric strong {
+      font-size: 18px;
+    }
+
+    .status-concluido .completion-metric span {
+      font-size: 9px;
+      letter-spacing: 0;
+      text-transform: lowercase;
+    }
+
+    @media (min-width: 601px) {
+      .status-concluido .completed-title {
+        padding: 70px 16px 16px;
+        font-size: 19px;
+      }
+
+      .status-concluido .completed-content {
+        justify-content: space-between;
+        min-height: 126px;
+        padding: 16px;
+      }
+
+      .status-concluido .completion-date {
+        padding-bottom: 14px;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .status-concluido .completion-metrics,
+      .status-concluido .completion-metrics.metric-count-1,
+      .status-concluido .completion-metrics.metric-count-2,
+      .status-concluido .completion-metrics.metric-count-3 {
+        padding: 14px 0 0;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .anime-card.status-concluido {
+        grid-template-columns: clamp(114px, 32vw, 126px) minmax(0, 1fr);
+        grid-template-rows: 202px;
+        min-height: 202px;
+      }
+
+      .status-concluido .card-cover,
+      .status-concluido.art-portrait .card-cover,
+      .status-concluido.art-landscape .card-cover,
+      .status-concluido.art-ultrawide .card-cover,
+      .status-concluido.art-square .card-cover {
+        min-height: 202px;
+      }
+
+      .status-concluido .completed-title {
+        padding: 48px 10px 11px;
+        font-size: 14px;
+      }
+
+      .status-concluido .completed-content {
+        justify-content: space-between;
+        padding: 19px 15px 17px;
+      }
+
+      .status-concluido .completion-date {
+        gap: 7px;
+        padding: 0;
+        border: 0;
+      }
+
+      .status-concluido .completion-date > span {
+        font-size: 8px;
+      }
+
+      .status-concluido .completion-date time,
+      .status-concluido .completion-date em {
+        max-width: 180px;
+        font-size: 14px;
+        line-height: 1.3;
+      }
+
+      .status-concluido .completion-metrics,
+      .status-concluido .completion-metrics.metric-count-1,
+      .status-concluido .completion-metrics.metric-count-2,
+      .status-concluido .completion-metrics.metric-count-3 {
+        gap: 6px 14px;
+        margin: 0;
+        padding: 13px 0 0;
+        border-top: 1px solid var(--border);
+      }
+
+      .status-concluido .completion-metric strong {
+        font-size: 17px;
+      }
+
+      .status-concluido .completion-metric span {
+        font-size: 9px;
+      }
+    }
+
+    /* ── BIBLIOTECA ESSENCIAL V45 ─────────────────────────────── */
+    @media (min-width: 601px) {
+      #grid-concluido {
+        grid-template-columns: repeat(auto-fill, minmax(176px, 220px));
+        gap: 30px 20px;
+      }
+
+      .anime-card.status-concluido {
+        display: flex;
+        overflow: visible;
+        border: 0 !important;
+        border-radius: 0;
+        background: transparent;
+      }
+
+      .status-concluido .card-cover,
+      .status-concluido.art-portrait .card-cover,
+      .status-concluido.art-landscape .card-cover,
+      .status-concluido.art-ultrawide .card-cover,
+      .status-concluido.art-square .card-cover {
+        width: 100%;
+        aspect-ratio: 2 / 3;
+        border: 0;
+        border-radius: 10px;
+        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.22);
+      }
+
+      .status-concluido .card-cover::before,
+      .status-concluido .card-cover::after {
+        display: none !important;
+      }
+
+      .status-concluido .card-cover > img {
+        object-fit: cover;
+      }
+
+      .status-concluido .completed-content {
+        min-height: 0;
+        padding: 11px 2px 0;
+        gap: 6px;
+      }
+
+      .status-concluido .completed-title {
+        position: static;
+        padding: 0;
+        color: var(--text);
+        font-size: 16px;
+        line-height: 1.2;
+        text-shadow: none;
+      }
+
+      .status-concluido .completion-date {
+        gap: 2px;
+        padding: 0;
+        border: 0;
+      }
+
+      .status-concluido .completion-date > span {
+        font-size: 7px;
+      }
+
+      .status-concluido .completion-date time,
+      .status-concluido .completion-date em {
+        color: var(--text-muted);
+        font-size: 11px;
+        font-weight: 600;
+      }
+
+      .status-concluido .completion-metrics,
+      .status-concluido .completion-metrics.metric-count-1,
+      .status-concluido .completion-metrics.metric-count-2,
+      .status-concluido .completion-metrics.metric-count-3 {
+        gap: 5px 12px;
+        padding: 0;
+      }
+
+      .status-concluido .completion-metric strong {
+        font-size: 13px;
+      }
+
+      .status-concluido .completion-metric span {
+        font-size: 9px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .section-label::after {
+        min-width: auto;
+        height: auto;
+        padding: 0;
+        margin-left: 2px;
+        border: 0;
+        border-radius: 0;
+        background: transparent;
+        color: var(--text-muted);
+        font-size: 11px;
+      }
+
+      .filter-btn {
+        min-width: 44px;
+        min-height: 44px;
+        padding: 9px 8px;
+        border: 0;
+        border-radius: 7px;
+        background: transparent;
+      }
+
+      .filter-btn.has-active {
+        background: var(--surface2);
+        color: var(--text);
+      }
+
+      .mobile-bottom-bar {
+        right: 10px;
+        bottom: calc(76px + env(safe-area-inset-bottom));
+        width: 44px;
+        height: 44px;
+      }
+
+      .btn-mobile-add {
+        width: 44px;
+        height: 44px;
+        border: 1px solid rgba(169, 158, 255, 0.3);
+        border-radius: 9px;
+        background: rgba(27, 30, 38, 0.96);
+        color: #b7afff;
+        box-shadow: 0 10px 24px rgba(0, 0, 0, 0.34);
+        backdrop-filter: blur(16px);
+      }
+
+      #grid-concluido {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 14px;
+      }
+
+      .anime-card.status-concluido {
+        display: grid;
+        grid-template-columns: 88px minmax(0, 1fr);
+        grid-template-rows: 132px;
+        min-height: 132px;
+        overflow: visible;
+        border: 0 !important;
+        border-radius: 0;
+        background: transparent;
+      }
+
+      .status-concluido .card-cover,
+      .status-concluido.art-portrait .card-cover,
+      .status-concluido.art-landscape .card-cover,
+      .status-concluido.art-ultrawide .card-cover,
+      .status-concluido.art-square .card-cover {
+        grid-column: 1;
+        grid-row: 1;
+        width: 88px;
+        height: 132px;
+        min-height: 132px;
+        border: 0;
+        border-radius: 7px;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
+      }
+
+      .status-concluido .card-cover::before,
+      .status-concluido .card-cover::after {
+        display: none !important;
+      }
+
+      .status-concluido .card-cover > img {
+        object-fit: cover;
+      }
+
+      .status-concluido .completed-content {
+        grid-column: 2;
+        grid-row: 1;
+        justify-content: flex-start;
+        min-height: 132px;
+        padding: 4px 0 10px 14px;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .status-concluido .completed-title {
+        position: static;
+        padding: 0;
+        color: var(--text);
+        font-size: 16px;
+        line-height: 1.2;
+        text-shadow: none;
+      }
+
+      .status-concluido .completion-date {
+        gap: 3px;
+        margin-top: 13px;
+        padding: 0;
+        border: 0;
+      }
+
+      .status-concluido .completion-date > span {
+        font-size: 7px;
+      }
+
+      .status-concluido .completion-date time,
+      .status-concluido .completion-date em {
+        font-size: 12px;
+        font-weight: 650;
+      }
+
+      .status-concluido .completion-metrics,
+      .status-concluido .completion-metrics.metric-count-1,
+      .status-concluido .completion-metrics.metric-count-2,
+      .status-concluido .completion-metrics.metric-count-3 {
+        gap: 6px 14px;
+        margin-top: auto;
+        padding: 0;
+        border: 0;
+      }
+
+      .status-concluido .completion-metric strong {
+        font-size: 14px;
+      }
+
+      .status-concluido .completion-metric span {
+        font-size: 9px;
+      }
+    }
+
+    /* ── SISTEMA DE INTERFACE V46 ───────────────────────────────
+       Menos caixas, navegação previsível e densidade coerente. */
+    .modal-close {
+      border: 0;
+      background: transparent;
+    }
+
+    header {
+      z-index: 40;
+    }
+
+    .settings-modal .settings-hero,
+    .settings-modal .sync-setup-card,
+    .settings-modal .sync-token-card,
+    .settings-modal .settings-advanced {
+      border-right: 0;
+      border-left: 0;
+      background: transparent;
+    }
+
+    .settings-modal .settings-hero {
+      padding: 18px 0;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .settings-modal .settings-hero-icon {
+      width: 38px;
+      height: 38px;
+      border: 1px solid color-mix(in srgb, var(--accent) 34%, var(--border));
+      border-radius: 8px;
+      background: color-mix(in srgb, var(--accent) 9%, var(--surface2));
+      color: #b7afff;
+    }
+
+    .settings-modal .settings-hero-icon svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    .settings-modal .settings-hero .gist-status-box {
+      min-height: 38px;
+      margin: 4px 0 0;
+      padding: 8px 11px;
+      border-radius: 7px;
+      background: var(--surface2);
+    }
+
+    .settings-modal .settings-section {
+      margin-top: 0 !important;
+      padding: 18px 0;
+      border-top: 0 !important;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .settings-modal .settings-section-title {
+      margin-bottom: 10px;
+      font-size: 10px;
+      letter-spacing: 1.25px;
+    }
+
+    .settings-modal .steps-list {
+      gap: 12px;
+      margin: 0;
+    }
+
+    .settings-modal .step {
+      align-items: baseline;
+      gap: 10px;
+      color: color-mix(in srgb, var(--text-muted) 90%, var(--text));
+      font-size: 12px;
+    }
+
+    .settings-modal .step::before {
+      min-width: 16px;
+      height: auto;
+      margin: 0;
+      border: 0;
+      border-radius: 0;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 10px;
+    }
+
+    .settings-modal .step code {
+      padding: 1px 5px;
+      border-radius: 3px;
+      background: var(--surface2);
+    }
+
+    @media (min-width: 601px) {
+      header.search-open .search-box {
+        top: calc(100% + 50px);
+      }
+
+      .settings-modal {
+        max-width: 500px;
+      }
+
+      .anime-card.status-concluido .card-cover,
+      .anime-card.status-concluido.art-portrait .card-cover,
+      .anime-card.status-concluido.art-landscape .card-cover,
+      .anime-card.status-concluido.art-ultrawide .card-cover,
+      .anime-card.status-concluido.art-square .card-cover {
+        width: 100%;
+        height: auto !important;
+        max-height: none;
+        aspect-ratio: 2 / 3 !important;
+      }
+
+      .anime-card.status-concluido .card-cover > img {
+        object-fit: cover !important;
+        object-position: center !important;
+      }
+
+      .settings-modal .settings-hero {
+        grid-template-columns: 38px minmax(0, 1fr) auto;
+        align-items: center;
+      }
+
+      .settings-modal .settings-hero .gist-status-box {
+        grid-column: 3;
+        margin: 0;
+      }
+    }
+
+    @media (max-width: 600px) {
+      header {
+        overflow: visible;
+      }
+
+      header:not(.header-collapsed):not(.search-open) .header-collapsible {
+        position: absolute;
+        z-index: 120;
+        top: calc(100% - 1px);
+        right: 10px;
+        display: block !important;
+        width: min(260px, calc(100vw - 20px));
+        max-height: none;
+        padding: 6px;
+        overflow: visible;
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        background: rgba(20, 22, 29, 0.98);
+        box-shadow: 0 18px 44px rgba(0, 0, 0, 0.48);
+        pointer-events: auto;
+        backdrop-filter: blur(18px);
+      }
+
+      header:not(.header-collapsed):not(.search-open) .header-collapsible .search-box {
+        display: none;
+      }
+
+      header:not(.header-collapsed):not(.search-open) .header-actions {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 2px;
+        padding: 0;
+        overflow: hidden;
+        border: 0;
+        border-radius: 6px;
+        background: transparent;
+      }
+
+      header:not(.header-collapsed):not(.search-open) .header-actions .sync-indicator {
+        grid-column: 1 / -1;
+        border: 0;
+        border-radius: 5px;
+        background: var(--surface2);
+      }
+
+      header:not(.header-collapsed):not(.search-open) .header-actions .btn,
+      header:not(.header-collapsed):not(.search-open) .header-actions label.btn {
+        min-height: 40px;
+        border: 0;
+        border-radius: 5px;
+        background: transparent;
+      }
+
+      .tab-content {
+        padding-top: 16px;
+      }
+
+      .section-header {
+        min-height: 44px;
+        margin-bottom: 10px;
+      }
+
+      .section-label {
+        font-size: 22px;
+        letter-spacing: -0.65px;
+      }
+
+      .filter-btn {
+        gap: 7px;
+        color: var(--text-muted);
+        font-size: 13px;
+      }
+
+      .filter-panel-inner {
+        min-height: 0;
+      }
+
+      .empty-state {
+        min-height: min(54dvh, 440px);
+      }
+
+      .modal,
+      .settings-modal {
+        width: 100%;
+        max-height: calc(100dvh - env(safe-area-inset-top) - 12px);
+        padding: 24px 20px 42px;
+        border: 0;
+        border-top: 1px solid var(--border);
+        border-radius: 18px 18px 0 0;
+        scrollbar-width: none;
+      }
+
+      .modal::-webkit-scrollbar,
+      .settings-modal::-webkit-scrollbar,
+      .filter-panel-inner::-webkit-scrollbar {
+        display: none;
+      }
+
+      .modal-title {
+        padding-right: 42px;
+        font-size: 21px;
+        letter-spacing: -0.5px;
+      }
+
+      .modal-subtitle {
+        max-width: 310px;
+        margin-top: 4px;
+        margin-bottom: 20px;
+        line-height: 1.45;
+      }
+
+      .modal .form-label,
+      .modal .editor-section-title small,
+      .modal .settings-section-title {
+        letter-spacing: 1px;
+      }
+
+      #modalBackdrop .modal-footer,
+      #settingsBackdrop .modal-footer {
+        bottom: -42px;
+        margin: 18px -20px -42px;
+        padding: 11px 20px calc(12px + env(safe-area-inset-bottom));
+        background: rgba(20, 22, 29, 0.98);
+      }
+
+      .settings-modal {
+        padding-bottom: 42px;
+      }
+
+      .settings-modal .settings-hero {
+        grid-template-columns: 38px minmax(0, 1fr);
+        gap: 11px;
+        padding: 15px 0;
+      }
+
+      .settings-modal .settings-hero .gist-status-box {
+        grid-column: 1 / -1;
+      }
+
+      .settings-modal .settings-section {
+        padding: 16px 0;
+      }
+
+      .settings-modal .sync-connect-btn {
+        border-radius: 7px;
+      }
+    }
+
+    /* ── FRONT PRINCIPAL V48 ─────────────────────────────────────
+       O card passa a ser uma composição contínua: arte, contexto e ação. */
+    @media (min-width: 601px) {
+      .anime-card:not(.status-assistir):not(.status-concluido) {
+        border-color: rgba(255, 255, 255, 0.075);
+        border-radius: 14px;
+        background: #11141a;
+        box-shadow: 0 16px 42px rgba(0, 0, 0, 0.2);
+      }
+
+      .anime-card:not(.status-assistir):not(.status-concluido) .card-cover {
+        border-radius: 13px 13px 0 0;
+      }
+
+      .anime-card:not(.status-assistir):not(.status-concluido) .card-counters {
+        gap: 8px;
+        padding: 12px 12px 0;
+      }
+
+      .anime-card:not(.status-assistir):not(.status-concluido) .counter-row {
+        border: 1px solid rgba(255, 255, 255, 0.055);
+        border-radius: 9px;
+        background: #171a22;
+      }
+
+      .anime-card:not(.status-assistir):not(.status-concluido) .status-control {
+        padding: 11px 12px 14px;
+      }
+
+      .anime-card:not(.status-assistir):not(.status-concluido) .status-select {
+        height: 42px;
+        border-radius: 8px;
+        background-color: #151820;
+      }
+
+      .anime-card:not(.status-assistir):not(.status-concluido) .card-mobile-metadata {
+        opacity: 1 !important;
+        transform: none !important;
+        pointer-events: auto !important;
+      }
+
+      .anime-card:not(.status-assistir):not(.status-concluido) .card-platform-mobile,
+      .anime-card:not(.status-assistir):not(.status-concluido) .genre-tag-mobile {
+        min-height: 28px;
+        padding: 5px 9px;
+        border: 1px solid rgba(255, 255, 255, 0.11);
+        border-radius: 7px;
+        background: rgba(8, 10, 14, 0.7);
+        color: rgba(255, 255, 255, 0.78);
+        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
+        backdrop-filter: blur(12px);
+      }
+    }
+
+    @media (max-width: 600px) {
+      .tab-content {
+        padding-top: 18px;
+      }
+
+      .section-header {
+        min-height: 42px;
+        margin-bottom: 18px;
+      }
+
+      .section-label {
+        font-size: 22px;
+        line-height: 1.05;
+      }
+
+      .section-label::after {
+        min-width: 18px;
+        margin-left: 7px;
+        padding-left: 9px;
+        border-left: 1px solid rgba(255, 255, 255, 0.12);
+        color: #858b99;
+        font-size: 11px;
+        font-variant-numeric: tabular-nums;
+        line-height: 14px;
+        text-align: left;
+      }
+
+      .filter-btn {
+        min-height: 40px;
+        padding-inline: 7px;
+      }
+
+      .cards-grid {
+        gap: 24px;
+      }
+
+      .anime-card:not(.status-assistir):not(.status-concluido) {
+        overflow: visible;
+        border: 0;
+        background: transparent;
+        box-shadow: 0 1px 0 rgba(255, 255, 255, 0.06);
+      }
+
+      .anime-card:not(.status-assistir):not(.status-concluido) .card-cover {
+        height: clamp(150px, 40vw, 162px) !important;
+      }
+
+      .anime-card:not(.status-assistir):not(.status-concluido) .card-cover::after {
+        display: block !important;
+        background:
+          linear-gradient(to top, rgba(7, 9, 13, 0.9) 0%, rgba(7, 9, 13, 0.28) 43%, transparent 68%),
+          linear-gradient(to right, rgba(5, 7, 10, 0.2), transparent 46%);
+      }
+
+      .anime-card:not(.status-assistir):not(.status-concluido) .card-title {
+        margin: 0 18px 14px;
+        font-size: 17px;
+        font-weight: 850;
+        letter-spacing: -0.35px;
+        text-shadow: 0 2px 14px rgba(0, 0, 0, 0.72);
+      }
+
+      .anime-card:not(.status-assistir):not(.status-concluido) .card-platform-icons {
+        top: 11px;
+        right: 14px;
+        gap: 6px;
+        padding: 4px 6px;
+        overflow: hidden;
+        border: 1px solid rgba(255, 255, 255, 0.11);
+        border-radius: 8px;
+        background: rgba(7, 9, 13, 0.72);
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.24);
+        backdrop-filter: blur(14px);
+      }
+
+      .anime-card:not(.status-assistir):not(.status-concluido) .card-platform-icons .platform-icon {
+        width: 25px;
+        height: 25px;
+        min-width: 25px;
+        max-width: 25px;
+        padding: 4px;
+        border: 0;
+        border-radius: 5px;
+        background: transparent;
+        box-shadow: none;
+      }
+
+      .anime-card:not(.status-assistir):not(.status-concluido) .card-platform-icons .platform-icon + .platform-icon {
+        border-left: 0;
+        border-radius: 5px;
+      }
+
+      .anime-card:not(.status-assistir):not(.status-concluido) .card-mobile-metadata {
+        min-height: 52px;
+        padding: 8px 14px 9px;
+        justify-content: flex-start;
+        gap: 0;
+        background: #151820;
+      }
+
+      .anime-card:not(.status-assistir):not(.status-concluido) .card-mobile-metadata::before {
+        inset: -30px;
+        background-position: center 77%;
+        filter: blur(23px) brightness(0.42) saturate(0.82);
+        opacity: 0.68;
+        transform: scale(1.2);
+      }
+
+      .anime-card:not(.status-assistir):not(.status-concluido) .card-mobile-metadata::after {
+        background: linear-gradient(90deg, rgba(12, 14, 19, 0.82), rgba(12, 14, 19, 0.58));
+      }
+
+      .anime-card:not(.status-assistir):not(.status-concluido) .card-mobile-metadata .card-genres-mobile {
+        width: auto;
+        max-width: 100%;
+        margin: 0;
+        padding: 0;
+        justify-content: flex-start;
+        gap: 0;
+      }
+
+      .anime-card:not(.status-assistir):not(.status-concluido) .card-mobile-metadata .genre-tag-mobile,
+      .anime-card:not(.status-assistir):not(.status-concluido) .card-mobile-metadata .card-genres-mobile.genre-count-3 .genre-tag-mobile.has-genre-icon {
+        width: auto;
+        max-width: min(31vw, 116px);
+        min-height: 24px;
+        padding: 4px 9px;
+        border: 0;
+        border-radius: 0;
+        background: transparent;
+        box-shadow: none;
+        color: rgba(255, 255, 255, 0.74);
+        font-size: 10px;
+      }
+
+      .anime-card:not(.status-assistir):not(.status-concluido) .card-mobile-metadata .genre-tag-mobile:first-child {
+        padding-left: 0;
+      }
+
+      .anime-card:not(.status-assistir):not(.status-concluido) .card-mobile-metadata .genre-tag-mobile + .genre-tag-mobile {
+        border-left: 1px solid rgba(255, 255, 255, 0.12);
+      }
+
+      .anime-card:not(.status-assistir):not(.status-concluido) .card-mobile-metadata .genre-tag-mobile .genre-icon {
+        width: 13px;
+        height: 13px;
+      }
+
+      .anime-card:not(.status-assistir):not(.status-concluido) .card-counters {
+        position: relative;
+        width: calc(100vw - 12px);
+        margin: 12px 6px 0 calc(50% - 50vw + 6px);
+        padding: 4px;
+        gap: 0;
+        overflow: hidden;
+        border: 1px solid rgba(255, 255, 255, 0.055);
+        border-radius: 12px;
+        background: #14171e;
+      }
+
+      .anime-card:not(.status-assistir):not(.status-concluido) .card-counters.metric-count-1 {
+        grid-template-columns: minmax(0, 220px);
+      }
+
+      .anime-card:not(.status-assistir):not(.status-concluido) .card-counters.metric-count-2,
+      .anime-card:not(.status-assistir):not(.status-concluido) .card-counters.metric-count-3 {
+        grid-template-columns: repeat(var(--metric-columns, 2), minmax(0, 1fr));
+      }
+
+      .anime-card:not(.status-assistir):not(.status-concluido) .card-counters.metric-count-2 {
+        --metric-columns: 2;
+        column-gap: 12px;
+        padding-inline: 9px;
+      }
+
+      .anime-card:not(.status-assistir):not(.status-concluido) .card-counters.metric-count-2::after {
+        content: '';
+        position: absolute;
+        top: 11px;
+        bottom: 11px;
+        left: 50%;
+        width: 1px;
+        background: rgba(255, 255, 255, 0.075);
+        transform: translateX(-0.5px);
+        pointer-events: none;
+      }
+
+      .anime-card:not(.status-assistir):not(.status-concluido) .card-counters.metric-count-3 {
+        --metric-columns: 2;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        column-gap: 8px;
+        row-gap: 0;
+      }
+
+      .anime-card:not(.status-assistir):not(.status-concluido) .counter-row,
+      .status-acompanhando .counter-row,
+      .status-acompanhando .counter-row:not(:first-child) {
+        min-height: 62px;
+        border: 0;
+        border-radius: 0;
+        background: transparent;
+      }
+
+      .anime-card:not(.status-assistir):not(.status-concluido) .counter-row + .counter-row {
+        border-left: 1px solid rgba(255, 255, 255, 0.07);
+      }
+
+      .anime-card:not(.status-assistir):not(.status-concluido) .card-counters.metric-count-2 .counter-row + .counter-row {
+        border-left: 0;
+      }
+
+      .status-acompanhando .counter-row,
+      .status-acompanhando .counter-row:not(:first-child) {
+        grid-template-columns: 34px minmax(34px, 1fr) 34px;
+        row-gap: 4px;
+        column-gap: 3px;
+        padding: 4px 5px 5px;
+      }
+
+      .status-acompanhando .counter-btn {
+        width: 34px;
+        height: 34px;
+        border: 0;
+        border-radius: 8px;
+        background: #1d212b;
+        color: #d7d9e0;
+      }
+
+      .status-acompanhando .counter-input {
+        height: 34px;
+        font-size: 15px;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .anime-card:not(.status-assistir):not(.status-concluido) .card-counters.metric-count-2 .counter-season,
+      .anime-card:not(.status-assistir):not(.status-concluido) .card-counters.metric-count-2 .counter-chapter {
+        grid-column: 1 !important;
+      }
+
+      .anime-card:not(.status-assistir):not(.status-concluido) .card-counters.metric-count-2 .counter-episode {
+        grid-column: 2 !important;
+      }
+
+      .anime-card:not(.status-assistir):not(.status-concluido) .card-counters.metric-count-3 .counter-episode {
+        grid-column: 2 !important;
+        grid-row: 2;
+      }
+
+      .anime-card:not(.status-assistir):not(.status-concluido) .card-counters.metric-count-3 .counter-season {
+        grid-column: 1 !important;
+        grid-row: 2;
+      }
+
+      .anime-card:not(.status-assistir):not(.status-concluido) .card-counters.metric-count-3 .counter-row {
+        border-left: 0 !important;
+      }
+
+      .anime-card:not(.status-assistir):not(.status-concluido) .card-counters.metric-count-3 .counter-chapter {
+        grid-column: 1 / -1 !important;
+        grid-row: 1;
+        border-left: 0 !important;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+      }
+
+      .status-acompanhando .card-counters.metric-count-3 .counter-row,
+      .status-acompanhando .card-counters.metric-count-3 .counter-row:not(:first-child) {
+        grid-template-columns: 34px minmax(34px, 1fr) 34px;
+        min-width: 0;
+        padding-inline: 5px;
+        column-gap: 3px;
+      }
+
+      .status-acompanhando .card-counters.metric-count-3 .counter-btn {
+        width: 34px;
+        height: 34px;
+      }
+
+      .status-acompanhando .card-counters.metric-count-3 .counter-input {
+        min-width: 0;
+        font-size: 15px;
+      }
+
+      .counter-label {
+        color: #8b91a0;
+        font-size: 8px;
+        letter-spacing: 0.65px;
+      }
+
+      .anime-card:not(.status-assistir):not(.status-concluido) .status-control {
+        width: calc(100vw - 24px);
+        margin: 0 12px 0 calc(50% - 50vw + 12px);
+        padding: 10px 0 16px;
+        gap: 10px;
+        border: 0;
+        background: transparent;
+      }
+
+      .anime-card:not(.status-assistir):not(.status-concluido) .status-control-label {
+        min-width: 56px;
+        color: #777d8a;
+        font-size: 8px;
+        letter-spacing: 0.75px;
+        white-space: nowrap;
+      }
+
+      .anime-card:not(.status-assistir):not(.status-concluido) .status-select {
+        height: 44px;
+        border-width: 1px;
+        border-radius: 9px;
+        background-color: #14171e;
+        color: #f0f1f4;
+        font-size: 12px;
+      }
+
+      .mobile-bottom-bar {
+        bottom: calc(78px + env(safe-area-inset-bottom));
+      }
+
+      .btn-mobile-add {
+        border-color: rgba(169, 158, 255, 0.38);
+        background: #1b1e27;
+        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.4);
+      }
+    }
   </style>
 </head>
 
@@ -5824,12 +7770,7 @@
   <header>
     <div class="header-top-row">
       <div class="logo">
-        <svg class="logo-mark" viewBox="0 0 36 36" aria-hidden="true">
-          <path class="logo-mark-back" d="M3 7h6v23H3z" />
-          <path class="logo-mark-frame" d="M8 3h25v30H8z" />
-          <path class="logo-mark-play" d="m15 10 11 7-11 7z" />
-          <path class="logo-mark-progress" d="M14 28h13" />
-        </svg>
+        <img class="logo-mark" src="icon-192.png" alt="" aria-hidden="true">
         <span class="logo-copy">
           <span class="logo-main">Anime</span>
           <span class="logo-sub">BACKLOG</span>
@@ -5837,10 +7778,18 @@
       </div>
       <div class="header-btns">
         <div class="sync-mini" id="syncMini" onclick="openSettings()"></div>
+        <button class="header-search" id="headerSearch" type="button" onclick="toggleSearch(event)"
+          aria-label="Pesquisar animes" aria-controls="searchInput" aria-expanded="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="11" cy="11" r="6.5" />
+            <path d="m16 16 4 4" />
+          </svg>
+        </button>
         <button class="header-add" type="button" onclick="openModal()" aria-label="Adicionar anime">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
         </button>
-        <button class="header-toggle" id="headerToggle" onclick="toggleHeader()" aria-label="Abrir opções do aplicativo">
+        <button class="header-toggle" id="headerToggle" onclick="toggleHeader()" aria-label="Abrir opções do aplicativo"
+          aria-expanded="false" aria-controls="headerCollapsible">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
             stroke-linecap="square">
             <line x1="5" y1="7" x2="19" y2="7" />
@@ -6041,7 +7990,7 @@
   <!-- MODAL NOVO/EDITAR -->
   <div class="modal-backdrop" id="modalBackdrop" onclick="handleBackdropClick(event)">
     <div class="modal">
-      <button class="modal-close" onclick="closeModal()">
+      <button class="modal-close" onclick="closeModal()" aria-label="Fechar formulário">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
           <line x1="18" y1="6" x2="6" y2="18" />
           <line x1="6" y1="6" x2="18" y2="18" />
@@ -6177,7 +8126,7 @@
   <!-- MODAL NOVA PLATAFORMA -->
   <div class="modal-backdrop" id="platformBackdrop" onclick="handlePlatformBackdrop(event)">
     <div class="modal" style="max-width:460px">
-      <button class="modal-close" onclick="closePlatformCreatorModal()">
+      <button class="modal-close" onclick="closePlatformCreatorModal()" aria-label="Fechar nova plataforma">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
           <line x1="18" y1="6" x2="6" y2="18" />
           <line x1="6" y1="6" x2="18" y2="18" />
@@ -6210,7 +8159,7 @@
   <!-- MODAL SELECIONAR PLATAFORMA -->
   <div class="modal-backdrop" id="platformPickerBackdrop" onclick="handlePlatformPickerBackdrop(event)">
     <div class="modal" style="max-width:460px">
-      <button class="modal-close" onclick="closePlatformPickerModal()">
+      <button class="modal-close" onclick="closePlatformPickerModal()" aria-label="Fechar plataformas">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
           <line x1="18" y1="6" x2="6" y2="18" />
           <line x1="6" y1="6" x2="18" y2="18" />
@@ -6225,7 +8174,7 @@
   <!-- MODAL SYNC -->
   <div class="modal-backdrop" id="settingsBackdrop" onclick="handleSettingsBackdrop(event)">
     <div class="modal settings-modal">
-      <button class="modal-close" onclick="closeSettings()">
+      <button class="modal-close" onclick="closeSettings()" aria-label="Fechar sincronização">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
           <line x1="18" y1="6" x2="6" y2="18" />
           <line x1="6" y1="6" x2="18" y2="18" />
@@ -7004,8 +8953,11 @@
     // ── FILTRO / RENDER ──
     function filterAnimes() {
       const query = document.getElementById('searchInput').value.toLowerCase();
+      syncSearchButtonState();
       document.querySelectorAll('.anime-card').forEach(card => {
-        const title = card.querySelector('.card-title').textContent.toLowerCase();
+        const titleNode = card.querySelector('.card-title, .completed-title');
+        if (!titleNode) return;
+        const title = titleNode.textContent.toLowerCase();
         const id = card.id.replace('card-', '');
         const anime = animes.find(a => a.id === id);
         let visible = title.includes(query);
@@ -7028,13 +8980,22 @@
           if (pill) { pill.classList.add('active'); pill.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' }); }
         }
       });
-    }, { threshold: 0.6 });
+    }, { root: swipeArea, threshold: 0.6 });
 
     function switchTab(tab, el) {
       activeTab = tab;
       document.getElementById('searchInput').value = '';
+      closeSearch();
       filterAnimes();
-      document.getElementById('tab-' + tab).scrollIntoView({ behavior: 'smooth', inline: 'center' });
+      const tabIndex = TABS_ORDER.indexOf(tab);
+      if (tabIndex < 0) return;
+      document.querySelectorAll('.stat-pill').forEach(p => p.classList.remove('active'));
+      const pill = el || document.querySelector(`[data-tab="${tab}"]`);
+      if (pill) {
+        pill.classList.add('active');
+        pill.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+      }
+      swipeArea.scrollTo({ left: tabIndex * swipeArea.clientWidth, behavior: 'smooth' });
     }
 
     // SVG placeholders for empty states
@@ -7050,6 +9011,9 @@
       TABS_ORDER.forEach(tab => {
         const grid = document.getElementById('grid-' + tab);
         const items = animes.filter(a => a.status === tab && !a.deleted);
+        if (tab === 'concluido') {
+          items.sort((a, b) => new Date(b.concludedAt || b.updatedAt || 0) - new Date(a.concludedAt || a.updatedAt || 0));
+        }
         document.getElementById('count-' + tab).textContent = items.length;
         const sectionLabel = document.querySelector(`#tab-${tab} .section-label`);
         if (sectionLabel) sectionLabel.dataset.count = items.length;
@@ -7184,9 +9148,6 @@
          onload="this.style.display='';this.nextElementSibling.style.display='none';loadCardArtwork(this)">`
         : '';
       const placeholderStyle = cardImage ? 'style="display:none"' : '';
-      const concludedBar = isCompleted
-        ? `<div class="concluded-overlay"><span class="concluded-copy"><strong>Concluído</strong>${anime.concludedAt ? `<time>${formatDate(anime.concludedAt)}</time>` : ''}</span></div>` : '';
-
       // Platform icons (on cover image)
       const platformIconsHTML = (anime.platforms && anime.platforms.length)
         ? `<div class="card-platform-icons">
@@ -7213,19 +9174,19 @@
 
       const readonly = !isWatching ? ' readonly' : '';
       const metricCount = isBacklog ? 0 : 1 + (hasSeason ? 1 : 0) + (hasManga ? 1 : 0);
-      const seasonRow = !isBacklog && hasSeason ? `<div class="counter-row">
+      const seasonRow = !isBacklog && hasSeason ? `<div class="counter-row counter-season">
     <span class="counter-label">${isCompleted ? 'Temporadas vistas' : 'Temporada'}</span>
     <button class="counter-btn" type="button" aria-label="Diminuir temporada de ${escHtml(anime.title)}" onclick="changeValue('${anime.id}','season',-1)">−</button>
     <input class="counter-input" aria-label="Temporada atual de ${escHtml(anime.title)}" type="number" value="${anime.season}" min="1" data-field="season" onchange="updateField('${anime.id}','season',this.value)"${readonly}>
     <button class="counter-btn" type="button" aria-label="Aumentar temporada de ${escHtml(anime.title)}" onclick="changeValue('${anime.id}','season',1)">+</button>
   </div>` : '';
-      const chapterRow = !isBacklog && hasManga ? `<div class="counter-row">
+      const chapterRow = !isBacklog && hasManga ? `<div class="counter-row counter-chapter">
     <span class="counter-label">${isCompleted ? 'Capítulos lidos' : 'Capítulo'}</span>
     <button class="counter-btn" type="button" aria-label="Diminuir capítulo de ${escHtml(anime.title)}" onclick="changeValue('${anime.id}','chapter',-1)">−</button>
     <input class="counter-input" aria-label="Capítulo atual de ${escHtml(anime.title)}" type="number" value="${anime.chapter}" min="0" data-field="chapter" onchange="updateField('${anime.id}','chapter',this.value)"${readonly}>
     <button class="counter-btn" type="button" aria-label="Aumentar capítulo de ${escHtml(anime.title)}" onclick="changeValue('${anime.id}','chapter',1)">+</button>
   </div>` : '';
-      const episodeRow = !isBacklog ? `<div class="counter-row">
+      const episodeRow = !isBacklog ? `<div class="counter-row counter-episode">
     <span class="counter-label">${isCompleted ? 'Episódios vistos' : 'Episódio'}</span>
     <button class="counter-btn" type="button" aria-label="Diminuir episódio de ${escHtml(anime.title)}" onclick="changeValue('${anime.id}','episode',-1)">−</button>
     <input class="counter-input" aria-label="Episódio atual de ${escHtml(anime.title)}" type="number" value="${anime.episode}" min="0" data-field="episode" onchange="updateField('${anime.id}','episode',this.value)"${readonly}>
@@ -7234,7 +9195,35 @@
       const selectEl = `<select class="status-select" aria-label="Mover ${escHtml(anime.title)} para outra lista" onchange="updateStatus('${anime.id}', this.value)">
     ${Object.entries(STATUS_MAP).map(([k, v]) => `<option value="${k}" ${k === anime.status ? 'selected' : ''}>${v.label}</option>`).join('')}
   </select>`;
-      const selectBlock = `<div class="status-control"><span class="status-control-label">Lista</span>${selectEl}</div>`;
+      const selectBlock = `<div class="status-control"><span class="status-control-label">Status</span>${selectEl}</div>`;
+
+      if (isCompleted) {
+        const completionMetrics = [
+          { label: Number(anime.episode) === 1 ? 'episódio' : 'episódios', value: anime.episode },
+          ...(hasSeason ? [{ label: Number(anime.season) === 1 ? 'temporada' : 'temporadas', value: anime.season }] : []),
+          ...(hasManga ? [{ label: Number(anime.chapter) === 1 ? 'capítulo' : 'capítulos', value: anime.chapter }] : [])
+        ].map(metric => `<div class="completion-metric">
+          <strong>${escHtml(metric.value ?? 0)}</strong>
+          <span>${metric.label}</span>
+        </div>`).join('');
+
+        card.innerHTML = `
+    <div class="card-cover"${coverStyle} onclick="openModal('${anime.id}')" title="Clique para editar">
+      ${coverHTML}
+      <div class="card-cover-placeholder" ${placeholderStyle}>${PLACEHOLDER_SVG}</div>
+    </div>
+    <div class="completed-content" onclick="openModal('${anime.id}')" title="Clique para editar">
+      <div class="completed-title">${escHtml(anime.title)}</div>
+      <div class="completion-date">
+        <span>Concluído</span>
+        ${anime.concludedAt
+          ? `<time datetime="${escHtml(anime.concludedAt)}">${formatLongDate(anime.concludedAt)}</time>`
+          : '<em>Data não registrada</em>'}
+      </div>
+      <div class="completion-metrics metric-count-${metricCount}">${completionMetrics}</div>
+    </div>`;
+        return card;
+      }
 
       card.innerHTML = `
     <div class="card-cover"${coverStyle} onclick="openModal('${anime.id}')" title="Clique para editar">
@@ -7242,7 +9231,6 @@
       <div class="card-cover-placeholder" ${placeholderStyle}>${PLACEHOLDER_SVG}</div>
       ${genreOverlayHTML}
       ${platformIconsHTML}
-      ${concludedBar}
     </div>
     <div class="status-badge ${sInfo.badge}"><span class="status-badge-dot"></span>${sInfo.label}</div>
     <div class="card-body">
@@ -7250,7 +9238,7 @@
         <div class="card-title">${escHtml(anime.title)}</div>
         <div class="card-mobile-metadata">${platformsMobileHTML}${genresMobileHTML}</div>
       </div>
-      ${!isBacklog ? `<div class="card-counters metric-count-${metricCount}">${episodeRow}${seasonRow}${chapterRow}</div>` : ''}
+      ${!isBacklog ? `<div class="card-counters metric-count-${metricCount}">${seasonRow}${episodeRow}${chapterRow}</div>` : ''}
       ${selectBlock}
     </div>`;
       return card;
@@ -7258,6 +9246,10 @@
     function escHtml(str) { return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
     function escJs(str) { return String(str).replace(/\\/g, '\\\\').replace(/'/g, "\\'").replace(/\n/g, '\\n').replace(/\r/g, ''); }
     function formatDate(iso) { if (!iso) return ''; return new Date(iso).toLocaleDateString('pt-BR'); }
+    function formatLongDate(iso) {
+      if (!iso) return '';
+      return new Intl.DateTimeFormat('pt-BR', { day: '2-digit', month: 'long', year: 'numeric' }).format(new Date(iso));
+    }
     function genId() { return Date.now().toString(36) + Math.random().toString(36).slice(2); }
     function now() { return new Date().toISOString(); }
 
@@ -7464,9 +9456,52 @@
       } finally { isSyncing = false; }
     }
     function toggleHeader() {
-      const collapsed = document.querySelector('header').classList.toggle('header-collapsed');
+      const header = document.querySelector('header');
+      const toggle = document.getElementById('headerToggle');
+      closeSearch();
+      const collapsed = header.classList.toggle('header-collapsed');
+      toggle?.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
+      toggle?.setAttribute('aria-label', collapsed ? 'Abrir opções do aplicativo' : 'Fechar opções do aplicativo');
       localStorage.setItem('header_collapsed', collapsed ? '1' : '0');
     }
+
+    function syncSearchButtonState() {
+      const input = document.getElementById('searchInput');
+      const button = document.getElementById('headerSearch');
+      if (!input || !button) return;
+      button.classList.toggle('has-query', input.value.trim().length > 0);
+    }
+
+    function closeSearch() {
+      const header = document.querySelector('header');
+      const button = document.getElementById('headerSearch');
+      header?.classList.remove('search-open');
+      button?.setAttribute('aria-expanded', 'false');
+    }
+
+    function toggleSearch(event) {
+      event?.stopPropagation();
+      const header = document.querySelector('header');
+      const button = document.getElementById('headerSearch');
+      const input = document.getElementById('searchInput');
+      if (!header || !button || !input) return;
+      const opening = !header.classList.contains('search-open');
+      header.classList.toggle('search-open', opening);
+      button.setAttribute('aria-expanded', opening ? 'true' : 'false');
+      if (opening) requestAnimationFrame(() => input.focus({ preventScroll: true }));
+    }
+
+    document.addEventListener('pointerdown', event => {
+      if (!event.target.closest('header')) closeSearch();
+      const header = document.querySelector('header');
+      if (header && !event.target.closest('header') && !header.classList.contains('header-collapsed')) {
+        header.classList.add('header-collapsed');
+        const toggle = document.getElementById('headerToggle');
+        toggle?.setAttribute('aria-expanded', 'false');
+        toggle?.setAttribute('aria-label', 'Abrir opções do aplicativo');
+        localStorage.setItem('header_collapsed', '1');
+      }
+    });
     function scheduleGistSync() {
       if (!getToken()) return;
       clearTimeout(syncTimer);
@@ -7933,7 +9968,7 @@
     }
     function handleSettingsBackdrop(e) { if (e.target === document.getElementById('settingsBackdrop')) closeSettings(); }
     document.addEventListener('keydown', e => {
-      if (e.key === 'Escape') { closeModal(); closeSettings(); closePlatformCreatorModal(); closePlatformPickerModal(); closeDeviceConflictModal(); }
+      if (e.key === 'Escape') { closeSearch(); closeModal(); closeSettings(); closePlatformCreatorModal(); closePlatformPickerModal(); closeDeviceConflictModal(); }
     });
 
     // ── BUSCA DE IMAGEM ──
@@ -8480,7 +10515,10 @@
       btn.innerHTML = `<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M23 4v6h-6"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg> Buscar`;
     }
     // ── INICIALIZAÇÃO ──
-    setTimeout(() => document.getElementById('tab-' + activeTab).scrollIntoView(), 0);
+    setTimeout(() => {
+      const initialTabIndex = TABS_ORDER.indexOf(activeTab);
+      swipeArea.scrollTo({ left: Math.max(0, initialTabIndex) * swipeArea.clientWidth, behavior: 'auto' });
+    }, 0);
     if (window.matchMedia('(max-width: 600px)').matches || localStorage.getItem('header_collapsed') === '1') {
       document.querySelector('header').classList.add('header-collapsed');
     }
