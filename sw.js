@@ -1,7 +1,7 @@
 // ── Anime Backlog Service Worker ──
-// v56: ordem consistente de temporada e episódio em todas as composições.
+// v86: status recebe um gradiente escuro com a cor semântica da lista.
 //      O HTML continua network-first e disponível offline pelo cache da PWA.
-const CACHE_NAME = 'anime-backlog-v56';
+const CACHE_NAME = 'anime-backlog-v86';
 
 const ASSETS_TO_CACHE = [
   './',

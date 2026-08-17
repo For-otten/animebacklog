@@ -2930,6 +2930,49 @@
       display: none;
     }
 
+    .status-editor {
+      min-width: 0;
+    }
+
+    .status-value {
+      display: inline-flex;
+      align-items: center;
+      min-height: 38px;
+      margin: 0;
+      padding: 0 2px;
+      border: 0;
+      background: transparent;
+      color: var(--text);
+      font: inherit;
+      font-size: 12px;
+      font-weight: 750;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .status-value:hover,
+    .status-value:focus-visible {
+      color: #fff;
+    }
+
+    .status-value:focus-visible {
+      outline: 1px solid rgba(169, 158, 255, 0.48);
+      outline-offset: 3px;
+    }
+
+    .status-editor:not(.is-editing) .status-select {
+      display: none;
+    }
+
+    .status-editor.is-editing .status-value {
+      display: none;
+    }
+
+    .status-editor.is-editing .status-select {
+      display: block;
+      width: 100%;
+    }
+
     .status-control .status-select {
       margin-bottom: 10px;
     }
@@ -4768,7 +4811,7 @@
       }
 
       /* Assistindo: células de controle mudam conforme 1, 2 ou 3 métricas. */
-      .status-acompanhando .card-counters.metric-count-1 {
+      .anime-card.status-acompanhando:not(.status-assistir):not(.status-concluido) .card-counters.metric-count-1 {
         grid-template-columns: 1fr;
       }
 
@@ -6093,7 +6136,59 @@
       }
 
       .anime-card:not(.status-assistir):not(.status-concluido) .card-counters.metric-count-1 {
+        width: min(240px, calc(100vw - 24px));
+        margin: 12px auto 0;
         grid-template-columns: minmax(0, 220px);
+        justify-content: center;
+      }
+
+      .anime-card.status-acompanhando:not(.status-assistir):not(.status-concluido) .card-counters.metric-count-1 {
+        width: calc(100vw - 24px);
+        margin: 12px 12px 0 calc(50% - 50vw + 12px);
+        padding: 0;
+        grid-template-columns: minmax(0, 1fr);
+        overflow: visible;
+        border: 0;
+        border-radius: 0;
+        background: transparent;
+      }
+
+      .anime-card.status-acompanhando:not(.status-assistir):not(.status-concluido) .card-counters.metric-count-1 .counter-row {
+        position: relative;
+        grid-template-areas: "label minus value plus spacer";
+        grid-template-columns: 66px 34px 64px 34px minmax(0, 1fr);
+        grid-template-rows: 1fr;
+        column-gap: 6px;
+        min-height: 44px;
+        padding: 5px 6px 5px 0;
+      }
+
+      .anime-card.status-acompanhando:not(.status-assistir):not(.status-concluido) .card-counters.metric-count-1 .counter-row::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 66px;
+        bottom: 0;
+        width: 156px;
+        z-index: 0;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 10px;
+        background: #14171e;
+        pointer-events: none;
+      }
+
+      .anime-card.status-acompanhando:not(.status-assistir):not(.status-concluido) .card-counters.metric-count-1 .counter-row > * {
+        position: relative;
+        z-index: 1;
+      }
+
+      .anime-card.status-acompanhando:not(.status-assistir):not(.status-concluido) .card-counters.metric-count-1 .counter-label {
+        align-self: center;
+        justify-self: start;
+        padding-left: 0;
+        color: #777d8a;
+        font-size: 8px;
+        letter-spacing: 0.75px;
       }
 
       .anime-card:not(.status-assistir):not(.status-concluido) .card-counters.metric-count-2 {
@@ -7609,27 +7704,49 @@
 
       .anime-card:not(.status-assistir):not(.status-concluido) .card-counters.metric-count-2 {
         --metric-columns: 2;
-        column-gap: 12px;
-        padding-inline: 9px;
+        column-gap: 8px;
+        padding-inline: 0;
       }
 
       .anime-card:not(.status-assistir):not(.status-concluido) .card-counters.metric-count-2::after {
-        content: '';
-        position: absolute;
-        top: 11px;
-        bottom: 11px;
-        left: 50%;
-        width: 1px;
-        background: rgba(255, 255, 255, 0.075);
-        transform: translateX(-0.5px);
-        pointer-events: none;
+        display: none;
       }
 
       .anime-card:not(.status-assistir):not(.status-concluido) .card-counters.metric-count-3 {
         --metric-columns: 2;
         grid-template-columns: repeat(2, minmax(0, 1fr));
         column-gap: 8px;
-        row-gap: 0;
+        row-gap: 8px;
+      }
+
+      .anime-card:not(.status-assistir):not(.status-concluido) .card-counters.metric-count-3::after {
+        display: none;
+      }
+
+      .anime-card:not(.status-assistir):not(.status-concluido) .card-counters.metric-count-2,
+      .anime-card:not(.status-assistir):not(.status-concluido) .card-counters.metric-count-3 {
+        padding: 0;
+        overflow: visible;
+        border: 0;
+        background: transparent;
+      }
+
+      .anime-card:not(.status-assistir):not(.status-concluido) .card-counters.metric-count-2 .counter-row,
+      .anime-card:not(.status-assistir):not(.status-concluido) .card-counters.metric-count-3 .counter-row {
+        position: relative;
+        isolation: isolate;
+      }
+
+      .anime-card:not(.status-assistir):not(.status-concluido) .card-counters.metric-count-2 .counter-row::before,
+      .anime-card:not(.status-assistir):not(.status-concluido) .card-counters.metric-count-3 .counter-row::before {
+        content: '';
+        position: absolute;
+        inset: 22px 3px 3px;
+        z-index: -1;
+        border: 1px solid rgba(255, 255, 255, 0.09);
+        border-radius: 10px;
+        background: #14171e;
+        pointer-events: none;
       }
 
       .anime-card:not(.status-assistir):not(.status-concluido) .counter-row,
@@ -7698,8 +7815,10 @@
       .anime-card:not(.status-assistir):not(.status-concluido) .card-counters.metric-count-3 .counter-chapter {
         grid-column: 1 / -1 !important;
         grid-row: 1;
+        width: min(220px, 100%);
+        justify-self: center;
         border-left: 0 !important;
-        border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+        border-bottom: 0;
       }
 
       .status-acompanhando .card-counters.metric-count-3 .counter-row,
@@ -7750,6 +7869,318 @@
         background-color: #14171e;
         color: #f0f1f4;
         font-size: 12px;
+      }
+
+      /* ── PROGRESS DOCK V68 ─────────────────────────────────────
+         Uma única superfície representa progresso; divisórias organizam
+         as métricas e somente os botões recebem fundo próprio. */
+      .anime-card:not(.status-assistir):not(.status-concluido) .card-counters.metric-count-1,
+      .anime-card:not(.status-assistir):not(.status-concluido) .card-counters.metric-count-2,
+      .anime-card:not(.status-assistir):not(.status-concluido) .card-counters.metric-count-3,
+      .anime-card.status-acompanhando:not(.status-assistir):not(.status-concluido) .card-counters.metric-count-1 {
+        width: calc(100vw - 12px);
+        margin: 12px 6px 0 calc(50% - 50vw + 6px);
+        padding: 5px;
+        gap: 0;
+        overflow: hidden;
+        border: 1px solid rgba(255, 255, 255, 0.055);
+        border-radius: 12px;
+        background: #14171e;
+        box-shadow: none;
+      }
+
+      .anime-card:not(.status-assistir):not(.status-concluido) .card-counters.metric-count-1 {
+        grid-template-columns: minmax(0, 1fr);
+        justify-content: stretch;
+      }
+
+      .anime-card:not(.status-assistir):not(.status-concluido) .card-counters.metric-count-2,
+      .anime-card:not(.status-assistir):not(.status-concluido) .card-counters.metric-count-3 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        column-gap: 0;
+        row-gap: 0;
+      }
+
+      .anime-card:not(.status-assistir):not(.status-concluido) .card-counters.metric-count-2::after,
+      .anime-card:not(.status-assistir):not(.status-concluido) .card-counters.metric-count-3::after,
+      .anime-card:not(.status-assistir):not(.status-concluido) .card-counters.metric-count-2 .counter-row::before,
+      .anime-card:not(.status-assistir):not(.status-concluido) .card-counters.metric-count-3 .counter-row::before,
+      .anime-card.status-acompanhando:not(.status-assistir):not(.status-concluido) .card-counters.metric-count-1 .counter-row::before {
+        display: none !important;
+      }
+
+      .anime-card:not(.status-assistir):not(.status-concluido) .card-counters.metric-count-2 .counter-row,
+      .anime-card:not(.status-assistir):not(.status-concluido) .card-counters.metric-count-3 .counter-row {
+        min-height: 62px;
+        padding: 4px 5px 5px;
+        border: 0 !important;
+        border-radius: 0;
+        background: transparent;
+      }
+
+      .anime-card:not(.status-assistir):not(.status-concluido) .card-counters.metric-count-2 .counter-episode {
+        border-left: 1px solid rgba(255, 255, 255, 0.07) !important;
+      }
+
+      .anime-card:not(.status-assistir):not(.status-concluido) .card-counters.metric-count-3 .counter-chapter {
+        width: 100%;
+        justify-self: stretch;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.07) !important;
+      }
+
+      .anime-card:not(.status-assistir):not(.status-concluido) .card-counters.metric-count-3 .counter-episode {
+        border-left: 1px solid rgba(255, 255, 255, 0.07) !important;
+      }
+
+      .status-acompanhando .card-counters.metric-count-3 .counter-chapter,
+      .status-acompanhando .card-counters.metric-count-3 .counter-chapter:not(:first-child) {
+        grid-template-columns: 34px minmax(64px, 120px) 34px;
+        justify-content: center;
+      }
+
+      .anime-card.status-acompanhando:not(.status-assistir):not(.status-concluido) .card-counters.metric-count-1 .counter-row {
+        grid-template-areas: "label minus value plus spacer";
+        grid-template-columns: 66px 34px 64px 34px minmax(0, 1fr);
+        grid-template-rows: 1fr;
+        min-height: 52px;
+        padding: 4px 5px;
+        column-gap: 6px;
+      }
+
+      .anime-card.status-acompanhando:not(.status-assistir):not(.status-concluido) .card-counters.metric-count-1 .counter-label {
+        padding-left: 6px;
+      }
+
+      /* ── INLINE PROGRESS V69 ───────────────────────────────────
+         Progresso e status passam a fazer parte do corpo do card,
+         sem superfícies aninhadas ou aparência de formulário. */
+      .anime-card:not(.status-assistir):not(.status-concluido) .card-counters.metric-count-1,
+      .anime-card:not(.status-assistir):not(.status-concluido) .card-counters.metric-count-2,
+      .anime-card:not(.status-assistir):not(.status-concluido) .card-counters.metric-count-3,
+      .anime-card.status-acompanhando:not(.status-assistir):not(.status-concluido) .card-counters.metric-count-1 {
+        width: calc(100vw - 24px);
+        margin: 12px 12px 0 calc(50% - 50vw + 12px);
+        padding: 0;
+        overflow: visible;
+        border: 0;
+        border-radius: 0;
+        background: transparent;
+      }
+
+      .anime-card:not(.status-assistir):not(.status-concluido) .card-counters.metric-count-2 .counter-row,
+      .anime-card:not(.status-assistir):not(.status-concluido) .card-counters.metric-count-3 .counter-row {
+        min-height: 62px;
+        padding: 4px 7px 7px;
+      }
+
+      .anime-card:not(.status-assistir):not(.status-concluido) .card-counters.metric-count-2 .counter-episode,
+      .anime-card:not(.status-assistir):not(.status-concluido) .card-counters.metric-count-3 .counter-episode {
+        border-left: 1px solid rgba(255, 255, 255, 0.075) !important;
+      }
+
+      .anime-card:not(.status-assistir):not(.status-concluido) .card-counters.metric-count-3 .counter-chapter {
+        padding-bottom: 10px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.075) !important;
+      }
+
+      .status-acompanhando .card-counters.metric-count-3 .counter-chapter,
+      .status-acompanhando .card-counters.metric-count-3 .counter-chapter:not(:first-child) {
+        grid-template-columns: 34px minmax(72px, 1fr) 34px;
+        justify-content: stretch;
+        padding-inline: 7px;
+      }
+
+      .anime-card.status-acompanhando:not(.status-assistir):not(.status-concluido) .card-counters.metric-count-1 .counter-row {
+        grid-template-areas: "label spacer minus value plus";
+        grid-template-columns: 66px minmax(0, 1fr) 34px 64px 34px;
+        min-height: 48px;
+        padding: 3px 0 5px;
+      }
+
+      .anime-card:not(.status-assistir):not(.status-concluido) .status-control {
+        grid-row: 3;
+        position: relative;
+        isolation: auto;
+        width: 100vw;
+        margin: 0 0 0 calc(50% - 50vw);
+        padding: 7px 12px 8px;
+        gap: 10px;
+        overflow: visible;
+        border-top: 1px solid rgba(255, 255, 255, 0.075);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.075);
+        border-radius: 0;
+        background:
+          linear-gradient(100deg,
+            rgba(var(--status-accent-rgb, 139, 145, 160), 0.17) 0%,
+            rgba(var(--status-accent-rgb, 139, 145, 160), 0.07) 52%,
+            #11141a 100%);
+        box-sizing: border-box;
+      }
+
+      .anime-card:not(.status-concluido) .status-value {
+        min-height: 30px;
+      }
+
+      .anime-card:not(.status-concluido) .status-editor.is-editing .status-select {
+        height: 32px;
+      }
+
+      .anime-card:not(.status-assistir):not(.status-concluido) .card-counters,
+      .anime-card:not(.status-assistir):not(.status-concluido) .card-counters.metric-count-1,
+      .anime-card:not(.status-assistir):not(.status-concluido) .card-counters.metric-count-2,
+      .anime-card:not(.status-assistir):not(.status-concluido) .card-counters.metric-count-3 {
+        grid-row: 4;
+        margin-top: 0;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.075);
+      }
+
+      .anime-card.status-acompanhando {
+        --status-accent: #9f95ff;
+        --status-accent-rgb: 159, 149, 255;
+      }
+
+      .anime-card.status-assistir {
+        --status-accent: #6f9ee8;
+        --status-accent-rgb: 111, 158, 232;
+      }
+
+      .anime-card.status-esperando {
+        --status-accent: #e9bd67;
+        --status-accent-rgb: 233, 189, 103;
+      }
+
+      .anime-card.status-dropado {
+        --status-accent: #ef7181;
+        --status-accent-rgb: 239, 113, 129;
+      }
+
+      .anime-card:not(.status-concluido) .status-editor {
+        position: relative;
+        padding-left: 12px;
+      }
+
+      .anime-card:not(.status-concluido) .status-editor::before {
+        content: '';
+        position: absolute;
+        top: 50%;
+        left: 0;
+        width: 2px;
+        height: 14px;
+        background: var(--status-accent, #8b91a0);
+        transform: translateY(-50%);
+      }
+
+      .anime-card:not(.status-assistir):not(.status-concluido) .status-select,
+      .anime-card.status-acompanhando .status-select,
+      .anime-card.status-esperando .status-select,
+      .anime-card.status-dropado .status-select {
+        height: 38px;
+        margin: 0;
+        padding-left: 0;
+        border: 0 !important;
+        border-radius: 0;
+        background-color: transparent !important;
+        box-shadow: none !important;
+      }
+
+      /* O fechamento reto pertence ao status; o card não desenha uma segunda
+         linha arredondada por baixo dele. */
+      .anime-card:not(.status-assistir):not(.status-concluido) {
+        border-bottom-right-radius: 0;
+        border-bottom-left-radius: 0;
+        box-shadow: none !important;
+      }
+
+      .anime-card:not(.status-concluido) .status-select {
+        color: #f0f1f4 !important;
+      }
+
+      .anime-card.status-assistir .card-cover::before {
+        display: none !important;
+      }
+
+      /* Divisores explícitos em qualquer quantidade de gêneros. */
+      .anime-card:not(.status-assistir):not(.status-concluido) .card-mobile-metadata .card-genres-mobile .genre-tag-mobile + .genre-tag-mobile {
+        border-left: 1px solid rgba(255, 255, 255, 0.22) !important;
+      }
+
+      /* A legenda cromática fica no divisor entre o nome da lista e o total. */
+      #tab-acompanhando .section-label::after { border-left: 2px solid #9f95ff; }
+      #tab-assistir .section-label::after { border-left: 2px solid #6f9ee8; }
+      #tab-esperando .section-label::after { border-left: 2px solid #e9bd67; }
+      #tab-concluido .section-label::after { border-left: 2px solid #61d3a4; }
+      #tab-dropado .section-label::after { border-left: 2px solid #ef7181; }
+
+      .anime-card:not(.status-assistir):not(.status-concluido) .status-select:focus {
+        outline: 1px solid rgba(169, 158, 255, 0.48);
+        outline-offset: 2px;
+      }
+
+      /* Duas ou mais métricas formam um bloco visual único; uma métrica
+         continua leve e integrada diretamente ao corpo do card. */
+      .anime-card:not(.status-assistir):not(.status-concluido) .card-counters.metric-count-2,
+      .anime-card:not(.status-assistir):not(.status-concluido) .card-counters.metric-count-3 {
+        width: calc(100vw - 12px);
+        margin: 12px 6px 0 calc(50% - 50vw + 6px);
+        padding: 5px;
+        overflow: hidden;
+        border: 1px solid rgba(255, 255, 255, 0.055);
+        border-radius: 12px;
+        background: #14171e;
+      }
+
+      /* O progresso usa uma superfície calma e própria. A arte fica reservada
+         à apresentação e aos metadados, evitando repetir o mesmo efeito. */
+      .anime-card:not(.status-assistir):not(.status-concluido) .card-counters.metric-count-1,
+      .anime-card:not(.status-assistir):not(.status-concluido) .card-counters.metric-count-2,
+      .anime-card:not(.status-assistir):not(.status-concluido) .card-counters.metric-count-3,
+      .anime-card.status-acompanhando:not(.status-assistir):not(.status-concluido) .card-counters.metric-count-1 {
+        width: 100vw;
+        margin: 0 0 0 calc(50% - 50vw);
+        position: relative;
+        padding: 11px 8px 10px;
+        overflow: visible;
+        border: 0;
+        border-radius: 0;
+        background: linear-gradient(180deg, #151820 0%, #10131a 100%);
+        box-shadow: none;
+      }
+
+      .anime-card:not(.status-assistir):not(.status-concluido) .card-counters.metric-count-1::before,
+      .anime-card:not(.status-assistir):not(.status-concluido) .card-counters.metric-count-2::before,
+      .anime-card:not(.status-assistir):not(.status-concluido) .card-counters.metric-count-3::before,
+      .anime-card:not(.status-assistir):not(.status-concluido) .card-counters.metric-count-1::after,
+      .anime-card:not(.status-assistir):not(.status-concluido) .card-counters.metric-count-2::after,
+      .anime-card:not(.status-assistir):not(.status-concluido) .card-counters.metric-count-3::after {
+        display: none !important;
+      }
+
+      .anime-card:not(.status-assistir):not(.status-concluido) .card-counters.metric-count-1 .counter-row,
+      .anime-card:not(.status-assistir):not(.status-concluido) .card-counters.metric-count-2 .counter-row,
+      .anime-card:not(.status-assistir):not(.status-concluido) .card-counters.metric-count-3 .counter-row {
+        position: relative;
+        z-index: 1;
+      }
+
+      .anime-card:not(.status-assistir):not(.status-concluido) .card-counters .counter-btn {
+        border: 0 !important;
+        background: transparent !important;
+        box-shadow: none !important;
+      }
+
+      .anime-card:not(.status-assistir):not(.status-concluido) .card-counters .counter-btn:hover,
+      .anime-card:not(.status-assistir):not(.status-concluido) .card-counters .counter-btn:focus-visible {
+        background: rgba(255, 255, 255, 0.07) !important;
+      }
+
+      .anime-card:not(.status-assistir):not(.status-concluido) .card-counters .counter-btn:active {
+        background: rgba(255, 255, 255, 0.11) !important;
+      }
+
+      .anime-card:not(.status-assistir):not(.status-concluido) .card-counters.metric-count-1,
+      .anime-card:not(.status-assistir):not(.status-concluido) .card-counters.metric-count-2,
+      .anime-card:not(.status-assistir):not(.status-concluido) .card-counters.metric-count-3 {
+        border-bottom: 1px solid rgba(255, 255, 255, 0.075);
       }
 
       .mobile-bottom-bar {
@@ -8293,6 +8724,8 @@
         label: 'Prime Video',
         slug: 'primevideo',
         color: '#00A8E1',
+        logo: 'https://www.google.com/s2/favicons?domain=primevideo.com&sz=128',
+        fallbackIcon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13.5c4.5 3.2 10.7 3.4 16 .2"/><path d="m16.7 12.7 3.3 1-1.6 3"/></svg>`,
       },
       {
         label: 'Max',
@@ -8307,6 +8740,8 @@
         label: 'Disney+',
         slug: 'disneyplus',
         color: '#113CCF',
+        logo: 'https://www.google.com/s2/favicons?domain=disneyplus.com&sz=128',
+        fallbackIcon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 10c3.2-5.2 10.7-7.2 16.8-3.5"/><path d="M6.5 10v8h2.2c2.7 0 4.5-1.6 4.5-4s-1.8-4-4.5-4H6.5Z"/><path d="M18 11v6M15 14h6"/></svg>`,
       },
     ];
 
@@ -8443,6 +8878,12 @@
       const style = `--platform-color:${getPlatformColor(meta.label)};`;
       if (meta.icon) {
         return `<span class="platform-icon platform-icon-svg" style="${style}color:var(--platform-color)">${meta.icon}</span>`;
+      }
+      if (meta.logo) {
+        return `<span class="platform-icon platform-icon-img" style="${style}" title="${escHtml(meta.label)}">
+          <img src="${escHtml(meta.logo)}" alt="${escHtml(meta.label)}" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+          <span class="platform-fallback" style="display:none;color:var(--platform-color)">${meta.fallbackIcon || ''}</span>
+        </span>`;
       }
       if (meta.slug) {
         return `<span class="platform-icon platform-icon-img" style="${style}">
@@ -9192,10 +9633,10 @@
     <input class="counter-input" aria-label="Episódio atual de ${escHtml(anime.title)}" type="number" value="${anime.episode}" min="0" data-field="episode" onchange="updateField('${anime.id}','episode',this.value)"${readonly}>
     <button class="counter-btn" type="button" aria-label="Aumentar episódio de ${escHtml(anime.title)}" onclick="changeValue('${anime.id}','episode',1)">+</button>
   </div>` : '';
-      const selectEl = `<select class="status-select" aria-label="Mover ${escHtml(anime.title)} para outra lista" onchange="updateStatus('${anime.id}', this.value)">
+      const selectEl = `<select class="status-select" aria-label="Alterar status de ${escHtml(anime.title)}" onchange="updateStatus('${anime.id}', this.value)" onblur="finishStatusEdit(this)" onkeydown="if(event.key === 'Escape') finishStatusEdit(this)">
     ${Object.entries(STATUS_MAP).map(([k, v]) => `<option value="${k}" ${k === anime.status ? 'selected' : ''}>${v.label}</option>`).join('')}
   </select>`;
-      const selectBlock = `<div class="status-control"><span class="status-control-label">Status</span>${selectEl}</div>`;
+      const selectBlock = `<div class="status-control"><span class="status-control-label">Status</span><div class="status-editor"><button class="status-value" type="button" aria-haspopup="listbox" aria-label="Editar status de ${escHtml(anime.title)}" onclick="beginStatusEdit(this)">${escHtml(sInfo.label)}</button>${selectEl}</div></div>`;
 
       if (isCompleted) {
         const completionMetrics = [
@@ -9236,9 +9677,9 @@
     <div class="card-body">
       <div class="card-heading">
         <div class="card-title">${escHtml(anime.title)}</div>
-        <div class="card-mobile-metadata">${platformsMobileHTML}${genresMobileHTML}</div>
       </div>
       ${!isBacklog ? `<div class="card-counters metric-count-${metricCount}">${seasonRow}${episodeRow}${chapterRow}</div>` : ''}
+      <div class="card-mobile-metadata">${platformsMobileHTML}${genresMobileHTML}</div>
       ${selectBlock}
     </div>`;
       return card;
@@ -9347,6 +9788,23 @@
       touchAnime(anime); saveData(); renderAll();
       switchTab(newStatus, document.querySelector(`[data-tab="${newStatus}"]`));
       showToast('Status atualizado.');
+    }
+
+    function beginStatusEdit(trigger) {
+      const editor = trigger.closest('.status-editor');
+      const select = editor?.querySelector('.status-select');
+      if (!editor || !select) return;
+      editor.classList.add('is-editing');
+      select.focus({ preventScroll: true });
+      if (typeof select.showPicker === 'function') {
+        try { select.showPicker(); } catch { /* o seletor visível continua editável */ }
+      }
+    }
+
+    function finishStatusEdit(select) {
+      const editor = select?.closest('.status-editor');
+      if (!editor) return;
+      requestAnimationFrame(() => editor.classList.remove('is-editing'));
     }
 
     // ── SYNC: PAYLOAD ──
