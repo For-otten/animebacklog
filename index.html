@@ -1042,7 +1042,6 @@
       color: var(--text);
       box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
       animation: toastIn 0.3s ease both;
-      pointer-events: auto;
       display: flex;
       align-items: center;
       gap: 8px;
@@ -2856,7 +2855,9 @@
       }
 
       .toast-container {
-        bottom: 95px;
+        right: 12px;
+        bottom: calc(132px + env(safe-area-inset-bottom));
+        left: 12px;
       }
     }
 
@@ -8636,569 +8637,474 @@
 
     }
 
-    /* ── DESKTOP LIBRARY SHELL V103 ──────────────────────────────
-       Em monitores amplos, navegação e utilidades formam uma rail lateral.
-       O catálogo vira um palco central estável de três colunas. */
-    @media (min-width: 1440px) {
+    .library-sidebar {
+      display: contents;
+    }
+
+    .desktop-add,
+    .desktop-library-context {
+      display: none;
+    }
+
+    @media (min-width: 1200px) {
       :root {
-        --desktop-rail: 252px;
-        --desktop-stage: 1400px;
+        --desktop-rail: clamp(238px, 16vw, 344px);
+        --desktop-gutter: clamp(24px, 2.3vw, 46px);
+        --desktop-context: 0px;
       }
 
       body {
-        background:
-          radial-gradient(circle at 66% -15%, rgba(139, 124, 246, 0.055), transparent 38%),
-          #0c0f14;
+        display: grid;
+        grid-template-columns: var(--desktop-rail) minmax(0, 1fr);
+        grid-template-rows: minmax(0, 1fr);
       }
 
-      header {
-        position: fixed !important;
-        inset: 0 auto 0 0 !important;
-        z-index: 70;
-        display: block !important;
-        width: var(--desktop-rail) !important;
-        height: 100dvh !important;
-        min-height: 620px;
-        padding: 20px !important;
-        overflow: hidden;
-        border: 0 !important;
-        border-right: 1px solid rgba(255, 255, 255, 0.075) !important;
-        background:
-          linear-gradient(180deg, rgba(17, 20, 27, 0.98), rgba(11, 14, 19, 0.99));
-        box-shadow: 24px 0 70px rgba(0, 0, 0, 0.16);
+      .library-sidebar {
+        grid-area: 1 / 1;
+        display: grid;
+        grid-template-rows: auto auto auto minmax(min-content, 1fr) auto;
+        align-content: start;
+        align-items: start;
+        gap: 20px;
+        overflow-y: auto;
+        padding: 30px clamp(20px, 1.8vw, 33px) 24px;
+        border-right: 1px solid var(--border);
+        background: var(--surface);
+        z-index: 10;
       }
 
-      header::after {
-        content: '';
-        position: absolute;
-        inset: 0 0 auto;
-        height: 190px;
-        pointer-events: none;
-        background: linear-gradient(145deg, rgba(139, 124, 246, 0.08), transparent 62%);
+      .library-sidebar > header,
+      .library-sidebar .header-collapsible {
+        display: contents !important;
       }
 
-      .header-top-row {
-        position: relative;
-        z-index: 2;
-        display: flex !important;
-        align-items: center;
-        width: 100%;
-        min-height: 42px;
-        padding: 0 !important;
+      .library-sidebar .header-top-row {
+        grid-row: 1;
+        display: flex;
+        padding: 0;
       }
 
-      .header-top-row .logo {
-        flex: 1 1 auto;
-        width: auto !important;
-        gap: 10px;
+      .library-sidebar .logo-mark {
+        width: 42px;
+        height: 42px;
       }
 
-      .logo-mark {
-        width: 34px;
-        height: 34px;
-        border-radius: 7px;
+      .library-sidebar .logo-main {
+        font-size: 21px;
       }
 
-      .logo-main {
-        font-size: 18px;
-      }
-
-      .logo-sub {
-        letter-spacing: 2.2px;
-      }
-
-      .header-btns {
-        flex: 0 0 auto;
-        width: auto !important;
-        margin-left: auto;
-      }
-
-      .header-search,
-      .header-add,
-      .header-toggle {
+      .library-sidebar .header-btns,
+      .library-sidebar .header-actions .btn-primary {
         display: none !important;
       }
 
-      .sync-mini {
+      .library-sidebar .search-box {
+        grid-row: 2;
+        position: relative;
+        inset: auto;
         display: flex !important;
-        width: 34px;
-        height: 34px;
-        border: 1px solid rgba(255, 255, 255, 0.08);
-        border-radius: 7px;
-        background: rgba(255, 255, 255, 0.025);
-      }
-
-      .header-collapsible,
-      .header-collapsible.open {
-        position: static !important;
-        display: block !important;
-        width: auto !important;
-        max-height: none !important;
-        margin: 0 !important;
-        padding: 0 !important;
-        overflow: visible !important;
-        border: 0 !important;
-        opacity: 1 !important;
-        visibility: visible !important;
-        transform: none !important;
-        pointer-events: auto !important;
-      }
-
-      .search-box {
-        position: absolute;
-        top: 82px;
-        left: 20px;
-        right: 20px;
-        z-index: 3;
-        display: flex !important;
-        width: auto;
-        height: 42px;
-        margin: 0 !important;
-        border-color: rgba(255, 255, 255, 0.09);
-        border-radius: 8px;
-        background: rgba(7, 9, 13, 0.58);
-      }
-
-      .search-input {
-        font-size: 12px;
-      }
-
-      .header-actions {
-        position: absolute;
-        right: 20px;
-        bottom: 20px;
-        left: 20px;
-        z-index: 3;
-        display: grid !important;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 8px;
-        width: auto !important;
-        margin: 0 !important;
-      }
-
-      .header-actions::before {
-        content: 'Dados e sincronização';
-        grid-column: 1 / -1;
-        margin-bottom: 2px;
-        color: #747b89;
-        font-size: 8px;
-        font-weight: 800;
-        letter-spacing: 1.45px;
-        text-transform: uppercase;
-      }
-
-      .header-actions .sync-indicator {
-        grid-column: 1 / -1;
-        justify-content: flex-start;
         width: 100%;
-        min-height: 38px;
-        border-radius: 7px;
+        min-height: 44px;
+        margin: 8px 0 0 !important;
       }
 
-      .header-actions .btn {
+      .library-sidebar .search-input {
+        font-size: 13px;
+      }
+
+      .library-sidebar .desktop-add {
+        grid-row: 3;
+        display: flex;
         justify-content: center;
-        width: 100%;
-        min-width: 0;
-        min-height: 38px;
-        padding-inline: 8px;
-        border-radius: 7px;
-        font-size: 10px;
+        min-height: 44px;
+        border-radius: 8px;
+        font-size: 14px;
       }
 
-      .header-actions .btn-primary {
-        position: fixed;
-        top: 140px;
-        left: 20px;
-        z-index: 74;
-        width: calc(var(--desktop-rail) - 40px);
-        min-height: 42px;
-        border: 1px solid rgba(169, 158, 255, 0.32);
-        background: #8b7cf6;
-        color: #0b0c11;
-        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.22);
-      }
-
-      .stats-bar {
-        position: fixed !important;
-        top: 210px !important;
-        left: 20px !important;
-        z-index: 75;
-        display: flex !important;
-        flex-direction: column;
-        align-items: stretch;
-        width: calc(var(--desktop-rail) - 40px) !important;
+      .library-sidebar .stats-bar {
+        grid-row: 4;
+        position: static !important;
+        display: grid !important;
+        width: 100% !important;
         height: auto !important;
-        gap: 4px;
+        gap: 5px;
         margin: 0 !important;
-        padding: 27px 0 0 !important;
+        padding: 16px 0 0 !important;
         overflow: visible !important;
         border: 0 !important;
+        border-top: 1px solid var(--border) !important;
         background: transparent !important;
       }
 
-      .stats-bar::before {
-        content: 'Sua biblioteca';
-        position: absolute;
-        top: 0;
-        left: 8px;
-        color: #747b89;
-        font-size: 8px;
-        font-weight: 800;
-        letter-spacing: 1.45px;
-        text-transform: uppercase;
-      }
-
-      .stat-pill {
+      .library-sidebar .stat-pill {
         --nav-accent: #9f95ff;
         position: relative;
         display: grid !important;
         grid-template-columns: 18px minmax(0, 1fr) auto;
         align-items: center;
+        gap: 12px;
         width: 100%;
-        min-width: 0;
-        min-height: 40px;
-        gap: 9px;
-        padding: 0 11px !important;
-        overflow: hidden;
+        min-height: 46px;
+        margin: 0;
+        padding: 0 13px !important;
         border: 0 !important;
         border-radius: 7px !important;
         background: transparent !important;
-        color: #8a909d !important;
+        color: var(--text-muted);
       }
 
-      .stat-pill[data-tab="assistir"] { --nav-accent: #6f9ee8; }
-      .stat-pill[data-tab="esperando"] { --nav-accent: #e9bd67; }
-      .stat-pill[data-tab="concluido"] { --nav-accent: #61d3a4; }
-      .stat-pill[data-tab="dropado"] { --nav-accent: #ef7181; }
+      .library-sidebar .stat-pill[data-tab="assistir"] { --nav-accent: #6f9ee8; }
+      .library-sidebar .stat-pill[data-tab="esperando"] { --nav-accent: #e9bd67; }
+      .library-sidebar .stat-pill[data-tab="concluido"] { --nav-accent: #61d3a4; }
+      .library-sidebar .stat-pill[data-tab="dropado"] { --nav-accent: #ef7181; }
 
-      .stat-pill::before {
-        content: '';
-        position: absolute;
-        top: 9px;
-        bottom: 9px;
-        left: 0;
-        width: 2px;
-        background: transparent;
+      .library-sidebar .stat-pill::after {
+        display: none;
       }
 
-      .stat-pill:hover {
-        background: rgba(255, 255, 255, 0.035) !important;
-        color: #d6d9e0 !important;
+      .library-sidebar .stat-pill:hover,
+      .library-sidebar .stat-pill.active {
+        color: var(--text) !important;
+        background: rgba(255, 255, 255, 0.055) !important;
       }
 
-      .stat-pill.active {
-        background: linear-gradient(90deg, rgba(159, 149, 255, 0.12), rgba(159, 149, 255, 0.035)) !important;
-        color: #f3f4f7 !important;
-        box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.04);
+      .library-sidebar .stat-pill.active {
+        box-shadow: inset 2px 0 var(--nav-accent);
       }
 
-      .stat-pill.active::before {
-        background: var(--nav-accent);
+      .library-sidebar .stat-icon {
+        width: 17px;
+        height: 17px;
       }
 
-      .stat-pill .stat-icon {
-        width: 16px;
-        height: 16px;
+      .library-sidebar .stat-pill.active .stat-icon {
         color: var(--nav-accent);
-        opacity: 0.82;
       }
 
-      .stat-pill .stat-label {
-        font-size: 11px;
+      .library-sidebar .stat-label {
+        font-size: 14px;
         font-weight: 700;
         letter-spacing: 0;
         text-align: left;
+        text-transform: none;
       }
 
-      .stat-pill .stat-count {
-        min-width: 22px;
-        color: #747b89;
-        font-size: 10px;
+      .library-sidebar .stat-count {
+        min-width: 2ch;
+        margin: 0;
+        padding: 0;
+        border: 0;
+        background: transparent;
+        color: inherit;
+        font-size: 12px;
         font-variant-numeric: tabular-nums;
         text-align: right;
       }
 
+      .library-sidebar .header-actions {
+        grid-row: 5;
+        position: static;
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 16px 0 0 !important;
+        border-top: 1px solid var(--border);
+      }
+
+      .library-sidebar .header-actions .sync-indicator {
+        grid-column: 1 / -1;
+        justify-content: flex-start;
+      }
+
+      .library-sidebar .header-actions .btn,
+      .library-sidebar .header-actions .sync-indicator {
+        min-width: 0;
+        min-height: 40px;
+        padding-inline: 9px;
+        border-radius: 7px;
+        font-size: 12px;
+      }
+
       main#swipeArea {
-        z-index: auto !important;
-        width: calc(100% - var(--desktop-rail)) !important;
-        height: 100dvh !important;
-        margin: 0 0 0 var(--desktop-rail) !important;
-        padding: 0 !important;
+        grid-area: 1 / 2;
+        display: block;
+        width: 100%;
+        height: 100%;
+        margin: 0;
+        padding: 0;
+        overflow: hidden;
+        scroll-snap-type: none;
       }
 
-      .tab-content {
-        padding: 0 30px 64px !important;
+      #swipeArea .tab-content {
+        display: none;
+        padding: 32px var(--desktop-gutter) 52px;
+        scrollbar-gutter: stable;
       }
 
-      .section-header {
-        position: relative;
-        max-width: var(--desktop-stage);
-        min-height: 86px;
-        margin: 0 auto 24px !important;
-        padding: 34px 0 0 !important;
+      #swipeArea .tab-content[data-active] {
+        display: block;
       }
 
-      .section-label {
-        color: #c8ccd5;
-        font-size: 11px;
-        letter-spacing: 2.4px;
+      .tab-content .section-header {
+        min-height: 48px;
+        gap: 16px;
+        margin: 0 0 20px;
+        padding: 0 0 16px;
+        border-bottom: 1px solid var(--border);
       }
 
-      .section-line {
-        margin-left: 16px;
-        background: linear-gradient(90deg, rgba(255, 255, 255, 0.11), rgba(255, 255, 255, 0.025));
+      .tab-content .section-label {
+        color: var(--text);
+        font-size: clamp(27px, 2vw, 36px);
+        font-weight: 800;
+        letter-spacing: -0.035em;
+        text-transform: none;
+      }
+
+      .tab-content .section-label::after {
+        content: attr(data-count);
+        margin-inline-start: 14px;
+        padding-inline-start: 12px;
+        border-left: 1px solid var(--border);
+        color: var(--text-muted);
+        font-size: 13px;
+        font-variant-numeric: tabular-nums;
+        letter-spacing: 0;
+        vertical-align: middle;
+      }
+
+      .tab-content .section-line {
+        visibility: hidden;
       }
 
       .tab-content .filter-btn {
         position: static;
-        z-index: auto;
-        justify-content: center;
-        width: auto;
-        min-height: 38px;
-        padding: 0 13px;
-        border-color: rgba(255, 255, 255, 0.09);
-        border-radius: 7px;
-        background: rgba(255, 255, 255, 0.035);
+        min-height: 40px;
+        padding-inline: 14px;
+        border-radius: 8px;
       }
 
-      .tab-content .filter-btn::after {
-        display: none;
+      .tab-content .filter-panel.open {
+        max-height: none;
       }
 
-      .tab-content .filter-btn.has-active::after {
-        display: none;
-      }
-
-      .filter-panel {
+      .tab-content .cards-grid {
         width: 100%;
-        max-width: var(--desktop-stage);
-        margin-right: auto;
-        margin-left: auto;
+        max-width: none;
+        margin-inline: 0;
+        gap: clamp(14px, 1.25vw, 24px);
       }
 
-      .cards-grid {
-        width: 100%;
-        max-width: var(--desktop-stage);
-        margin-right: auto;
-        margin-left: auto;
+      .tab-content .anime-card {
+        animation: none;
       }
 
       #grid-acompanhando,
       #grid-esperando,
       #grid-dropado {
         grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-        gap: 20px !important;
       }
 
       .backfill-banner {
-        left: var(--desktop-rail);
-        width: calc(100% - var(--desktop-rail));
+        grid-area: 1 / 2;
+        align-self: end;
+        margin: 0 var(--desktop-gutter) 14px;
+        border: 1px solid var(--border);
+        border-radius: 7px;
+        background: var(--surface);
+        pointer-events: none;
       }
     }
 
-    /* Em ultrawide, a grade mantém o tamanho ideal de leitura e a sobra vira
-       contexto útil. A composição ocupa o monitor sem esticar os cards. */
-    .desktop-library-context {
-      display: none;
+    .filter-no-results {
+      grid-column: 1 / -1;
+      padding: 32px 16px;
+      color: var(--text-muted);
+      text-align: center;
     }
 
-    @media (min-width: 2100px) {
+    .filter-panel button.filter-pill {
+      font-family: inherit;
+    }
+
+    @media (min-width: 1760px) {
       :root {
-        --desktop-workspace: 1730px;
-        --desktop-context: 300px;
-        --desktop-context-gap: 30px;
+        --desktop-context: clamp(234px, 15vw, 356px);
       }
 
-      .tab-content {
-        padding-right: 24px !important;
-        padding-left: 24px !important;
-      }
-
-      .section-header,
-      .filter-panel,
-      .cards-grid {
-        width: calc(100% - var(--desktop-context) - var(--desktop-context-gap));
-        max-width: var(--desktop-stage);
-        margin-right: 0 !important;
-        margin-left: max(0px, calc((100% - var(--desktop-workspace)) / 2)) !important;
-      }
-
-      .section-header {
-        margin-bottom: 24px !important;
-      }
-
-      .filter-panel.open {
-        margin-bottom: 20px !important;
+      body {
+        grid-template-columns: var(--desktop-rail) minmax(0, 1800px) minmax(var(--desktop-context), 1fr);
       }
 
       .desktop-library-context {
-        position: fixed;
-        top: 34px;
-        right: max(24px, calc((100vw - var(--desktop-rail) - var(--desktop-workspace)) / 2));
-        bottom: 28px;
-        z-index: 12;
-        display: flex;
-        flex-direction: column;
-        width: var(--desktop-context);
-        padding: 4px 0 0 28px;
-        border-left: 1px solid rgba(255, 255, 255, 0.075);
-        color: #dfe2e8;
-      }
-
-      .desktop-context-kicker {
-        color: #727987;
-        font-size: 9px;
-        font-weight: 800;
-        letter-spacing: 1.8px;
-        text-transform: uppercase;
-      }
-
-      .desktop-context-summary {
-        display: grid;
-        grid-template-columns: minmax(0, 1fr) auto;
-        align-items: end;
-        gap: 12px;
-        padding: 15px 0 21px;
-        border-bottom: 1px solid rgba(255, 255, 255, 0.075);
-      }
-
-      .desktop-context-summary strong {
+        grid-area: 1 / 3;
         display: block;
-        overflow: hidden;
-        color: #f2f3f6;
-        font-size: 21px;
-        font-weight: 800;
-        letter-spacing: -0.55px;
-        text-overflow: ellipsis;
-        white-space: nowrap;
-      }
-
-      .desktop-context-summary span {
-        display: block;
-        margin-top: 3px;
-        color: #767d8b;
-        font-size: 11px;
-      }
-
-      .desktop-context-summary b {
-        color: #f4f5f7;
-        font-size: 30px;
-        font-weight: 700;
-        line-height: 1;
-        letter-spacing: -1.4px;
-        font-variant-numeric: tabular-nums;
+        overflow-y: auto;
+        padding: 39px clamp(24px, 2vw, 40px) 30px 26px;
+        border-left: 1px solid var(--border);
+        color: var(--text);
       }
 
       .desktop-context-block {
-        padding: 20px 0;
-        border-bottom: 1px solid rgba(255, 255, 255, 0.075);
+        max-width: 320px;
+      }
+
+      .anime-card .card-genre-overlay {
+        display: none !important;
+      }
+
+      .desktop-inspector-heading {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 14px;
+      }
+
+      .desktop-inspector-heading img {
+        width: 44px;
+        height: 62px;
+        flex: none;
+        border-radius: 4px;
+        object-fit: cover;
+        background: var(--surface2);
+      }
+
+      .desktop-inspector-heading h3 {
+        overflow-wrap: anywhere;
+        font-size: 16px;
+        line-height: 1.24;
+      }
+
+      .desktop-inspector-heading span,
+      .desktop-inspector p {
+        color: var(--text-muted);
+        font-size: 12px;
+      }
+
+      .desktop-inspector dl {
+        display: grid;
+        gap: 9px;
+      }
+
+      .desktop-inspector dt {
+        margin-bottom: 3px;
+        color: var(--text-muted);
+        font-size: 11px;
+      }
+
+      .desktop-inspector dd {
+        color: var(--text);
+        font-size: 12px;
+      }
+
+      .desktop-inspector .desktop-synopsis {
+        max-height: 10em;
+        overflow-y: auto;
+        margin-top: 12px;
+        line-height: 1.5;
+        white-space: pre-line;
+      }
+
+      .desktop-inspector-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-top: 12px;
+      }
+
+      .desktop-inspector-actions .btn {
+        min-height: 34px;
+        padding-inline: 9px;
+        border-radius: 6px;
+        font-size: 12px;
+      }
+
+      .desktop-inspector-actions .btn[hidden] {
+        display: none;
+      }
+
+      .desktop-context-block + .desktop-context-block {
+        margin-top: 28px;
+        padding-top: 22px;
+        border-top: 1px solid var(--border);
       }
 
       .desktop-context-title {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        margin-bottom: 12px;
-        color: #858c99;
-        font-size: 9px;
-        font-weight: 800;
-        letter-spacing: 1.35px;
-        text-transform: uppercase;
+        margin: 0 0 12px;
+        color: var(--text);
+        font-size: 14px;
+        font-weight: 700;
       }
 
-      .desktop-context-title span:last-child {
-        color: #5f6672;
-        font-weight: 600;
-        letter-spacing: 0;
-        text-transform: none;
+      .desktop-context-total {
+        display: block;
+        margin-bottom: 10px;
+        color: var(--text-muted);
+        font-size: 12px;
+        font-variant-numeric: tabular-nums;
       }
 
       .desktop-distribution {
         display: flex;
-        width: 100%;
         height: 5px;
         gap: 2px;
         overflow: hidden;
-        background: rgba(255, 255, 255, 0.035);
+        border-radius: 2px;
+        background: var(--surface2);
       }
 
       .desktop-distribution span {
+        --segment-color: #9f95ff;
         min-width: 0;
-        height: 100%;
         background: var(--segment-color);
-        opacity: 0.82;
+        opacity: 0.85;
       }
 
-      .desktop-context-metrics {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 18px;
-        margin-top: 15px;
-      }
-
-      .desktop-context-metric span {
-        display: block;
-        color: #696f7c;
-        font-size: 9px;
-        font-weight: 700;
-        letter-spacing: 0.65px;
-        text-transform: uppercase;
-      }
-
-      .desktop-context-metric strong {
-        display: block;
-        margin-top: 4px;
-        color: #dfe2e8;
-        font-size: 13px;
-        font-weight: 700;
-        font-variant-numeric: tabular-nums;
-      }
+      .desktop-distribution [data-status="assistir"] { --segment-color: #6f9ee8; }
+      .desktop-distribution [data-status="esperando"] { --segment-color: #e9bd67; }
+      .desktop-distribution [data-status="concluido"] { --segment-color: #61d3a4; }
+      .desktop-distribution [data-status="dropado"] { --segment-color: #ef7181; }
 
       .desktop-recent-list {
-        display: flex;
-        flex-direction: column;
+        display: grid;
+        gap: 2px;
       }
 
       .desktop-recent-item {
         display: grid;
-        grid-template-columns: minmax(0, 1fr) auto;
-        align-items: center;
-        min-height: 42px;
-        gap: 12px;
-        border-top: 1px solid rgba(255, 255, 255, 0.05);
+        gap: 3px;
+        width: 100%;
+        min-height: 48px;
+        padding: 7px 8px;
+        border: 0;
+        border-radius: 6px;
+        background: transparent;
+        color: var(--text);
+        cursor: pointer;
+        font: inherit;
+        text-align: left;
       }
 
-      .desktop-recent-item:first-child {
-        border-top: 0;
+      .desktop-recent-item:hover,
+      .desktop-recent-item:focus-visible {
+        background: var(--surface2);
       }
 
       .desktop-recent-item strong {
         overflow: hidden;
-        color: #cfd3da;
-        font-size: 11px;
-        font-weight: 700;
+        font-size: 13px;
         text-overflow: ellipsis;
         white-space: nowrap;
       }
 
-      .desktop-recent-item span {
-        color: #666d79;
-        font-size: 9px;
-        white-space: nowrap;
-      }
-
+      .desktop-recent-item span,
       .desktop-context-empty {
-        color: #666d79;
+        color: var(--text-muted);
         font-size: 11px;
-        line-height: 1.5;
-      }
-
-      .desktop-context-footer {
-        margin-top: auto;
-        padding-top: 18px;
-        color: #5f6672;
-        font-size: 10px;
-        line-height: 1.55;
+        line-height: 1.4;
       }
     }
   </style>
@@ -9206,6 +9112,7 @@
 
 <body>
 
+  <div class="library-sidebar">
   <header>
     <div class="header-top-row">
       <div class="logo">
@@ -9250,8 +9157,8 @@
       </div>
 
       <div class="header-actions">
-        <div id="syncIndicator" class="sync-indicator sync-off" onclick="openSettings()"
-          title="Configurar sincronização">
+        <button type="button" id="syncIndicator" class="sync-indicator sync-off" onclick="openSettings()"
+          aria-label="Configurar sincronização" title="Configurar sincronização">
           <span class="sync-icon-wrap">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
               stroke-linejoin="round">
@@ -9259,7 +9166,7 @@
             </svg>
           </span>
           <span id="syncLabel">Sem sync</span>
-        </div>
+        </button>
 
         <button class="btn btn-ghost" onclick="exportData()">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
@@ -9294,28 +9201,33 @@
     </div>
   </header>
 
+  <button class="btn btn-primary desktop-add" type="button" onclick="openModal()">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+    Novo anime
+  </button>
   <nav class="stats-bar" id="statsBar" aria-label="Listas de anime">
-    <button type="button" class="stat-pill active" data-tab="acompanhando" onclick="switchTab('acompanhando', this)">
+    <button type="button" class="stat-pill active" data-tab="acompanhando" aria-current="true" onclick="switchTab('acompanhando')">
       <svg class="stat-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4zM9 9l6 3-6 3z" /></svg>
       <span class="stat-label">Assistindo</span><span class="stat-count" id="count-acompanhando">0</span>
     </button>
-    <button type="button" class="stat-pill" data-tab="assistir" onclick="switchTab('assistir', this)">
+    <button type="button" class="stat-pill" data-tab="assistir" onclick="switchTab('assistir')">
       <svg class="stat-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v17l-6-3-6 3z" /></svg>
       <span class="stat-label">Backlog</span><span class="stat-count" id="count-assistir">0</span>
     </button>
-    <button type="button" class="stat-pill" data-tab="esperando" onclick="switchTab('esperando', this)">
+    <button type="button" class="stat-pill" data-tab="esperando" onclick="switchTab('esperando')">
       <svg class="stat-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v3M12 18v3M4.2 7.5l2.6 1.5M17.2 15l2.6 1.5M4.2 16.5 6.8 15M17.2 9l2.6-1.5" /></svg>
       <span class="stat-label">Esperando</span><span class="stat-count" id="count-esperando">0</span>
     </button>
-    <button type="button" class="stat-pill" data-tab="concluido" onclick="switchTab('concluido', this)">
+    <button type="button" class="stat-pill" data-tab="concluido" onclick="switchTab('concluido')">
       <svg class="stat-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5 9 17l11-11" /></svg>
       <span class="stat-label">Concluídos</span><span class="stat-count" id="count-concluido">0</span>
     </button>
-    <button type="button" class="stat-pill" data-tab="dropado" onclick="switchTab('dropado', this)">
+    <button type="button" class="stat-pill" data-tab="dropado" onclick="switchTab('dropado')">
       <svg class="stat-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" /></svg>
       <span class="stat-label">Dropados</span><span class="stat-count" id="count-dropado">0</span>
     </button>
   </nav>
+  </div>
   <div class="backfill-banner" id="backfillBanner">
     <div class="spinner" style="border-color:rgba(64,128,224,0.3);border-top-color:#80b0ff;flex-shrink:0"></div>
     <span id="backfillText">Buscando metadados...</span>
@@ -9324,7 +9236,7 @@
     </div>
   </div>
   <main id="swipeArea">
-    <div class="tab-content" id="tab-acompanhando">
+    <div class="tab-content" id="tab-acompanhando" data-active>
       <div class="section-header">
         <span class="section-label">Assistindo</span>
         <div class="section-line"></div>
@@ -9344,7 +9256,7 @@
 
     <div class="tab-content" id="tab-assistir">
       <div class="section-header">
-        <span class="section-label">Backlog para assistir</span>
+        <span class="section-label">Backlog</span>
         <div class="section-line"></div>
         <button class="filter-btn" id="filter-btn-assistir" onclick="toggleFilterPanel('assistir')">
           <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
@@ -9416,30 +9328,21 @@
   </main>
 
   <aside class="desktop-library-context" aria-label="Resumo da biblioteca">
-    <span class="desktop-context-kicker">Nesta biblioteca</span>
-    <div class="desktop-context-summary">
-      <div>
-        <strong id="desktopContextList">Assistindo</strong>
-        <span>títulos nesta lista</span>
-      </div>
-      <b id="desktopContextCount">0</b>
+    <div class="desktop-context-block">
+      <h2 class="desktop-context-title">Em foco</h2>
+      <div class="desktop-inspector" id="desktopInspector"></div>
     </div>
 
     <div class="desktop-context-block">
-      <div class="desktop-context-title"><span>Distribuição</span><span id="desktopContextTotal">0 no total</span></div>
-      <div class="desktop-distribution" id="desktopDistribution" aria-label="Distribuição entre listas"></div>
-      <div class="desktop-context-metrics">
-        <div class="desktop-context-metric"><span>Plataformas</span><strong id="desktopContextPlatforms">0</strong></div>
-        <div class="desktop-context-metric"><span>Gêneros</span><strong id="desktopContextGenres">0</strong></div>
-      </div>
-    </div>
-
-    <div class="desktop-context-block">
-      <div class="desktop-context-title"><span>Alterados recentemente</span></div>
+      <h2 class="desktop-context-title">Alterados recentemente</h2>
       <div class="desktop-recent-list" id="desktopRecentList"></div>
     </div>
 
-    <p class="desktop-context-footer">A pesquisa considera toda a biblioteca. Os filtros no topo refinam apenas a lista aberta.</p>
+    <div class="desktop-context-block">
+      <h2 class="desktop-context-title">Biblioteca</h2>
+      <span class="desktop-context-total" id="desktopContextTotal">0 títulos</span>
+      <div class="desktop-distribution" id="desktopDistribution" aria-label="Distribuição entre listas"></div>
+    </div>
   </aside>
 
   <div class="mobile-bottom-bar">
@@ -9740,7 +9643,7 @@
     </div>
   </div>
 
-  <div class="toast-container" id="toastContainer"></div>
+  <div class="toast-container" id="toastContainer" role="status"></div>
 
   <script>
     // ── PLATFORM CONFIG ──
@@ -10015,7 +9918,9 @@
           anime.platforms = anime.platforms.map(p => String(p).toLowerCase() === oldKey ? entry.label : p);
         });
         if (modalPlatforms.delete(oldValue)) modalPlatforms.add(entry.label);
-        if (activePlatformFilters.delete(oldValue)) activePlatformFilters.add(entry.label);
+        for (const { platforms } of listFilters.values()) {
+          if (platforms.delete(oldValue)) platforms.add(entry.label);
+        }
       }
       saveData();
       return entry;
@@ -10030,15 +9935,16 @@
         anime.platforms = anime.platforms.filter(p => String(p).toLowerCase() !== key);
       });
       modalPlatforms.forEach(p => { if (String(p).toLowerCase() === key) modalPlatforms.delete(p); });
-      activePlatformFilters.forEach(p => { if (String(p).toLowerCase() === key) activePlatformFilters.delete(p); });
+      for (const { platforms } of listFilters.values()) {
+        for (const platform of platforms) if (platform.toLowerCase() === key) platforms.delete(platform);
+      }
       saveData();
       return true;
     }
 
     // ── FILTER STATE ──
-    let activeGenreFilters = new Set();
-    let activePlatformFilters = new Set();
-    let openFilterPanels = new Set();
+    const listFilters = new Map();
+    let openFilterTab = null;
 
     // ── MODAL METADATA STATE ──
     let modalGenres = [];
@@ -10067,10 +9973,6 @@
             };
           };
         } catch (e) { console.log('SW falhou:', e); }
-        let refreshing = false;
-        navigator.serviceWorker.addEventListener('controllerchange', () => {
-          if (!refreshing) { refreshing = true; window.location.reload(); }
-        });
       });
     }
 
@@ -10173,7 +10075,7 @@
 
     function resolveDeviceConflict(isSame) {
       if (isSame && pendingDeviceMatch) {
-        lastGistETag = '';
+        lastGistVersion = null;
         const tempId = getDeviceId();
         localStorage.setItem(DEVICE_ID_KEY, pendingDeviceMatch.id);
         showToast('Dispositivo reconhecido.');
@@ -10256,6 +10158,7 @@
       dropado: { label: 'Dropado', badge: 'badge-dropado' },
     };
     const TABS_ORDER = ['acompanhando', 'assistir', 'esperando', 'concluido', 'dropado'];
+    for (const tab of TABS_ORDER) listFilters.set(tab, { genres: new Set(), platforms: new Set() });
 
     // ── STORAGE LOCAL ──
     function loadData() {
@@ -10295,6 +10198,12 @@
     function mergeAnimeMetadata(target, source) {
       if (!target || !source) return target;
       const merged = { ...target };
+      if (getAnimeRevision(target) === getAnimeRevision(source) && target.title === source.title &&
+          Date.parse(source.metadataUpdatedAt) > (Date.parse(target.metadataUpdatedAt) || 0)) {
+        for (const field of ['genres', 'platforms', 'malId', 'bannerImage', 'posterImage', 'metadataUpdatedAt', 'metadataFetchStatus', 'metadataCheckedAt', 'artCheckedAt']) {
+          if (source[field] !== undefined) merged[field] = source[field];
+        }
+      }
       if (shouldCopyMetadataField(merged.genres, source.genres)) merged.genres = [...source.genres];
       if (shouldCopyMetadataField(merged.platforms, source.platforms)) merged.platforms = [...source.platforms];
       if (!merged.malId && source.malId) merged.malId = source.malId;
@@ -10304,186 +10213,218 @@
       return merged;
     }
 
+    function getAnimeRevision(anime) {
+      return Date.parse(anime.updatedAt || anime.addedAt) || 0;
+    }
+
     function smartMerge(localList, remoteList) {
       const map = new Map();
       localList.forEach(a => map.set(a.id, a));
       remoteList.forEach(remote => {
         const local = map.get(remote.id);
         if (!local) { map.set(remote.id, remote); return; }
-        const lt = new Date(local.updatedAt || local.addedAt || 0).getTime();
-        const rt = new Date(remote.updatedAt || remote.addedAt || 0).getTime();
+        const lt = getAnimeRevision(local);
+        const rt = getAnimeRevision(remote);
         map.set(remote.id, rt > lt ? mergeAnimeMetadata(remote, local) : mergeAnimeMetadata(local, remote));
       });
       const allowedMap = getAllowedPlatformMap();
       return Array.from(map.values()).map(a => sanitizeAnimePlatforms(a, allowedMap));
     }
     // ── FILTER PANEL ──
+    function closeFilterPanel() {
+      if (!openFilterTab) return;
+      const tab = openFilterTab;
+      openFilterTab = null;
+      document.getElementById(`filter-panel-${tab}`).classList.remove('open');
+      document.body.classList.remove('filter-is-open');
+      renderFilterPanel(tab);
+    }
+
     function toggleFilterPanel(tab) {
-      const panel = document.getElementById(`filter-panel-${tab}`);
-      if (openFilterPanels.has(tab)) {
-        openFilterPanels.delete(tab);
-        panel.classList.remove('open');
-      } else {
-        openFilterPanels.forEach(openTab => {
-          openFilterPanels.delete(openTab);
-          document.getElementById(`filter-panel-${openTab}`)?.classList.remove('open');
-        });
-        openFilterPanels.add(tab);
-        panel.classList.add('open');
+      const btn = document.getElementById(`filter-btn-${tab}`);
+      if (openFilterTab === tab) {
+        closeFilterPanel();
+        btn.focus({ preventScroll: true });
+        return;
       }
-      document.body.classList.toggle('filter-is-open', openFilterPanels.size > 0);
+      closeFilterPanel();
+      openFilterTab = tab;
+      document.getElementById(`filter-panel-${tab}`).classList.add('open');
+      document.body.classList.add('filter-is-open');
       renderFilterPanel(tab);
     }
 
     function handleFilterBackdrop(event, tab) {
-      if (event.target === document.getElementById(`filter-panel-${tab}`)) toggleFilterPanel(tab);
+      const panel = event.currentTarget;
+      if (event.target === panel) {
+        toggleFilterPanel(tab);
+        return;
+      }
+      const choice = event.target.closest('button[data-filter]');
+      if (!choice) return;
+      const { filter, value } = choice.dataset;
+      const selections = listFilters.get(tab);
+      if (filter === 'clear') {
+        selections.genres.clear();
+        selections.platforms.clear();
+      } else {
+        const selected = selections[filter];
+        if (!selected.delete(value)) selected.add(value);
+      }
+      renderFilterPanel(tab);
+      filterAnimes();
+      const replacement = [...panel.querySelectorAll('button[data-filter]')].find(button =>
+        button.dataset.filter === filter && button.dataset.value === value
+      );
+      (replacement || panel.querySelector('.filter-pill, .filter-sheet-close'))?.focus({ preventScroll: true });
     }
 
     function renderFilterPanel(tab) {
       const panel = document.getElementById(`filter-panel-${tab}`);
       const btn = document.getElementById(`filter-btn-${tab}`);
-      if (!panel || !btn) return;
-
-      const activeCount = activeGenreFilters.size + activePlatformFilters.size;
-      btn.className = `filter-btn${activeCount > 0 ? ' has-active' : ''}`;
-      btn.innerHTML = `
-    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square">
-      <path d="M4 7h16M7 12h10M10 17h4"/>
-    </svg>
-    Filtrar${activeCount > 0 ? ` <span class="filter-btn-count">${activeCount}</span>` : ''}`;
-
-      if (!openFilterPanels.has(tab)) return;
-
+      const selections = listFilters.get(tab);
       const { genres, platforms } = getTabMeta(tab);
-      const knownInTab = KNOWN_PLATFORMS.filter(p => platforms.has(p.label));
-      const customInTab = getCustomPlatforms().filter(c => platforms.has(c.label));
-      const hasAny = genres.length || knownInTab.length || customInTab.length;
-      const filterTitle = ({
-        acompanhando: 'Filtrar assistindo',
-        assistir: 'Explorar o backlog',
-        esperando: 'Filtrar em espera',
-        concluido: 'Filtrar concluídos',
-        dropado: 'Filtrar dropados'
-      })[tab];
-      const sheetHeader = `<div class="filter-sheet-head">
-        <div><span class="filter-sheet-eyebrow">Refinar lista</span><strong>${filterTitle}</strong></div>
-        <button type="button" class="filter-sheet-close" onclick="toggleFilterPanel('${tab}')" aria-label="Fechar filtros">
-          <svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg>
-        </button>
-      </div>`;
+      const genreOptions = new Set(genres);
+      for (const selected of selections.genres) if (!genreOptions.has(selected)) selections.genres.delete(selected);
+      for (const selected of selections.platforms) if (!platforms.has(selected)) selections.platforms.delete(selected);
 
-      if (!hasAny) {
-        panel.innerHTML = `<div class="filter-panel-inner">
-      ${sheetHeader}
-      <span class="filter-panel-empty">Sem metadados ainda. Eles aparecerão aqui assim que forem carregados.</span>
-    </div>`;
-        return;
-      }
+      const activeCount = selections.genres.size + selections.platforms.size;
+      const isOpen = openFilterTab === tab;
+      btn.classList.toggle('has-active', activeCount > 0);
+      btn.setAttribute('aria-expanded', String(isOpen));
+      btn.setAttribute('aria-controls', panel.id);
+      btn.innerHTML = `
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true">
+          <path d="M4 7h16M7 12h10M10 17h4"/>
+        </svg>
+        Filtrar${activeCount > 0 ? ` <span class="filter-btn-count">${activeCount}</span>` : ''}`;
+      panel.inert = !isOpen;
+      if (!isOpen) return;
 
-      const platformPills = [
-        ...knownInTab.map(p => `
-      <span class="filter-pill platform-choice${activePlatformFilters.has(p.label) ? ' active' : ''}"
-            onclick="togglePlatformFilter('${escHtml(p.label)}')">
-        ${getPlatformIconMarkup(p.label)}
-        <span>${escHtml(p.label)}</span>
-      </span>`),
-        ...customInTab.map(c => `
-      <span class="filter-pill platform-choice${activePlatformFilters.has(c.label) ? ' active' : ''}"
-            onclick="togglePlatformFilter('${escHtml(c.label)}')">
-        ${getPlatformIconMarkup(c.label)}
-        <span>${escHtml(c.label)}</span>
-      </span>`),
-      ].join('');
-
-      const genrePills = sortGenresByPriority(genres).map(g => `
-    <span class="filter-pill genre-choice${hasGenreIcon(g) ? ' has-genre-icon' : ''}${activeGenreFilters.has(g) ? ' active' : ''}"${getGenreStyle(g)}
-          onclick="toggleGenreFilter('${escHtml(g)}')">${getGenreMarkup(g)}</span>`).join('');
-
-      const clearRow = activeCount > 0
-        ? `<div class="filter-footer">
-         <button class="filter-clear-btn" onclick="clearFilters()">✕ Limpar filtros</button>
-       </div>` : '';
+      const platformOptions = [...KNOWN_PLATFORMS, ...getCustomPlatforms()].filter(p => platforms.has(p.label));
+      const platformPills = platformOptions.map(({ label }) => {
+        const selected = selections.platforms.has(label);
+        return `<button type="button" class="filter-pill platform-choice${selected ? ' active' : ''}"
+          data-filter="platforms" data-value="${escHtml(label)}" aria-pressed="${selected}">
+          ${getPlatformIconMarkup(label)}<span>${escHtml(label)}</span>
+        </button>`;
+      }).join('');
+      const genrePills = sortGenresByPriority(genres).map(genre => {
+        const selected = selections.genres.has(genre);
+        return `<button type="button" class="filter-pill genre-choice${hasGenreIcon(genre) ? ' has-genre-icon' : ''}${selected ? ' active' : ''}"${getGenreStyle(genre)}
+          data-filter="genres" data-value="${escHtml(genre)}" aria-pressed="${selected}">${getGenreMarkup(genre)}</button>`;
+      }).join('');
 
       panel.innerHTML = `<div class="filter-panel-inner">
-    ${sheetHeader}
-    ${platformPills.trim() ? `<div class="filter-row">
-      <span class="filter-row-label">Plataforma</span>
-      <div class="filter-pills">${platformPills}</div>
-    </div>` : ''}
-    ${genrePills ? `<div class="filter-row">
-      <span class="filter-row-label">Gênero</span>
-      <div class="filter-pills">${genrePills}</div>
-    </div>` : ''}
-    ${clearRow}
-  </div>`;
-
+        <div class="filter-sheet-head">
+          <strong>Filtros</strong>
+          <button type="button" class="filter-sheet-close" onclick="toggleFilterPanel('${tab}')" aria-label="Fechar filtros">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+          </button>
+        </div>
+        ${platformPills ? `<div class="filter-row">
+          <span class="filter-row-label">Plataforma</span><div class="filter-pills">${platformPills}</div>
+        </div>` : ''}
+        ${genrePills ? `<div class="filter-row">
+          <span class="filter-row-label">Gênero</span><div class="filter-pills">${genrePills}</div>
+        </div>` : ''}
+        ${!platformPills && !genrePills ? '<p class="filter-panel-empty">Nenhuma plataforma ou gênero nesta lista.</p>' : ''}
+        ${activeCount ? '<div class="filter-footer"><button type="button" class="filter-clear-btn" data-filter="clear">Limpar filtros</button></div>' : ''}
+      </div>`;
     }
 
-    function toggleGenreFilter(g) {
-      activeGenreFilters.has(g) ? activeGenreFilters.delete(g) : activeGenreFilters.add(g);
-      TABS_ORDER.forEach(t => renderFilterPanel(t));
-      filterAnimes();
-    }
-    function togglePlatformFilter(p) {
-      activePlatformFilters.has(p) ? activePlatformFilters.delete(p) : activePlatformFilters.add(p);
-      TABS_ORDER.forEach(t => renderFilterPanel(t));
-      filterAnimes();
-    }
-    function clearFilters() {
-      activeGenreFilters.clear();
-      activePlatformFilters.clear();
-      TABS_ORDER.forEach(t => renderFilterPanel(t));
-      filterAnimes();
-    }
-    // ── FILTRO / RENDER ──
     function filterAnimes() {
-      const query = document.getElementById('searchInput').value.toLowerCase();
+      const query = document.getElementById('searchInput').value.trim().toLocaleLowerCase('pt-BR');
       syncSearchButtonState();
-      document.querySelectorAll('.anime-card').forEach(card => {
-        const titleNode = card.querySelector('.card-title, .completed-title');
-        if (!titleNode) return;
-        const title = titleNode.textContent.toLowerCase();
-        const id = card.id.replace('card-', '');
-        const anime = animes.find(a => a.id === id);
-        let visible = title.includes(query);
-        if (visible && activeGenreFilters.size > 0)
-          visible = [...activeGenreFilters].every(g => (anime?.genres || []).includes(g));
-        if (visible && activePlatformFilters.size > 0)
-          visible = [...activePlatformFilters].every(p => (anime?.platforms || []).includes(p));
+      const counts = new Map(TABS_ORDER.map(tab => [tab, 0]));
+      for (const anime of animes) {
+        if (anime.deleted || !listFilters.has(anime.status)) continue;
+        const card = document.getElementById('card-' + anime.id);
+        if (!card) continue;
+        const { genres, platforms } = listFilters.get(anime.status);
+        const visible = String(anime.title ?? '').toLocaleLowerCase('pt-BR').includes(query) &&
+          [...genres].every(genre => (anime.genres || []).includes(genre)) &&
+          [...platforms].every(platform => (anime.platforms || []).includes(platform));
         card.style.display = visible ? '' : 'none';
-      });
+        if (visible) counts.set(anime.status, counts.get(anime.status) + 1);
+      }
+      for (const [tab, count] of counts) {
+        const empty = document.querySelector(`#grid-${tab} .filter-no-results`);
+        if (empty) empty.hidden = count > 0;
+        const label = document.querySelector(`#tab-${tab} .section-label`);
+        const total = document.getElementById('count-' + tab).textContent;
+        label.dataset.count = String(count) === total ? total : `${count}/${total}`;
+      }
+      if (desktopInspectorLayout.matches) {
+        const grid = document.getElementById('grid-' + activeTab);
+        const shown = Array.from(grid.querySelectorAll('.anime-card')).filter(card => card.style.display !== 'none');
+        if (!shown.some(card => card.id === 'card-' + focusedAnimeId)) {
+          focusAnimeInInspector(shown[0]?.id.slice(5) ?? null);
+        }
+      }
     }
 
     const swipeArea = document.getElementById('swipeArea');
-    const tabObserver = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          const tabName = entry.target.id.replace('tab-', '');
-          activeTab = tabName;
-          document.querySelectorAll('.stat-pill').forEach(p => p.classList.remove('active'));
-          const pill = document.querySelector(`[data-tab="${tabName}"]`);
-          if (pill) { pill.classList.add('active'); pill.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' }); }
-          updateDesktopLibraryContext();
-        }
-      });
+    const desktopLayout = window.matchMedia('(min-width: 1200px)');
+    const desktopInspectorLayout = window.matchMedia('(min-width: 1760px)');
+    const synopsisCache = new Map();
+    let focusedAnimeId = null;
+    const tabObserver = new IntersectionObserver(entries => {
+      if (desktopLayout.matches) return;
+      const entry = entries.find(item => item.isIntersecting);
+      if (entry) setActiveTab(entry.target.id.slice(4));
     }, { root: swipeArea, threshold: 0.6 });
 
-    function switchTab(tab, el) {
+    function setActiveTab(tab) {
+      if (tab !== activeTab) closeFilterPanel();
       activeTab = tab;
-      document.getElementById('searchInput').value = '';
-      closeSearch();
-      filterAnimes();
-      const tabIndex = TABS_ORDER.indexOf(tab);
-      if (tabIndex < 0) return;
-      document.querySelectorAll('.stat-pill').forEach(p => p.classList.remove('active'));
-      const pill = el || document.querySelector(`[data-tab="${tab}"]`);
-      if (pill) {
-        pill.classList.add('active');
-        pill.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+      document.querySelectorAll('.tab-content').forEach(panel => {
+        panel.toggleAttribute('data-active', panel.id === 'tab-' + tab);
+      });
+      document.querySelectorAll('.stat-pill').forEach(button => {
+        const selected = button.dataset.tab === tab;
+        button.classList.toggle('active', selected);
+        if (selected) button.setAttribute('aria-current', 'true');
+        else button.removeAttribute('aria-current');
+      });
+      if (desktopInspectorLayout.matches) {
+        const first = document.querySelector(`#grid-${tab} .anime-card:not([style*="display: none"])`);
+        focusAnimeInInspector(first?.id.slice(5) ?? null);
       }
-      swipeArea.scrollTo({ left: tabIndex * swipeArea.clientWidth, behavior: 'smooth' });
-      updateDesktopLibraryContext();
     }
+
+    function scrollToActiveTab(behavior = 'instant') {
+      if (desktopLayout.matches) return;
+      swipeArea.scrollTo({ left: TABS_ORDER.indexOf(activeTab) * swipeArea.clientWidth, behavior });
+    }
+
+    function switchTab(tab) {
+      if (!listFilters.has(tab)) return;
+      if (!desktopLayout.matches) {
+        document.getElementById('searchInput').value = '';
+        closeSearch();
+        filterAnimes();
+      }
+      setActiveTab(tab);
+      scrollToActiveTab('smooth');
+    }
+
+    desktopLayout.addEventListener('change', () => {
+      closeFilterPanel();
+      scrollToActiveTab();
+    });
+    desktopInspectorLayout.addEventListener('change', () => setActiveTab(activeTab));
+
+    swipeArea.addEventListener('pointerover', event => {
+      if (!desktopInspectorLayout.matches || event.pointerType === 'touch') return;
+      const card = event.target.closest('.anime-card');
+      if (card) focusAnimeInInspector(card.id.slice(5));
+    });
+    swipeArea.addEventListener('focusin', event => {
+      if (!desktopInspectorLayout.matches) return;
+      const card = event.target.closest('.anime-card');
+      if (card) focusAnimeInInspector(card.id.slice(5));
+    });
 
     // SVG placeholders for empty states
     const EMPTY_ICONS = {
@@ -10513,65 +10454,122 @@
       </div>`;
         } else {
           items.forEach(anime => grid.appendChild(buildCard(anime)));
+          const noResults = document.createElement('p');
+          noResults.className = 'filter-no-results';
+          noResults.textContent = 'Nenhum anime corresponde à pesquisa ou aos filtros desta lista.';
+          noResults.hidden = true;
+          grid.append(noResults);
         }
       });
       document.querySelectorAll('.tab-content').forEach(t => tabObserver.observe(t));
       TABS_ORDER.forEach(t => renderFilterPanel(t));
       filterAnimes();
       updateDesktopLibraryContext();
+      if (desktopInspectorLayout.matches) renderDesktopInspector();
     }
 
     function updateDesktopLibraryContext() {
-      const listNames = {
-        acompanhando: 'Assistindo',
-        assistir: 'Backlog',
-        esperando: 'Em espera',
-        concluido: 'Concluídos',
-        dropado: 'Dropados'
-      };
-      const colors = {
-        acompanhando: '#9f95ff',
-        assistir: '#6f9ee8',
-        esperando: '#e9bd67',
-        concluido: '#61d3a4',
-        dropado: '#ef7181'
-      };
-      const visible = animes.filter(anime => !anime.deleted);
-      const current = visible.filter(anime => anime.status === activeTab);
-      const platforms = new Set();
-      const genres = new Set();
-      current.forEach(anime => {
-        (anime.platforms || []).forEach(platform => platforms.add(platform));
-        (anime.genres || []).forEach(genre => genres.add(genre));
-      });
+      const live = animes.filter(anime => !anime.deleted && listFilters.has(anime.status));
+      const distribution = document.getElementById('desktopDistribution');
+      document.getElementById('desktopContextTotal').textContent =
+        `${live.length} ${live.length === 1 ? 'título' : 'títulos'}`;
+      distribution.replaceChildren();
+      for (const tab of TABS_ORDER) {
+        const count = document.getElementById('count-' + tab).textContent;
+        if (!Number(count)) continue;
+        const segment = document.createElement('span');
+        segment.dataset.status = tab;
+        segment.style.flex = count;
+        segment.title = `${STATUS_MAP[tab].label} — ${count}`;
+        distribution.append(segment);
+      }
 
-      const listEl = document.getElementById('desktopContextList');
-      const countEl = document.getElementById('desktopContextCount');
-      const totalEl = document.getElementById('desktopContextTotal');
-      const platformsEl = document.getElementById('desktopContextPlatforms');
-      const genresEl = document.getElementById('desktopContextGenres');
-      const distributionEl = document.getElementById('desktopDistribution');
-      const recentEl = document.getElementById('desktopRecentList');
-      if (!listEl || !countEl || !totalEl || !platformsEl || !genresEl || !distributionEl || !recentEl) return;
-
-      listEl.textContent = listNames[activeTab] || 'Biblioteca';
-      countEl.textContent = current.length;
-      totalEl.textContent = `${visible.length} no total`;
-      platformsEl.textContent = platforms.size;
-      genresEl.textContent = genres.size;
-
-      distributionEl.innerHTML = TABS_ORDER.map(tab => {
-        const count = visible.filter(anime => anime.status === tab).length;
-        if (!count) return '';
-        return `<span style="--segment-color:${colors[tab]};flex:${count}" title="${listNames[tab]}: ${count}"></span>`;
-      }).join('');
-
-      const recent = [...visible]
-        .sort((a, b) => new Date(b.updatedAt || b.addedAt || 0) - new Date(a.updatedAt || a.addedAt || 0))
+      const recentList = document.getElementById('desktopRecentList');
+      const recent = live
+        .map(anime => ({ anime, timestamp: Date.parse(anime.updatedAt || anime.addedAt) }))
+        .filter(({ anime, timestamp }) => String(anime.title ?? '').trim() && Number.isFinite(timestamp))
+        .sort((a, b) => b.timestamp - a.timestamp)
         .slice(0, 5);
-      recentEl.innerHTML = recent.length
-        ? recent.map(anime => `<div class="desktop-recent-item"><strong>${escHtml(anime.name || 'Sem título')}</strong><span>${listNames[anime.status] || ''}</span></div>`).join('')
-        : '<span class="desktop-context-empty">Sua atividade recente aparecerá aqui.</span>';
+      recentList.replaceChildren();
+      if (!recent.length) {
+        const empty = document.createElement('p');
+        empty.className = 'desktop-context-empty';
+        empty.textContent = 'Suas alterações aparecem aqui.';
+        recentList.append(empty);
+        return;
+      }
+      for (const { anime } of recent) {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'desktop-recent-item';
+        button.title = anime.title;
+        const title = document.createElement('strong');
+        title.textContent = anime.title;
+        const status = document.createElement('span');
+        status.textContent = STATUS_MAP[anime.status].label;
+        button.append(title, status);
+        button.addEventListener('click', () => focusAnimeInInspector(anime.id));
+        recentList.append(button);
+      }
+    }
+
+    function focusAnimeInInspector(id) {
+      if (focusedAnimeId === id && document.getElementById('desktopInspector').hasChildNodes()) return;
+      focusedAnimeId = id;
+      renderDesktopInspector();
+    }
+
+    function renderDesktopInspector() {
+      const panel = document.getElementById('desktopInspector');
+      const anime = animes.find(entry => entry.id === focusedAnimeId && !entry.deleted);
+      if (!anime) {
+        panel.innerHTML = '<p>Passe o mouse sobre um card ou selecione um título recente.</p>';
+        return;
+      }
+      const { id, title } = anime;
+      const key = `${anime.malId || ''}:${cacheKeyForTitle(title)}`;
+      const poster = anime.posterImage || anime.image;
+      const genres = (anime.genres || []).join(' · ');
+      const platforms = (anime.platforms || []).join(' · ');
+      panel.innerHTML = `
+        <div class="desktop-inspector-heading">
+          ${poster ? `<img src="${escHtml(poster)}" alt="" loading="lazy">` : ''}
+          <div><span>${STATUS_MAP[anime.status].label}</span><h3>${escHtml(title)}</h3></div>
+        </div>
+        ${genres || platforms ? `<dl>
+          ${platforms ? `<div><dt>Plataformas</dt><dd>${escHtml(platforms)}</dd></div>` : ''}
+          ${genres ? `<div><dt>Gêneros</dt><dd>${escHtml(genres)}</dd></div>` : ''}
+        </dl>` : ''}
+        <div class="desktop-inspector-actions">
+          <button class="btn btn-ghost" type="button" data-synopsis>Ver sinopse</button>
+          <button class="btn btn-ghost" type="button" data-edit>Editar</button>
+        </div>
+        <p class="desktop-synopsis" aria-live="polite" hidden></p>`;
+      panel.querySelector('[data-edit]').addEventListener('click', () => openModal(id));
+      const button = panel.querySelector('[data-synopsis]');
+      const output = panel.querySelector('.desktop-synopsis');
+      const showSynopsis = synopsis => {
+        output.textContent = synopsis || 'Sinopse indisponível no momento.';
+        output.hidden = false;
+        button.hidden = !!synopsis;
+      };
+      if (synopsisCache.has(key)) showSynopsis(synopsisCache.get(key));
+      button.addEventListener('click', async () => {
+        button.disabled = true;
+        output.hidden = false;
+        output.textContent = 'Buscando sinopse…';
+        try {
+          const byId = anime.malId ? await fetchAniListMedia(anime.malId, title) : null;
+          const media = byId?.description ? byId : await fetchMediaByName(title);
+          const description = (media?.description || '').replace(/<br\s*\/?\s*>/gi, '\n').replace(/<[^>]*>/g, '').trim();
+          if (description) synopsisCache.set(key, description);
+          showSynopsis(description);
+        } catch {
+          showSynopsis('');
+        } finally {
+          button.disabled = false;
+        }
+      });
     }
 
     function getEmptyTitle(t) { return { acompanhando: 'Nenhum anime aqui', assistir: 'Backlog vazio', esperando: 'Nenhum em espera', concluido: 'Nenhum concluído ainda', dropado: 'Nenhum dropado' }[t]; }
@@ -10665,6 +10663,12 @@
       const card = document.createElement('div');
       card.className = `anime-card status-${anime.status}`;
       card.id = 'card-' + anime.id;
+      card.tabIndex = 0;
+      card.setAttribute('aria-label', anime.title);
+      card.addEventListener('keydown', event => {
+        if (event.target !== card || event.key !== 'Enter') return;
+        openModal(anime.id);
+      });
       const sInfo = STATUS_MAP[anime.status];
       const isWatching = anime.status === 'acompanhando';
       const isBacklog = anime.status === 'assistir';
@@ -10749,6 +10753,7 @@
           <span>${metric.label}</span>
         </div>`).join('');
 
+        const completedDate = formatLongDate(anime.concludedAt);
         card.innerHTML = `
     <div class="card-cover"${coverStyle} onclick="openModal('${anime.id}')" title="Clique para editar">
       ${coverHTML}
@@ -10758,8 +10763,8 @@
       <div class="completed-title">${escHtml(anime.title)}</div>
       <div class="completion-date">
         <span>Concluído</span>
-        ${anime.concludedAt
-          ? `<time datetime="${escHtml(anime.concludedAt)}">${formatLongDate(anime.concludedAt)}</time>`
+        ${completedDate
+          ? `<time datetime="${escHtml(anime.concludedAt)}">${completedDate}</time>`
           : '<em>Data não registrada</em>'}
       </div>
       <div class="completion-metrics metric-count-${metricCount}">${completionMetrics}</div>
@@ -10791,7 +10796,9 @@
     function formatDate(iso) { if (!iso) return ''; return new Date(iso).toLocaleDateString('pt-BR'); }
     function formatLongDate(iso) {
       if (!iso) return '';
-      return new Intl.DateTimeFormat('pt-BR', { day: '2-digit', month: 'long', year: 'numeric' }).format(new Date(iso));
+      const date = new Date(iso);
+      if (!Number.isFinite(date.getTime())) return '';
+      return new Intl.DateTimeFormat('pt-BR', { day: '2-digit', month: 'long', year: 'numeric' }).format(date);
     }
     function genId() { return Date.now().toString(36) + Math.random().toString(36).slice(2); }
     function now() { return new Date().toISOString(); }
@@ -10845,7 +10852,7 @@
         showToast(`${name} adicionado.`);
       }
       saveData(); renderAll(); closeModal();
-      switchTab(status, document.querySelector(`[data-tab="${status}"]`));
+      switchTab(status);
     }
 
     function deleteAnime(id) {
@@ -10868,8 +10875,12 @@
     function updateField(id, field, val) {
       const anime = animes.find(a => a.id === id); if (!anime) return;
       const num = parseInt(val), min = field === 'season' ? 1 : 0;
-      anime[field] = isNaN(num) ? min : Math.max(min, num);
-      touchAnime(anime); saveData();
+      const value = isNaN(num) ? min : Math.max(min, num);
+      if (anime[field] !== value) {
+        anime[field] = value;
+        touchAnime(anime); saveData();
+        updateDesktopLibraryContext();
+      }
       const card = document.getElementById('card-' + id);
       if (card) card.querySelector(`[data-field="${field}"]`).value = anime[field];
     }
@@ -10877,10 +10888,7 @@
       const anime = animes.find(a => a.id === id); if (!anime) return;
       const min = field === 'season' ? 1 : 0;
       const cur = parseInt(anime[field]) || min;
-      anime[field] = Math.max(min, cur + delta);
-      touchAnime(anime); saveData();
-      const card = document.getElementById('card-' + id);
-      if (card) card.querySelector(`[data-field="${field}"]`).value = anime[field];
+      updateField(id, field, cur + delta);
     }
     function updateStatus(id, newStatus) {
       const anime = animes.find(a => a.id === id); if (!anime) return;
@@ -10888,7 +10896,7 @@
       if (newStatus === 'concluido' && !anime.concludedAt) anime.concludedAt = now();
       if (newStatus !== 'concluido') anime.concludedAt = null;
       touchAnime(anime); saveData(); renderAll();
-      switchTab(newStatus, document.querySelector(`[data-tab="${newStatus}"]`));
+      switchTab(newStatus);
       showToast('Status atualizado.');
     }
 
@@ -10921,27 +10929,33 @@
     function buildAnimeHash(list) {
       const normalized = [...list]
         .sort((a, b) => a.id.localeCompare(b.id))
-        .map(({ id, title, status, episode, chapter, season, image, updatedAt, concludedAt, deleted, genres, platforms }) =>
-          ({ id, title, status, episode, chapter, season, image, updatedAt, concludedAt, deleted, genres, platforms: sanitizePlatformList(platforms) }));
+        .map(({ id, title, status, episode, chapter, season, image, updatedAt, concludedAt, deleted, genres, platforms, bannerImage, posterImage, malId, coverFocus }) =>
+          ({ id, title, status, episode, chapter, season, image, updatedAt, concludedAt, deleted, genres, platforms: sanitizePlatformList(platforms), bannerImage, posterImage, malId, coverFocus }));
       return JSON.stringify(normalized);
     }
     function hasUnpushedChanges() { return buildAnimeHash(animes) !== (localStorage.getItem(LAST_HASH_KEY) || ''); }
-    function markAsPushed() { localStorage.setItem(LAST_HASH_KEY, buildAnimeHash(animes)); localStorage.removeItem('anime_pending_sync'); }
+    function markAsPushed(list) {
+      localStorage.setItem(LAST_HASH_KEY, buildAnimeHash(list));
+      if (hasUnpushedChanges()) scheduleGistSync();
+      else localStorage.removeItem('anime_pending_sync');
+    }
 
     // ── SYNC: PULL ──
-    let lastGistETag = '';
+    let lastGistVersion = null;
     async function pullFromGist(token, gistId) {
       const headers = { Authorization: `token ${token}` };
-      if (lastGistETag) headers['If-None-Match'] = lastGistETag;
+      if (lastGistVersion?.id === gistId) headers['If-None-Match'] = lastGistVersion.etag;
       const res = await fetch(`https://api.github.com/gists/${gistId}`, { headers });
       if (res.status === 304) return null;
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      const etag = res.headers.get('ETag');
-      if (etag) lastGistETag = etag;
       const data = await res.json();
       const content = data.files?.[GIST_FILENAME]?.content;
       if (!content) throw new Error('Arquivo não encontrado no Gist');
-      return JSON.parse(content);
+      const payload = JSON.parse(content);
+      if (!Array.isArray(payload.animes)) throw new Error('Biblioteca inválida no Gist');
+      const etag = res.headers.get('ETag');
+      lastGistVersion = etag ? { id: gistId, etag } : null;
+      return payload;
     }
 
     // ── SYNC: PUSH ──
@@ -10969,12 +10983,13 @@
         }
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const data = await res.json();
+        if (getToken() !== token || (gistId && getGistId() !== gistId)) return;
         if (!gistId) { localStorage.setItem(GIST_ID_KEY, data.id); if (!silent) showToast('Gist criado.'); }
         const sent = JSON.parse(payload);
         lastKnownSavedAt = sent.savedAt;
         localStorage.setItem(LAST_SAVED_KEY, lastKnownSavedAt);
-        markAsPushed();
-        lastGistETag = '';
+        markAsPushed(sent.animes);
+        lastGistVersion = null;
         setSyncUI('ok', 'Sincronizado');
       } catch (e) {
         if (!background) setSyncUI('err', 'Erro no envio');
@@ -11150,6 +11165,7 @@
         if (foundGistId) {
           localStorage.setItem(GIST_ID_KEY, foundGistId);
           setGistFetchStatus('loading', 'Importando dados do Gist...');
+          lastGistVersion = null;
           const remote = await pullFromGist(token, foundGistId);
           if (remote.devices) mergeDeviceRegistry(remote.devices);
           if (Array.isArray(remote.animes)) {
@@ -11158,7 +11174,7 @@
             localStorage.setItem(STORAGE_KEY, JSON.stringify(animes));
             lastKnownSavedAt = remote.savedAt || '';
             localStorage.setItem(LAST_SAVED_KEY, lastKnownSavedAt);
-            markAsPushed();
+            markAsPushed(remote.animes);
             renderAll();
           }
           checkDeviceConflict(remote.devices);
@@ -11184,6 +11200,7 @@
       localStorage.removeItem(LAST_SAVED_KEY);
       localStorage.removeItem(LAST_HASH_KEY);
       lastKnownSavedAt = '';
+      lastGistVersion = null;
       stopPolling();
       setSyncUI('off', 'Sem sync');
       updateSettingsUI();
@@ -11351,7 +11368,10 @@
       applyCoverFramingFocus();
     }
 
+    let modalCloseTimer;
     function openModal(id = null) {
+      clearTimeout(modalCloseTimer);
+      clearTimeout(nameInputTimer);
       searchRequestSeq += 1;
       editingId = id;
       const isEdit = !!id;
@@ -11389,11 +11409,13 @@
     }
 
     function closeModal() {
+      clearTimeout(modalCloseTimer);
+      clearTimeout(nameInputTimer);
       searchRequestSeq += 1; // invalida buscas pendentes ao fechar
       const backdrop = document.getElementById('modalBackdrop');
       backdrop.classList.remove('visible');
       if (document.activeElement) document.activeElement.blur();
-      setTimeout(() => { backdrop.classList.remove('open'); editingId = null; }, 400);
+      modalCloseTimer = setTimeout(() => { backdrop.classList.remove('open'); editingId = null; }, 400);
     }
 
     function openPlatformCreatorModal(label = null) {
@@ -11530,7 +11552,17 @@
     }
     function handleSettingsBackdrop(e) { if (e.target === document.getElementById('settingsBackdrop')) closeSettings(); }
     document.addEventListener('keydown', e => {
-      if (e.key === 'Escape') { closeSearch(); closeModal(); closeSettings(); closePlatformCreatorModal(); closePlatformPickerModal(); closeDeviceConflictModal(); }
+      if (e.key !== 'Escape') return;
+      if (openFilterTab) {
+        toggleFilterPanel(openFilterTab);
+        return;
+      }
+      closeSearch();
+      closeModal();
+      closeSettings();
+      closePlatformCreatorModal();
+      closePlatformPickerModal();
+      closeDeviceConflictModal();
     });
 
     // ── BUSCA DE IMAGEM ──
@@ -11624,7 +11656,7 @@
     async function fetchAniListMedia(malId, title) {
       try {
         const byMalId = Number.isFinite(Number(malId)) && Number(malId) > 0;
-        const mediaFields = 'idMal genres bannerImage coverImage { extraLarge large } externalLinks { site url type }';
+        const mediaFields = 'idMal genres bannerImage description(asHtml: false) coverImage { extraLarge large } externalLinks { site url type }';
         const query = byMalId
           ? `query ($idMal: Int) { Media(idMal: $idMal, type: ANIME) { ${mediaFields} } }`
           : `query ($search: String) { Media(search: $search, type: ANIME) { ${mediaFields} } }`;
@@ -11656,6 +11688,7 @@
           .filter(Boolean);
         return {
           idMal: null,
+          description: attrs.synopsis || attrs.description || '',
           genres,
           bannerImage: attrs.coverImage?.large || attrs.coverImage?.original || '',
           coverImage: {
@@ -11715,6 +11748,7 @@
         if (requestId !== undefined && requestId !== searchRequestSeq) return;
         if (!res.ok) return;
         const data = await res.json();
+        if (requestId !== searchRequestSeq) return;
         const seen = new Set();
         const found = [];
         (data.data || []).forEach(sp => {
@@ -11728,9 +11762,10 @@
     }
 
     async function searchAniListBanner(malId, title) {
+      const requestId = searchRequestSeq;
       try {
         const media = await fetchAniListMedia(malId, title);
-        if (!media) return '';
+        if (!media || media.notFound || requestId !== searchRequestSeq) return '';
         fetchedMalId = media.idMal || fetchedMalId || null;
         modalPosterUrl = media.coverImage?.extraLarge || media.coverImage?.large || modalPosterUrl || '';
         if (media.bannerImage) {
@@ -11769,8 +11804,7 @@
       const requestId = ++searchRequestSeq;
       setFetchStatus('loading', 'Buscando capa...');
 
-      // AniList é a fonte principal: responde em ~200ms e não tem o histórico
-      // de indisponibilidade do Jikan. Kitsu entra como reserva.
+      // AniList é a fonte principal e Kitsu entra como reserva.
       const media = await fetchMediaByName(name);
       if (requestId !== searchRequestSeq) return;
       const poster = media?.coverImage?.extraLarge || media?.coverImage?.large || '';
@@ -11843,9 +11877,20 @@
       reader.onload = ev => {
         try {
           const data = JSON.parse(ev.target.result);
+          if (!Array.isArray(data) || data.some(item => !item || typeof item.id !== 'string' ||
+            !/^[\w-]+$/.test(item.id) || typeof item.title !== 'string' || !item.title.trim() ||
+            !listFilters.has(item.status) || [item.genres, item.platforms].some(values => values != null &&
+              (!Array.isArray(values) || values.some(value => typeof value !== 'string'))) ||
+            ['episode', 'season', 'chapter'].some(field => item[field] != null &&
+              !/^\d*$/.test(String(item[field]))))) throw new Error('Backup inválido');
           const existing = new Set(animes.map(a => a.id));
           let added = 0;
-          data.forEach(item => { if (!existing.has(item.id)) { animes.push(item); added++; } });
+          for (const item of data) {
+            if (existing.has(item.id)) continue;
+            existing.add(item.id);
+            animes.push(item);
+            added++;
+          }
           saveData(); renderAll();
           showToast(`${added} item(s) importado(s).`);
         } catch { showToast('Arquivo inválido.'); }
@@ -11923,6 +11968,7 @@
         const malId = item.mal_id;
         const genres = (item.genres || []).map(g => g.name);
         const platforms = [];
+        let partial = false;
         try {
           const streamRes = await fetchJikan(`https://api.jikan.moe/v4/anime/${malId}/streaming`);
           const streamData = await streamRes.json();
@@ -11931,14 +11977,15 @@
             const norm = normalizePlatform(p.name);
             if (norm.slug && !seen.has(norm.label)) { seen.add(norm.label); platforms.push(norm.label); }
           });
-        } catch { /* gêneros e arte ainda são úteis sem streaming */ }
+        } catch { partial = true; }
         return {
           malId,
           genres,
           platforms,
           bannerImage: '',
           posterImage: item.images?.jpg?.large_image_url || '',
-          bannerResolved: false
+          bannerResolved: false,
+          partial
         };
       } catch { return null; }
     }
@@ -11963,75 +12010,91 @@
       return undefinedFields && backfillCooldownElapsed(anime.artCheckedAt);
     }
 
-    async function backfillMetadata() {
-      if (backfillRunning || !navigator.onLine) return;
-      const targets = animes.filter(a => !a.deleted && (animeNeedsMetadataBackfill(a) || animeNeedsArtworkBackfill(a)));
-      if (targets.length === 0) return;
-      backfillRunning = true;
-      updateBackfillBanner(0, targets.length);
-      for (let i = 0; i < targets.length; i++) {
-        // Não compete com o usuário: pausa enquanto o formulário está aberto.
-        while (document.getElementById('modalBackdrop')?.classList.contains('open')) {
-          await new Promise(r => setTimeout(r, 1500));
-        }
-        const anime = animes.find(a => a.id === targets[i].id);
-        if (!anime) continue;
-        const needsMetadata = animeNeedsMetadataBackfill(anime);
-        const needsArtwork = animeNeedsArtworkBackfill(anime);
-        const checkedAt = now();
-        if (needsMetadata) anime.metadataCheckedAt = checkedAt;
-        if (needsArtwork || needsMetadata) anime.artCheckedAt = checkedAt;
-        try {
-          if (needsMetadata) {
-            const meta = await fetchAnimeMetadata(anime.title);
-            anime.malId = meta?.malId ?? anime.malId ?? null;
-            anime.genres = meta?.genres ?? [];
-            anime.platforms = meta?.platforms ?? [];
-            anime.metadataFetchStatus = meta ? (meta.partial ? 'partial' : 'complete') : 'not-found';
-            if (meta?.bannerResolved) {
-              anime.bannerImage = meta.bannerImage || '';
-              anime.posterImage = meta.posterImage || anime.image || '';
-            }
-          } else if (needsArtwork) {
-            const media = await fetchAniListMedia(anime.malId, anime.title);
-            if (media) {
-              anime.malId = media.idMal || anime.malId || null;
-              anime.bannerImage = media.bannerImage || '';
-              anime.posterImage = media.coverImage?.extraLarge || media.coverImage?.large || anime.image || '';
-            }
-          }
-        } catch {
-          anime.metadataFetchStatus = needsMetadata ? 'failed' : anime.metadataFetchStatus;
-          if (anime.genres === undefined) anime.genres = [];
-          if (anime.platforms === undefined) anime.platforms = [];
-        }
-        anime.updatedAt = now();
-        updateBackfillBanner(i + 1, targets.length);
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(animes));
-        if (i < targets.length - 1) await new Promise(r => setTimeout(r, 250));
+    async function backfillMetadata({ force = false } = {}) {
+      if (backfillRunning || !navigator.onLine) {
+        if (force) showToast(backfillRunning ? 'A atualização já está em andamento.' : 'Sem internet para atualizar os metadados.');
+        return;
       }
-      backfillRunning = false;
-      document.getElementById('backfillBanner').classList.remove('visible');
-      scheduleGistSync();
-      renderAll();
-      showToast('Artes e metadados atualizados.');
+      const targets = animes.filter(anime => !anime.deleted &&
+        (force || animeNeedsMetadataBackfill(anime) || animeNeedsArtworkBackfill(anime)));
+      if (!targets.length) return;
+
+      backfillRunning = true;
+      let updated = 0;
+      let unavailable = 0;
+      updateBackfillBanner(0, targets.length);
+      try {
+        for (const [index, target] of targets.entries()) {
+          while (document.getElementById('modalBackdrop').classList.contains('open')) {
+            await new Promise(resolve => setTimeout(resolve, 500));
+          }
+          if (!navigator.onLine) {
+            unavailable += targets.length - index;
+            break;
+          }
+          const current = animes.find(anime => anime.id === target.id && !anime.deleted);
+          if (!current) continue;
+          const { id, title } = current;
+          const revision = getAnimeRevision(current);
+          const needsMetadata = force || animeNeedsMetadataBackfill(current);
+          const needsArtwork = force || animeNeedsArtworkBackfill(current);
+          if (!needsMetadata && !needsArtwork) continue;
+
+          let meta = null;
+          try {
+            if (needsMetadata) {
+              meta = await fetchAnimeMetadata(title, { bypassCache: force });
+            } else {
+              const media = await fetchAniListMedia(current.malId, title);
+              if (media && !media.notFound) meta = metadataFromMedia(media);
+            }
+          } catch { /* Uma falha de rede preserva os dados existentes. */ }
+
+          const anime = animes.find(entry => entry.id === id && !entry.deleted);
+          if (!anime || anime.title !== title || getAnimeRevision(anime) !== revision || editingId === id) continue;
+          const checkedAt = now();
+          if (needsMetadata) {
+            anime.metadataCheckedAt = checkedAt;
+            anime.metadataFetchStatus = meta ? (meta.partial ? 'partial' : 'complete') : 'failed';
+          }
+          anime.artCheckedAt = checkedAt;
+          if (meta) {
+            const next = {
+              malId: anime.malId || meta.malId || null,
+              posterImage: force && meta.posterImage ? meta.posterImage : anime.posterImage || meta.posterImage || anime.image || '',
+              bannerImage: force && meta.bannerImage ? meta.bannerImage : anime.bannerImage || meta.bannerImage || (meta.bannerResolved ? '' : undefined)
+            };
+            if (needsMetadata) {
+              next.genres = [...new Set([...(anime.genres || []), ...(meta.genres || [])])];
+              next.platforms = sanitizePlatformList([...(anime.platforms || []), ...(meta.platforms || [])]);
+            }
+            for (const field of Object.keys(next)) if (next[field] === undefined) delete next[field];
+            if (Object.entries(next).some(([field, value]) => JSON.stringify(anime[field]) !== JSON.stringify(value))) {
+              Object.assign(anime, next, { metadataUpdatedAt: checkedAt });
+              updated++;
+            }
+          } else {
+            unavailable++;
+          }
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(animes));
+          updateBackfillBanner(index + 1, targets.length);
+        }
+      } finally {
+        backfillRunning = false;
+        document.getElementById('backfillBanner').classList.remove('visible');
+        if (updated) {
+          scheduleGistSync();
+          renderAll();
+          showToast(unavailable ? `Metadados atualizados em ${updated} título(s). ${unavailable} consulta(s) indisponível(is).` : 'Artes e metadados atualizados.');
+        } else if (force) {
+          showToast(unavailable ? 'Algumas consultas falharam. Os dados salvos foram preservados.' : 'A biblioteca já está atualizada.');
+        }
+      }
     }
 
     async function startManualBackfill() {
-      // força rebusca de todos (incluindo os que já têm mas estão vazios)
-      animes.forEach(a => {
-        if (!a.deleted) {
-          delete a.genres;
-          delete a.platforms;
-          delete a.bannerImage;
-          delete a.posterImage;
-          delete a.metadataCheckedAt;
-          delete a.artCheckedAt;
-          delete a.metadataFetchStatus;
-        }
-      });
       closeSettings();
-      await backfillMetadata();
+      await backfillMetadata({ force: true });
     }
 
     function updateBackfillBanner(done, total) {
@@ -12050,50 +12113,6 @@
         (a.platforms || []).forEach(p => platforms.add(p));
       });
       return { genres: [...genres].sort(), platforms };
-    }
-
-    function renderFilterBar(tab) {
-      const bar = document.getElementById(`filter-bar-${tab}`);
-      if (!bar) return;
-      const { genres, platforms } = getTabMeta(tab);
-      if (!genres.length && !platforms.length) { bar.classList.remove('has-filters'); bar.innerHTML = ''; return; }
-      bar.classList.add('has-filters');
-      const hasActive = activeGenreFilters.size > 0 || activePlatformFilters.size > 0;
-      bar.innerHTML = `
-    ${genres.length ? `<div class="filter-group">
-      <span class="filter-group-label">Gênero</span>
-      ${sortGenresByPriority(genres).map(g => `<span class="filter-pill genre-choice${hasGenreIcon(g) ? ' has-genre-icon' : ''}${activeGenreFilters.has(g) ? ' active' : ''}"${getGenreStyle(g)} aria-pressed="${activeGenreFilters.has(g)}" onclick="toggleGenreFilter('${escHtml(g)}')">${getGenreMarkup(g)}</span>`).join('')}
-    </div>` : ''}
-    ${platforms.length ? `<div class="filter-group">
-      <span class="filter-group-label">Plataforma</span>
-      ${platforms.map(p => `<span class="filter-pill platform-choice${activePlatformFilters.has(p) ? ' active' : ''}" aria-pressed="${activePlatformFilters.has(p)}" onclick="togglePlatformFilter('${escHtml(p)}')">${getPlatformIconMarkup(p)}<span>${escHtml(p)}</span></span>`).join('')}
-    </div>` : ''}
-    ${hasActive ? `<button class="filter-clear" onclick="clearFilters()">✕ Limpar filtros</button>` : ''}`;
-    }
-
-    function toggleGenreFilter(g) {
-      activeGenreFilters.has(g) ? activeGenreFilters.delete(g) : activeGenreFilters.add(g);
-      TABS_ORDER.forEach(t => {
-        renderFilterPanel(t);
-        renderFilterBar(t);
-      });
-      filterAnimes();
-    }
-    function togglePlatformFilter(p) {
-      activePlatformFilters.has(p) ? activePlatformFilters.delete(p) : activePlatformFilters.add(p);
-      TABS_ORDER.forEach(t => {
-        renderFilterPanel(t);
-        renderFilterBar(t);
-      });
-      filterAnimes();
-    }
-    function clearFilters() {
-      activeGenreFilters.clear(); activePlatformFilters.clear();
-      TABS_ORDER.forEach(t => {
-        renderFilterPanel(t);
-        renderFilterBar(t);
-      });
-      filterAnimes();
     }
 
     // ── MODAL METADATA ──
@@ -12210,26 +12229,28 @@
       const name = document.getElementById('inputName').value.trim();
       if (!name) return showToast('Digite o nome do anime primeiro.');
       const btn = document.getElementById('metaRefreshBtn');
+      const requestId = ++searchRequestSeq;
       btn.disabled = true;
       btn.innerHTML = '<div class="spinner" style="width:11px;height:11px;border-width:1.5px;flex-shrink:0"></div> Buscando...';
       try {
         const meta = await fetchAnimeMetadata(name, { bypassCache: true });
+        if (requestId !== searchRequestSeq) return;
         if (meta) {
           modalGenres = meta.genres;
           modalPlatforms = new Set(meta.platforms);
           applyMetaArtwork(meta);
           renderModalGenres(); renderModalPlatforms();
-          if (meta.malId) enrichPlatformsFromJikan(meta.malId, searchRequestSeq);
+          if (meta.malId) enrichPlatformsFromJikan(meta.malId, requestId);
         } else { showToast('Anime não encontrado na API.'); }
-      } catch { showToast('Erro ao buscar metadados.'); }
-      btn.disabled = false;
-      btn.innerHTML = `<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M23 4v6h-6"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg> Buscar`;
+      } catch {
+        if (requestId === searchRequestSeq) showToast('Erro ao buscar metadados.');
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = `<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M23 4v6h-6"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg> Buscar`;
+      }
     }
     // ── INICIALIZAÇÃO ──
-    setTimeout(() => {
-      const initialTabIndex = TABS_ORDER.indexOf(activeTab);
-      swipeArea.scrollTo({ left: Math.max(0, initialTabIndex) * swipeArea.clientWidth, behavior: 'auto' });
-    }, 0);
+    setTimeout(scrollToActiveTab, 0);
     if (window.matchMedia('(max-width: 600px)').matches || localStorage.getItem('header_collapsed') === '1') {
       document.querySelector('header').classList.add('header-collapsed');
     }

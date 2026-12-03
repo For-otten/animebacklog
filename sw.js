@@ -1,14 +1,17 @@
 // ── Anime Backlog Service Worker ──
-// v103: Filtros voltam ao contexto da lista e ultrawide ganha resumo lateral.
-//      O HTML continua network-first e disponível offline pelo cache da PWA.
-const CACHE_NAME = 'anime-backlog-v103';
+// HTML atualizado pela rede, com fallback offline.
+const CACHE_PREFIX = 'anime-backlog-';
+const CACHE_NAME = CACHE_PREFIX + 'v104';
 
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
   './manifest.json',
   './logo.svg',
-  './icon-192.png'
+  './icon-192.png',
+  './icon-512.png',
+  './icon-maskable-192.png',
+  './icon-maskable-512.png'
 ];
 
 // ── INSTALL ──
@@ -30,7 +33,7 @@ self.addEventListener('activate', event => {
   event.waitUntil(
     caches.keys().then(keys =>
       Promise.all(
-        keys.filter(key => key !== CACHE_NAME).map(key => {
+        keys.filter(key => key.startsWith(CACHE_PREFIX) && key !== CACHE_NAME).map(key => {
           console.log('[SW] Deletando cache antigo:', key);
           return caches.delete(key);
         })
@@ -41,15 +44,9 @@ self.addEventListener('activate', event => {
 
 // ── FETCH ──
 self.addEventListener('fetch', event => {
-  const url = event.request.url;
-
-  if (
-    url.includes('api.github.com') ||
-    url.includes('api.jikan.moe') ||
-    url.includes('fonts.googleapis.com') ||
-    url.includes('fonts.gstatic.com') ||
-    event.request.method !== 'GET'
-  ) return;
+  if (event.request.method !== 'GET') return;
+  const sameOrigin = new URL(event.request.url).origin === self.location.origin;
+  if (!sameOrigin && event.request.destination !== 'image') return;
 
   // ── NAVEGAÇÃO (HTML): Network First com cache: no-store ──
   // cache: 'no-store' força o browser a ignorar o HTTP cache nativo
@@ -71,6 +68,7 @@ self.addEventListener('fetch', event => {
           // Offline: serve do SW cache
           caches.match(event.request)
             .then(cached => cached || caches.match('./index.html'))
+            .then(cached => cached || Response.error())
         )
     );
     return;
@@ -87,7 +85,7 @@ self.addEventListener('fetch', event => {
         return networkResponse;
       })
       .catch(() =>
-        caches.match(event.request).then(cached => cached || caches.match('./index.html'))
+        caches.match(event.request).then(cached => cached || Response.error())
       )
   );
 });
