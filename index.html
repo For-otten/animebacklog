@@ -2934,6 +2934,18 @@
       min-width: 0;
     }
 
+    .counter-input[type="number"] {
+      appearance: textfield;
+      -moz-appearance: textfield;
+    }
+
+    .counter-input[type="number"]::-webkit-inner-spin-button,
+    .counter-input[type="number"]::-webkit-outer-spin-button {
+      margin: 0;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+
     .status-value {
       display: inline-flex;
       align-items: center;
@@ -8413,8 +8425,86 @@
 
       .anime-card:not(.status-assistir):not(.status-concluido) .card-counters {
         grid-row: 4;
+        align-items: center;
+        height: 78px;
+        min-height: 78px;
         margin: 0;
         padding: 12px 14px 14px;
+        box-sizing: border-box;
+      }
+
+      .anime-card:not(.status-assistir):not(.status-concluido) .card-counters .counter-row,
+      .anime-card.status-acompanhando:not(.status-assistir):not(.status-concluido) .card-counters .counter-row {
+        grid-template-areas: "label value" !important;
+        grid-template-columns: minmax(0, 1fr) minmax(50px, auto) !important;
+        grid-template-rows: 1fr !important;
+        align-items: center;
+        height: 52px;
+        min-height: 52px !important;
+        min-width: 0;
+        padding: 7px 6px !important;
+        column-gap: 8px !important;
+        overflow: hidden;
+      }
+
+      .anime-card:not(.status-assistir):not(.status-concluido) .card-counters .counter-btn {
+        display: none !important;
+      }
+
+      .anime-card:not(.status-assistir):not(.status-concluido) .card-counters .counter-label {
+        grid-area: label;
+        width: auto;
+        min-width: 0;
+        padding: 0 !important;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      .anime-card:not(.status-assistir):not(.status-concluido) .card-counters .counter-input {
+        grid-area: value;
+        justify-self: end;
+        width: 52px;
+        min-width: 52px;
+        max-width: 52px;
+        padding-inline: 5px;
+        overflow: hidden;
+        text-overflow: clip;
+        box-sizing: border-box;
+      }
+
+      #grid-acompanhando .card-counters.metric-count-3 .counter-row,
+      #grid-esperando .card-counters.metric-count-3 .counter-row,
+      #grid-dropado .card-counters.metric-count-3 .counter-row {
+        display: grid !important;
+        grid-template-areas:
+          "label"
+          "value" !important;
+        grid-template-columns: minmax(0, 1fr) !important;
+        grid-template-rows: auto 1fr !important;
+        align-content: center;
+        row-gap: 2px !important;
+        padding: 5px 8px !important;
+      }
+
+      #grid-acompanhando .card-counters.metric-count-3 .counter-label,
+      #grid-esperando .card-counters.metric-count-3 .counter-label,
+      #grid-dropado .card-counters.metric-count-3 .counter-label {
+        width: 100%;
+        overflow: visible;
+        text-align: center;
+        text-overflow: clip;
+      }
+
+      #grid-acompanhando .card-counters.metric-count-3 .counter-input,
+      #grid-esperando .card-counters.metric-count-3 .counter-input,
+      #grid-dropado .card-counters.metric-count-3 .counter-input {
+        justify-self: stretch !important;
+        width: 100% !important;
+        min-width: 0 !important;
+        max-width: none !important;
+        padding-inline: 2px;
+        text-align: center;
       }
 
       .anime-card:not(.status-assistir):not(.status-concluido) .card-counters.metric-count-1 {
@@ -8544,6 +8634,572 @@
         gap: 20px;
       }
 
+    }
+
+    /* ── DESKTOP LIBRARY SHELL V103 ──────────────────────────────
+       Em monitores amplos, navegação e utilidades formam uma rail lateral.
+       O catálogo vira um palco central estável de três colunas. */
+    @media (min-width: 1440px) {
+      :root {
+        --desktop-rail: 252px;
+        --desktop-stage: 1400px;
+      }
+
+      body {
+        background:
+          radial-gradient(circle at 66% -15%, rgba(139, 124, 246, 0.055), transparent 38%),
+          #0c0f14;
+      }
+
+      header {
+        position: fixed !important;
+        inset: 0 auto 0 0 !important;
+        z-index: 70;
+        display: block !important;
+        width: var(--desktop-rail) !important;
+        height: 100dvh !important;
+        min-height: 620px;
+        padding: 20px !important;
+        overflow: hidden;
+        border: 0 !important;
+        border-right: 1px solid rgba(255, 255, 255, 0.075) !important;
+        background:
+          linear-gradient(180deg, rgba(17, 20, 27, 0.98), rgba(11, 14, 19, 0.99));
+        box-shadow: 24px 0 70px rgba(0, 0, 0, 0.16);
+      }
+
+      header::after {
+        content: '';
+        position: absolute;
+        inset: 0 0 auto;
+        height: 190px;
+        pointer-events: none;
+        background: linear-gradient(145deg, rgba(139, 124, 246, 0.08), transparent 62%);
+      }
+
+      .header-top-row {
+        position: relative;
+        z-index: 2;
+        display: flex !important;
+        align-items: center;
+        width: 100%;
+        min-height: 42px;
+        padding: 0 !important;
+      }
+
+      .header-top-row .logo {
+        flex: 1 1 auto;
+        width: auto !important;
+        gap: 10px;
+      }
+
+      .logo-mark {
+        width: 34px;
+        height: 34px;
+        border-radius: 7px;
+      }
+
+      .logo-main {
+        font-size: 18px;
+      }
+
+      .logo-sub {
+        letter-spacing: 2.2px;
+      }
+
+      .header-btns {
+        flex: 0 0 auto;
+        width: auto !important;
+        margin-left: auto;
+      }
+
+      .header-search,
+      .header-add,
+      .header-toggle {
+        display: none !important;
+      }
+
+      .sync-mini {
+        display: flex !important;
+        width: 34px;
+        height: 34px;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 7px;
+        background: rgba(255, 255, 255, 0.025);
+      }
+
+      .header-collapsible,
+      .header-collapsible.open {
+        position: static !important;
+        display: block !important;
+        width: auto !important;
+        max-height: none !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        overflow: visible !important;
+        border: 0 !important;
+        opacity: 1 !important;
+        visibility: visible !important;
+        transform: none !important;
+        pointer-events: auto !important;
+      }
+
+      .search-box {
+        position: absolute;
+        top: 82px;
+        left: 20px;
+        right: 20px;
+        z-index: 3;
+        display: flex !important;
+        width: auto;
+        height: 42px;
+        margin: 0 !important;
+        border-color: rgba(255, 255, 255, 0.09);
+        border-radius: 8px;
+        background: rgba(7, 9, 13, 0.58);
+      }
+
+      .search-input {
+        font-size: 12px;
+      }
+
+      .header-actions {
+        position: absolute;
+        right: 20px;
+        bottom: 20px;
+        left: 20px;
+        z-index: 3;
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+        width: auto !important;
+        margin: 0 !important;
+      }
+
+      .header-actions::before {
+        content: 'Dados e sincronização';
+        grid-column: 1 / -1;
+        margin-bottom: 2px;
+        color: #747b89;
+        font-size: 8px;
+        font-weight: 800;
+        letter-spacing: 1.45px;
+        text-transform: uppercase;
+      }
+
+      .header-actions .sync-indicator {
+        grid-column: 1 / -1;
+        justify-content: flex-start;
+        width: 100%;
+        min-height: 38px;
+        border-radius: 7px;
+      }
+
+      .header-actions .btn {
+        justify-content: center;
+        width: 100%;
+        min-width: 0;
+        min-height: 38px;
+        padding-inline: 8px;
+        border-radius: 7px;
+        font-size: 10px;
+      }
+
+      .header-actions .btn-primary {
+        position: fixed;
+        top: 140px;
+        left: 20px;
+        z-index: 74;
+        width: calc(var(--desktop-rail) - 40px);
+        min-height: 42px;
+        border: 1px solid rgba(169, 158, 255, 0.32);
+        background: #8b7cf6;
+        color: #0b0c11;
+        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.22);
+      }
+
+      .stats-bar {
+        position: fixed !important;
+        top: 210px !important;
+        left: 20px !important;
+        z-index: 75;
+        display: flex !important;
+        flex-direction: column;
+        align-items: stretch;
+        width: calc(var(--desktop-rail) - 40px) !important;
+        height: auto !important;
+        gap: 4px;
+        margin: 0 !important;
+        padding: 27px 0 0 !important;
+        overflow: visible !important;
+        border: 0 !important;
+        background: transparent !important;
+      }
+
+      .stats-bar::before {
+        content: 'Sua biblioteca';
+        position: absolute;
+        top: 0;
+        left: 8px;
+        color: #747b89;
+        font-size: 8px;
+        font-weight: 800;
+        letter-spacing: 1.45px;
+        text-transform: uppercase;
+      }
+
+      .stat-pill {
+        --nav-accent: #9f95ff;
+        position: relative;
+        display: grid !important;
+        grid-template-columns: 18px minmax(0, 1fr) auto;
+        align-items: center;
+        width: 100%;
+        min-width: 0;
+        min-height: 40px;
+        gap: 9px;
+        padding: 0 11px !important;
+        overflow: hidden;
+        border: 0 !important;
+        border-radius: 7px !important;
+        background: transparent !important;
+        color: #8a909d !important;
+      }
+
+      .stat-pill[data-tab="assistir"] { --nav-accent: #6f9ee8; }
+      .stat-pill[data-tab="esperando"] { --nav-accent: #e9bd67; }
+      .stat-pill[data-tab="concluido"] { --nav-accent: #61d3a4; }
+      .stat-pill[data-tab="dropado"] { --nav-accent: #ef7181; }
+
+      .stat-pill::before {
+        content: '';
+        position: absolute;
+        top: 9px;
+        bottom: 9px;
+        left: 0;
+        width: 2px;
+        background: transparent;
+      }
+
+      .stat-pill:hover {
+        background: rgba(255, 255, 255, 0.035) !important;
+        color: #d6d9e0 !important;
+      }
+
+      .stat-pill.active {
+        background: linear-gradient(90deg, rgba(159, 149, 255, 0.12), rgba(159, 149, 255, 0.035)) !important;
+        color: #f3f4f7 !important;
+        box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.04);
+      }
+
+      .stat-pill.active::before {
+        background: var(--nav-accent);
+      }
+
+      .stat-pill .stat-icon {
+        width: 16px;
+        height: 16px;
+        color: var(--nav-accent);
+        opacity: 0.82;
+      }
+
+      .stat-pill .stat-label {
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0;
+        text-align: left;
+      }
+
+      .stat-pill .stat-count {
+        min-width: 22px;
+        color: #747b89;
+        font-size: 10px;
+        font-variant-numeric: tabular-nums;
+        text-align: right;
+      }
+
+      main#swipeArea {
+        z-index: auto !important;
+        width: calc(100% - var(--desktop-rail)) !important;
+        height: 100dvh !important;
+        margin: 0 0 0 var(--desktop-rail) !important;
+        padding: 0 !important;
+      }
+
+      .tab-content {
+        padding: 0 30px 64px !important;
+      }
+
+      .section-header {
+        position: relative;
+        max-width: var(--desktop-stage);
+        min-height: 86px;
+        margin: 0 auto 24px !important;
+        padding: 34px 0 0 !important;
+      }
+
+      .section-label {
+        color: #c8ccd5;
+        font-size: 11px;
+        letter-spacing: 2.4px;
+      }
+
+      .section-line {
+        margin-left: 16px;
+        background: linear-gradient(90deg, rgba(255, 255, 255, 0.11), rgba(255, 255, 255, 0.025));
+      }
+
+      .tab-content .filter-btn {
+        position: static;
+        z-index: auto;
+        justify-content: center;
+        width: auto;
+        min-height: 38px;
+        padding: 0 13px;
+        border-color: rgba(255, 255, 255, 0.09);
+        border-radius: 7px;
+        background: rgba(255, 255, 255, 0.035);
+      }
+
+      .tab-content .filter-btn::after {
+        display: none;
+      }
+
+      .tab-content .filter-btn.has-active::after {
+        display: none;
+      }
+
+      .filter-panel {
+        width: 100%;
+        max-width: var(--desktop-stage);
+        margin-right: auto;
+        margin-left: auto;
+      }
+
+      .cards-grid {
+        width: 100%;
+        max-width: var(--desktop-stage);
+        margin-right: auto;
+        margin-left: auto;
+      }
+
+      #grid-acompanhando,
+      #grid-esperando,
+      #grid-dropado {
+        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+        gap: 20px !important;
+      }
+
+      .backfill-banner {
+        left: var(--desktop-rail);
+        width: calc(100% - var(--desktop-rail));
+      }
+    }
+
+    /* Em ultrawide, a grade mantém o tamanho ideal de leitura e a sobra vira
+       contexto útil. A composição ocupa o monitor sem esticar os cards. */
+    .desktop-library-context {
+      display: none;
+    }
+
+    @media (min-width: 2100px) {
+      :root {
+        --desktop-workspace: 1730px;
+        --desktop-context: 300px;
+        --desktop-context-gap: 30px;
+      }
+
+      .tab-content {
+        padding-right: 24px !important;
+        padding-left: 24px !important;
+      }
+
+      .section-header,
+      .filter-panel,
+      .cards-grid {
+        width: calc(100% - var(--desktop-context) - var(--desktop-context-gap));
+        max-width: var(--desktop-stage);
+        margin-right: 0 !important;
+        margin-left: max(0px, calc((100% - var(--desktop-workspace)) / 2)) !important;
+      }
+
+      .section-header {
+        margin-bottom: 24px !important;
+      }
+
+      .filter-panel.open {
+        margin-bottom: 20px !important;
+      }
+
+      .desktop-library-context {
+        position: fixed;
+        top: 34px;
+        right: max(24px, calc((100vw - var(--desktop-rail) - var(--desktop-workspace)) / 2));
+        bottom: 28px;
+        z-index: 12;
+        display: flex;
+        flex-direction: column;
+        width: var(--desktop-context);
+        padding: 4px 0 0 28px;
+        border-left: 1px solid rgba(255, 255, 255, 0.075);
+        color: #dfe2e8;
+      }
+
+      .desktop-context-kicker {
+        color: #727987;
+        font-size: 9px;
+        font-weight: 800;
+        letter-spacing: 1.8px;
+        text-transform: uppercase;
+      }
+
+      .desktop-context-summary {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        align-items: end;
+        gap: 12px;
+        padding: 15px 0 21px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.075);
+      }
+
+      .desktop-context-summary strong {
+        display: block;
+        overflow: hidden;
+        color: #f2f3f6;
+        font-size: 21px;
+        font-weight: 800;
+        letter-spacing: -0.55px;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      .desktop-context-summary span {
+        display: block;
+        margin-top: 3px;
+        color: #767d8b;
+        font-size: 11px;
+      }
+
+      .desktop-context-summary b {
+        color: #f4f5f7;
+        font-size: 30px;
+        font-weight: 700;
+        line-height: 1;
+        letter-spacing: -1.4px;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .desktop-context-block {
+        padding: 20px 0;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.075);
+      }
+
+      .desktop-context-title {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 12px;
+        color: #858c99;
+        font-size: 9px;
+        font-weight: 800;
+        letter-spacing: 1.35px;
+        text-transform: uppercase;
+      }
+
+      .desktop-context-title span:last-child {
+        color: #5f6672;
+        font-weight: 600;
+        letter-spacing: 0;
+        text-transform: none;
+      }
+
+      .desktop-distribution {
+        display: flex;
+        width: 100%;
+        height: 5px;
+        gap: 2px;
+        overflow: hidden;
+        background: rgba(255, 255, 255, 0.035);
+      }
+
+      .desktop-distribution span {
+        min-width: 0;
+        height: 100%;
+        background: var(--segment-color);
+        opacity: 0.82;
+      }
+
+      .desktop-context-metrics {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+        margin-top: 15px;
+      }
+
+      .desktop-context-metric span {
+        display: block;
+        color: #696f7c;
+        font-size: 9px;
+        font-weight: 700;
+        letter-spacing: 0.65px;
+        text-transform: uppercase;
+      }
+
+      .desktop-context-metric strong {
+        display: block;
+        margin-top: 4px;
+        color: #dfe2e8;
+        font-size: 13px;
+        font-weight: 700;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .desktop-recent-list {
+        display: flex;
+        flex-direction: column;
+      }
+
+      .desktop-recent-item {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        align-items: center;
+        min-height: 42px;
+        gap: 12px;
+        border-top: 1px solid rgba(255, 255, 255, 0.05);
+      }
+
+      .desktop-recent-item:first-child {
+        border-top: 0;
+      }
+
+      .desktop-recent-item strong {
+        overflow: hidden;
+        color: #cfd3da;
+        font-size: 11px;
+        font-weight: 700;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      .desktop-recent-item span {
+        color: #666d79;
+        font-size: 9px;
+        white-space: nowrap;
+      }
+
+      .desktop-context-empty {
+        color: #666d79;
+        font-size: 11px;
+        line-height: 1.5;
+      }
+
+      .desktop-context-footer {
+        margin-top: auto;
+        padding-top: 18px;
+        color: #5f6672;
+        font-size: 10px;
+        line-height: 1.55;
+      }
     }
   </style>
 </head>
@@ -8758,6 +9414,33 @@
       <div class="cards-grid" id="grid-dropado"></div>
     </div>
   </main>
+
+  <aside class="desktop-library-context" aria-label="Resumo da biblioteca">
+    <span class="desktop-context-kicker">Nesta biblioteca</span>
+    <div class="desktop-context-summary">
+      <div>
+        <strong id="desktopContextList">Assistindo</strong>
+        <span>títulos nesta lista</span>
+      </div>
+      <b id="desktopContextCount">0</b>
+    </div>
+
+    <div class="desktop-context-block">
+      <div class="desktop-context-title"><span>Distribuição</span><span id="desktopContextTotal">0 no total</span></div>
+      <div class="desktop-distribution" id="desktopDistribution" aria-label="Distribuição entre listas"></div>
+      <div class="desktop-context-metrics">
+        <div class="desktop-context-metric"><span>Plataformas</span><strong id="desktopContextPlatforms">0</strong></div>
+        <div class="desktop-context-metric"><span>Gêneros</span><strong id="desktopContextGenres">0</strong></div>
+      </div>
+    </div>
+
+    <div class="desktop-context-block">
+      <div class="desktop-context-title"><span>Alterados recentemente</span></div>
+      <div class="desktop-recent-list" id="desktopRecentList"></div>
+    </div>
+
+    <p class="desktop-context-footer">A pesquisa considera toda a biblioteca. Os filtros no topo refinam apenas a lista aberta.</p>
+  </aside>
 
   <div class="mobile-bottom-bar">
     <button class="btn btn-primary btn-mobile-add" onclick="openModal()" aria-label="Adicionar anime">
@@ -9401,6 +10084,9 @@
     const LAST_SAVED_KEY = 'anime_gist_last_saved_at';
     const POLL_INTERVAL = 3000;
     const JIKAN_REQUEST_GAP = 1100;
+    const ANILIST_REQUEST_GAP = 1200;
+    const API_TIMEOUT_MS = 8000;
+    const JIKAN_OFFLINE_COOLDOWN_MS = 10 * 60 * 1000;
     const BACKFILL_RETRY_MS = 24 * 60 * 60 * 1000;
 
     let animes = [];
@@ -9417,6 +10103,12 @@
     let pollTimer = null;
     let jikanQueue = Promise.resolve();
     let lastJikanRequestAt = 0;
+    let jikanOfflineUntil = 0;
+    let jikanConsecutiveFailures = 0;
+    let anilistQueue = Promise.resolve();
+    let lastAniListRequestAt = 0;
+    let searchRequestSeq = 0;
+    const metadataCache = new Map();
     let lastKnownSavedAt = localStorage.getItem(LAST_SAVED_KEY) || '';
 
     // ── DEVICE IDENTITY ──
@@ -9771,6 +10463,7 @@
           document.querySelectorAll('.stat-pill').forEach(p => p.classList.remove('active'));
           const pill = document.querySelector(`[data-tab="${tabName}"]`);
           if (pill) { pill.classList.add('active'); pill.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' }); }
+          updateDesktopLibraryContext();
         }
       });
     }, { root: swipeArea, threshold: 0.6 });
@@ -9789,6 +10482,7 @@
         pill.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
       }
       swipeArea.scrollTo({ left: tabIndex * swipeArea.clientWidth, behavior: 'smooth' });
+      updateDesktopLibraryContext();
     }
 
     // SVG placeholders for empty states
@@ -9824,6 +10518,60 @@
       document.querySelectorAll('.tab-content').forEach(t => tabObserver.observe(t));
       TABS_ORDER.forEach(t => renderFilterPanel(t));
       filterAnimes();
+      updateDesktopLibraryContext();
+    }
+
+    function updateDesktopLibraryContext() {
+      const listNames = {
+        acompanhando: 'Assistindo',
+        assistir: 'Backlog',
+        esperando: 'Em espera',
+        concluido: 'Concluídos',
+        dropado: 'Dropados'
+      };
+      const colors = {
+        acompanhando: '#9f95ff',
+        assistir: '#6f9ee8',
+        esperando: '#e9bd67',
+        concluido: '#61d3a4',
+        dropado: '#ef7181'
+      };
+      const visible = animes.filter(anime => !anime.deleted);
+      const current = visible.filter(anime => anime.status === activeTab);
+      const platforms = new Set();
+      const genres = new Set();
+      current.forEach(anime => {
+        (anime.platforms || []).forEach(platform => platforms.add(platform));
+        (anime.genres || []).forEach(genre => genres.add(genre));
+      });
+
+      const listEl = document.getElementById('desktopContextList');
+      const countEl = document.getElementById('desktopContextCount');
+      const totalEl = document.getElementById('desktopContextTotal');
+      const platformsEl = document.getElementById('desktopContextPlatforms');
+      const genresEl = document.getElementById('desktopContextGenres');
+      const distributionEl = document.getElementById('desktopDistribution');
+      const recentEl = document.getElementById('desktopRecentList');
+      if (!listEl || !countEl || !totalEl || !platformsEl || !genresEl || !distributionEl || !recentEl) return;
+
+      listEl.textContent = listNames[activeTab] || 'Biblioteca';
+      countEl.textContent = current.length;
+      totalEl.textContent = `${visible.length} no total`;
+      platformsEl.textContent = platforms.size;
+      genresEl.textContent = genres.size;
+
+      distributionEl.innerHTML = TABS_ORDER.map(tab => {
+        const count = visible.filter(anime => anime.status === tab).length;
+        if (!count) return '';
+        return `<span style="--segment-color:${colors[tab]};flex:${count}" title="${listNames[tab]}: ${count}"></span>`;
+      }).join('');
+
+      const recent = [...visible]
+        .sort((a, b) => new Date(b.updatedAt || b.addedAt || 0) - new Date(a.updatedAt || a.addedAt || 0))
+        .slice(0, 5);
+      recentEl.innerHTML = recent.length
+        ? recent.map(anime => `<div class="desktop-recent-item"><strong>${escHtml(anime.name || 'Sem título')}</strong><span>${listNames[anime.status] || ''}</span></div>`).join('')
+        : '<span class="desktop-context-empty">Sua atividade recente aparecerá aqui.</span>';
     }
 
     function getEmptyTitle(t) { return { acompanhando: 'Nenhum anime aqui', assistir: 'Backlog vazio', esperando: 'Nenhum em espera', concluido: 'Nenhum concluído ainda', dropado: 'Nenhum dropado' }[t]; }
@@ -10604,6 +11352,7 @@
     }
 
     function openModal(id = null) {
+      searchRequestSeq += 1;
       editingId = id;
       const isEdit = !!id;
       const anime = isEdit ? animes.find(a => a.id === id) : null;
@@ -10640,6 +11389,7 @@
     }
 
     function closeModal() {
+      searchRequestSeq += 1; // invalida buscas pendentes ao fechar
       const backdrop = document.getElementById('modalBackdrop');
       backdrop.classList.remove('visible');
       if (document.activeElement) document.activeElement.blur();
@@ -10791,18 +11541,51 @@
       else el.textContent = msg;
     }
 
+    // fetch com timeout: sem isso, uma conexão pendurada trava a fila inteira
+    // (era o que acontecia com a API do Jikan, que às vezes fica inacessível).
+    function fetchWithTimeout(url, options = {}, timeoutMs = API_TIMEOUT_MS) {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), timeoutMs);
+      return fetch(url, { ...options, signal: controller.signal }).finally(() => clearTimeout(timer));
+    }
+
+    function jikanIsAvailable() {
+      return Date.now() >= jikanOfflineUntil;
+    }
+
+    function noteJikanFailure() {
+      jikanConsecutiveFailures += 1;
+      // Duas falhas de rede/timeout seguidas => considera a API fora do ar
+      // por 10 min e passa direto para o AniList, sem esperar 20-40s por anime.
+      if (jikanConsecutiveFailures >= 2) {
+        jikanOfflineUntil = Date.now() + JIKAN_OFFLINE_COOLDOWN_MS;
+        jikanConsecutiveFailures = 0;
+      }
+    }
+
+    function noteJikanSuccess() {
+      jikanConsecutiveFailures = 0;
+      jikanOfflineUntil = 0;
+    }
+
     function fetchJikan(url) {
+      if (!jikanIsAvailable()) {
+        const error = new Error('Jikan temporariamente indisponível');
+        error.skipped = true;
+        return Promise.reject(error);
+      }
       const run = async () => {
         let lastError = null;
         for (let attempt = 0; attempt < 2; attempt++) {
+          if (!jikanIsAvailable()) break;
           const elapsed = Date.now() - lastJikanRequestAt;
           if (elapsed < JIKAN_REQUEST_GAP) {
             await new Promise(resolve => setTimeout(resolve, JIKAN_REQUEST_GAP - elapsed));
           }
           lastJikanRequestAt = Date.now();
           try {
-            const response = await fetch(url);
-            if (response.ok) return response;
+            const response = await fetchWithTimeout(url, {}, API_TIMEOUT_MS);
+            if (response.ok) { noteJikanSuccess(); return response; }
             lastError = new Error(`Jikan respondeu ${response.status}`);
             if (response.status !== 429 && response.status < 500) {
               lastError.nonRetryable = true;
@@ -10815,6 +11598,8 @@
           } catch (error) {
             lastError = error;
             if (error.nonRetryable) throw error;
+            noteJikanFailure();
+            if (!jikanIsAvailable()) throw lastError;
             if (attempt < 1) await new Promise(resolve => setTimeout(resolve, 1200));
           }
         }
@@ -10825,22 +11610,121 @@
       return request;
     }
 
+    function enqueueAniList(run) {
+      const task = anilistQueue.then(async () => {
+        const wait = ANILIST_REQUEST_GAP - (Date.now() - lastAniListRequestAt);
+        if (wait > 0) await new Promise(resolve => setTimeout(resolve, wait));
+        lastAniListRequestAt = Date.now();
+        return run();
+      });
+      anilistQueue = task.catch(() => {});
+      return task;
+    }
+
     async function fetchAniListMedia(malId, title) {
       try {
         const byMalId = Number.isFinite(Number(malId)) && Number(malId) > 0;
+        const mediaFields = 'idMal genres bannerImage coverImage { extraLarge large } externalLinks { site url type }';
         const query = byMalId
-          ? `query ($idMal: Int) { Media(idMal: $idMal, type: ANIME) { idMal genres bannerImage coverImage { extraLarge large } } }`
-          : `query ($search: String) { Media(search: $search, type: ANIME) { idMal genres bannerImage coverImage { extraLarge large } } }`;
+          ? `query ($idMal: Int) { Media(idMal: $idMal, type: ANIME) { ${mediaFields} } }`
+          : `query ($search: String) { Media(search: $search, type: ANIME) { ${mediaFields} } }`;
         const variables = byMalId ? { idMal: Number(malId) } : { search: title };
-        const response = await fetch('https://graphql.anilist.co', {
+        const response = await enqueueAniList(() => fetchWithTimeout('https://graphql.anilist.co', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
           body: JSON.stringify({ query, variables })
-        });
+        }, API_TIMEOUT_MS));
         if (!response.ok) return null;
         const media = (await response.json()).data?.Media;
         return media || { idMal: null, bannerImage: '', notFound: true };
       } catch { return null; }
+    }
+
+    // Kitsu entra só se o AniList não achar nada. É CORS-friendly e raramente fica fora.
+    async function fetchKitsuMedia(title) {
+      try {
+        const url = `https://kitsu.io/api/edge/anime?filter[text]=${encodeURIComponent(title)}&page[limit]=1&include=genres`;
+        const response = await fetchWithTimeout(url, { headers: { Accept: 'application/vnd.api+json' } }, API_TIMEOUT_MS);
+        if (!response.ok) return null;
+        const json = await response.json();
+        const item = json.data?.[0];
+        if (!item) return null;
+        const attrs = item.attributes || {};
+        const genres = (json.included || [])
+          .filter(entry => entry.type === 'genres')
+          .map(entry => entry.attributes?.name)
+          .filter(Boolean);
+        return {
+          idMal: null,
+          genres,
+          bannerImage: attrs.coverImage?.large || attrs.coverImage?.original || '',
+          coverImage: {
+            extraLarge: attrs.posterImage?.original || attrs.posterImage?.large || '',
+            large: attrs.posterImage?.large || ''
+          },
+          externalLinks: [],
+          notFound: false
+        };
+      } catch { return null; }
+    }
+
+    function platformsFromAniList(media) {
+      const seen = new Set();
+      const out = [];
+      (media?.externalLinks || []).forEach(link => {
+        if (!link?.site || (link.type && link.type !== 'STREAMING')) return;
+        const norm = normalizePlatform(link.site);
+        if (norm.slug && !seen.has(norm.label)) { seen.add(norm.label); out.push(norm.label); }
+      });
+      return out;
+    }
+
+    function metadataFromMedia(media) {
+      return {
+        malId: media.idMal || null,
+        genres: media.genres || [],
+        platforms: platformsFromAniList(media),
+        bannerImage: media.bannerImage || '',
+        posterImage: media.coverImage?.extraLarge || media.coverImage?.large || '',
+        bannerResolved: true,
+        partial: false
+      };
+    }
+
+    function cacheKeyForTitle(title) {
+      return String(title || '').trim().toLowerCase();
+    }
+
+    async function fetchMediaByName(title, { bypassCache = false } = {}) {
+      const key = cacheKeyForTitle(title);
+      if (key && !bypassCache && metadataCache.has(key)) return metadataCache.get(key);
+      let media = await fetchAniListMedia(null, title);
+      if (!media || media.notFound) media = await fetchKitsuMedia(title);
+      if (media && !media.notFound) {
+        if (key) metadataCache.set(key, media);
+        return media;
+      }
+      return null;
+    }
+
+    // Busca plataformas no Jikan em segundo plano, sem bloquear a interface.
+    async function enrichPlatformsFromJikan(malId, requestId) {
+      if (!malId || !jikanIsAvailable()) return;
+      try {
+        const res = await fetchJikan(`https://api.jikan.moe/v4/anime/${malId}/streaming`);
+        if (requestId !== undefined && requestId !== searchRequestSeq) return;
+        if (!res.ok) return;
+        const data = await res.json();
+        const seen = new Set();
+        const found = [];
+        (data.data || []).forEach(sp => {
+          const norm = normalizePlatform(sp.name);
+          if (norm.slug && !seen.has(norm.label)) { seen.add(norm.label); found.push(norm.label); }
+        });
+        if (!found.length) return;
+        found.forEach(p => modalPlatforms.add(p));
+        renderModalPlatforms();
+      } catch { /* Jikan é apenas enriquecimento opcional */ }
     }
 
     async function searchAniListBanner(malId, title) {
@@ -10859,76 +11743,81 @@
       return '';
     }
 
-    async function applyAniListModalFallback(name) {
-      const media = await fetchAniListMedia(null, name);
-      if (!media || media.notFound) return false;
-      const poster = media.coverImage?.extraLarge || media.coverImage?.large || '';
-      if (!poster) return false;
-      fetchedMalId = media.idMal || null;
-      fetchedImageUrl = poster;
-      modalPosterUrl = poster;
-      modalBannerUrl = media.bannerImage || '';
-      modalGenres = media.genres || [];
-      renderModalGenres();
-      const preview = document.getElementById('imgPreview');
-      preview.src = poster;
-      preview.classList.add('visible');
-      updateCoverFramingPreview();
-      setFetchStatus('success', 'Capa encontrada via AniList.');
-      return true;
-    }
-
     function onNameInput() {
       clearTimeout(nameInputTimer);
+      searchRequestSeq += 1; // descarta qualquer busca anterior ainda em andamento
       fetchedImageUrl = '';
-      if (!editingId) { modalBannerUrl = ''; modalPosterUrl = ''; fetchedMalId = null; }
+      if (!editingId) {
+        modalBannerUrl = '';
+        modalPosterUrl = '';
+        fetchedMalId = null;
+        const preview = document.getElementById('imgPreview');
+        if (preview) { preview.classList.remove('visible'); preview.src = ''; }
+        updateCoverFramingPreview();
+      }
       const name = document.getElementById('inputName').value.trim();
       document.getElementById('coverFocusTitle').textContent = name || 'Anime';
-      if (!name) { setFetchStatus('hidden', ''); return; }
+      setFetchStatus('hidden', '');
+      if (!name) return;
       nameInputTimer = setTimeout(() => searchAnimeImage(), 900);
     }
     async function searchAnimeImage() {
+      clearTimeout(nameInputTimer);
       if (!navigator.onLine) return setFetchStatus('error', 'Sem internet para buscar capa.');
       const name = document.getElementById('inputName').value.trim();
       if (!name || document.getElementById('inputImage').value.trim() || editingId) return;
+      const requestId = ++searchRequestSeq;
       setFetchStatus('loading', 'Buscando capa...');
+
+      // AniList é a fonte principal: responde em ~200ms e não tem o histórico
+      // de indisponibilidade do Jikan. Kitsu entra como reserva.
+      const media = await fetchMediaByName(name);
+      if (requestId !== searchRequestSeq) return;
+      const poster = media?.coverImage?.extraLarge || media?.coverImage?.large || '';
+      if (poster) {
+        fetchedImageUrl = poster;
+        fetchedMalId = media.idMal || null;
+        modalPosterUrl = poster;
+        modalBannerUrl = media.bannerImage || '';
+        modalGenres = media.genres || [];
+        modalPlatforms = new Set(platformsFromAniList(media));
+        renderModalGenres();
+        renderModalPlatforms();
+        const p = document.getElementById('imgPreview');
+        p.src = poster; p.classList.add('visible');
+        updateCoverFramingPreview();
+        setFetchStatus('success', 'Capa encontrada.');
+        if (media.idMal) enrichPlatformsFromJikan(media.idMal, requestId);
+        return;
+      }
+
+      // Último recurso: Jikan. Se estiver fora do ar, o circuit breaker evita
+      // que as próximas buscas paguem o timeout novamente.
       try {
         const res = await fetchJikan(`https://api.jikan.moe/v4/anime?q=${encodeURIComponent(name)}&limit=1&sfw`);
         const data = await res.json();
         const item = data.data?.[0];
+        if (requestId !== searchRequestSeq) return;
         if (item?.images?.jpg?.large_image_url) {
           fetchedImageUrl = item.images.jpg.large_image_url;
           fetchedMalId = item.mal_id || null;
-          setFetchStatus('success', 'Capa encontrada.');
+          modalPosterUrl = fetchedImageUrl;
+          modalGenres = (item.genres || []).map(g => g.name);
+          renderModalGenres();
           const p = document.getElementById('imgPreview');
           p.src = fetchedImageUrl; p.classList.add('visible');
           updateCoverFramingPreview();
-          await searchAniListBanner(item.mal_id, name);
-          // Salva gêneros já da busca inicial (sem custo extra)
-          modalGenres = (item.genres || []).map(g => g.name);
-          renderModalGenres();
-          // Busca streaming em background
-          try {
-            const streamRes = await fetchJikan(`https://api.jikan.moe/v4/anime/${item.mal_id}/streaming`);
-            if (streamRes.ok) {
-              const streamData = await streamRes.json();
-              const seen = new Set();
-              modalPlatforms = new Set();
-              (streamData.data || []).forEach(sp => {
-                const norm = normalizePlatform(sp.name);
-                if (!seen.has(norm.label)) { seen.add(norm.label); modalPlatforms.add(norm.label); }
-              });
-              renderModalPlatforms();
-            }
-          } catch { /* silencioso */ }
-        } else if (!await applyAniListModalFallback(name)) {
+          setFetchStatus('success', 'Capa encontrada.');
+          enrichPlatformsFromJikan(item.mal_id, requestId);
+        } else {
           setFetchStatus('error', 'Capa não encontrada.');
         }
       } catch {
-        if (!await applyAniListModalFallback(name)) setFetchStatus('error', 'APIs temporariamente indisponíveis.');
+        if (requestId === searchRequestSeq) setFetchStatus('error', 'APIs temporariamente indisponíveis.');
       }
     }
     function onImageUrlInput() {
+      searchRequestSeq += 1;
       const url = document.getElementById('inputImage').value.trim();
       const p = document.getElementById('imgPreview');
       modalBannerUrl = '';
@@ -11020,49 +11909,38 @@
       startSmartMonitor();
     });
     // ── METADATA FETCH ──
-    async function fetchAnimeMetadata(title) {
-      let item = null;
+    async function fetchAnimeMetadata(title, { bypassCache = false } = {}) {
+      // Fonte principal: AniList (rápido e estável). Kitsu como reserva.
+      const media = await fetchMediaByName(title, { bypassCache });
+      if (media && !media.notFound) return metadataFromMedia(media);
+
+      // Fallback legado: Jikan, limitado pelo timeout e pelo circuit breaker.
       try {
         const res = await fetchJikan(`https://api.jikan.moe/v4/anime?q=${encodeURIComponent(title)}&limit=1&sfw`);
         const data = await res.json();
-        item = data.data?.[0] || null;
-      } catch { /* AniList assume o fallback abaixo */ }
-
-      if (!item) {
-        const media = await fetchAniListMedia(null, title);
-        if (!media || media.notFound) return null;
+        const item = data.data?.[0];
+        if (!item) return null;
+        const malId = item.mal_id;
+        const genres = (item.genres || []).map(g => g.name);
+        const platforms = [];
+        try {
+          const streamRes = await fetchJikan(`https://api.jikan.moe/v4/anime/${malId}/streaming`);
+          const streamData = await streamRes.json();
+          const seen = new Set();
+          (streamData.data || []).forEach(p => {
+            const norm = normalizePlatform(p.name);
+            if (norm.slug && !seen.has(norm.label)) { seen.add(norm.label); platforms.push(norm.label); }
+          });
+        } catch { /* gêneros e arte ainda são úteis sem streaming */ }
         return {
-          malId: media.idMal || null,
-          genres: media.genres || [],
-          platforms: [],
-          bannerImage: media.bannerImage || '',
-          posterImage: media.coverImage?.extraLarge || media.coverImage?.large || '',
-          bannerResolved: true,
-          partial: true
+          malId,
+          genres,
+          platforms,
+          bannerImage: '',
+          posterImage: item.images?.jpg?.large_image_url || '',
+          bannerResolved: false
         };
-      }
-      const malId = item.mal_id;
-      const genres = (item.genres || []).map(g => g.name);
-      let streamData = { data: [] };
-      try {
-        const streamRes = await fetchJikan(`https://api.jikan.moe/v4/anime/${malId}/streaming`);
-        streamData = await streamRes.json();
-      } catch { /* gêneros e arte ainda são úteis sem streaming */ }
-      const seen = new Set();
-      const platforms = [];
-      (streamData.data || []).forEach(p => {
-        const norm = normalizePlatform(p.name);
-        if (norm.slug && !seen.has(norm.label)) { seen.add(norm.label); platforms.push(norm.label); }
-      });
-      const aniListMedia = await fetchAniListMedia(malId, title);
-      return {
-        malId,
-        genres,
-        platforms,
-        bannerImage: aniListMedia?.bannerImage || '',
-        posterImage: aniListMedia?.coverImage?.extraLarge || aniListMedia?.coverImage?.large || '',
-        bannerResolved: aniListMedia !== null
-      };
+      } catch { return null; }
     }
 
     // ── BACKFILL ──
@@ -11092,6 +11970,10 @@
       backfillRunning = true;
       updateBackfillBanner(0, targets.length);
       for (let i = 0; i < targets.length; i++) {
+        // Não compete com o usuário: pausa enquanto o formulário está aberto.
+        while (document.getElementById('modalBackdrop')?.classList.contains('open')) {
+          await new Promise(r => setTimeout(r, 1500));
+        }
         const anime = animes.find(a => a.id === targets[i].id);
         if (!anime) continue;
         const needsMetadata = animeNeedsMetadataBackfill(anime);
@@ -11309,6 +12191,21 @@
       clearTimeout(platformLongPressTimer);
     }
 
+    function applyMetaArtwork(meta) {
+      if (!meta) return;
+      const poster = meta.posterImage || '';
+      if (poster) {
+        fetchedImageUrl = poster;
+        modalPosterUrl = poster;
+        const preview = document.getElementById('imgPreview');
+        preview.src = poster;
+        preview.classList.add('visible');
+      }
+      if (meta.bannerResolved) modalBannerUrl = meta.bannerImage || '';
+      fetchedMalId = meta.malId || fetchedMalId;
+      updateCoverFramingPreview();
+    }
+
     async function refreshModalMeta() {
       const name = document.getElementById('inputName').value.trim();
       if (!name) return showToast('Digite o nome do anime primeiro.');
@@ -11316,11 +12213,13 @@
       btn.disabled = true;
       btn.innerHTML = '<div class="spinner" style="width:11px;height:11px;border-width:1.5px;flex-shrink:0"></div> Buscando...';
       try {
-        const meta = await fetchAnimeMetadata(name);
+        const meta = await fetchAnimeMetadata(name, { bypassCache: true });
         if (meta) {
           modalGenres = meta.genres;
           modalPlatforms = new Set(meta.platforms);
+          applyMetaArtwork(meta);
           renderModalGenres(); renderModalPlatforms();
+          if (meta.malId) enrichPlatformsFromJikan(meta.malId, searchRequestSeq);
         } else { showToast('Anime não encontrado na API.'); }
       } catch { showToast('Erro ao buscar metadados.'); }
       btn.disabled = false;

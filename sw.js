@@ -1,7 +1,7 @@
 // ── Anime Backlog Service Worker ──
-// v95: Plataformas sobem para a arte e títulos fecham a composição por baixo.
+// v103: Filtros voltam ao contexto da lista e ultrawide ganha resumo lateral.
 //      O HTML continua network-first e disponível offline pelo cache da PWA.
-const CACHE_NAME = 'anime-backlog-v95';
+const CACHE_NAME = 'anime-backlog-v103';
 
 const ASSETS_TO_CACHE = [
   './',
