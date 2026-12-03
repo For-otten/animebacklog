@@ -9348,6 +9348,203 @@
     .profile-stats-dialog [data-fill-durations][hidden] {
       display: none;
     }
+
+    @media (min-width: 900px) {
+      .section-header {
+        position: relative;
+        z-index: 2;
+      }
+
+      .section-header:has(.filter-panel.open) {
+        z-index: 20;
+      }
+
+      .section-header .filter-panel {
+        display: none;
+      }
+
+      .section-header .filter-panel.open {
+        position: absolute;
+        inset: calc(100% + 6px) 0 auto auto;
+        display: block;
+        width: min(480px, calc(100vw - 32px));
+        max-height: none;
+        margin: 0;
+        padding: 0;
+        overflow: visible;
+        opacity: 1;
+      }
+
+      .desktop-filter-menu {
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        background: var(--surface);
+        box-shadow: 0 18px 48px rgba(0, 0, 0, .42);
+        overflow: hidden;
+      }
+
+      .section-header .filter-btn.has-active {
+        border-color: color-mix(in srgb, var(--accent) 38%, var(--border));
+        background: color-mix(in srgb, var(--accent) 12%, var(--surface));
+        color: var(--text);
+        box-shadow: none;
+      }
+
+      .desktop-filter-header,
+      .desktop-filter-footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 11px 15px;
+      }
+
+      .desktop-filter-header {
+        border-bottom: 1px solid var(--border);
+      }
+
+      .desktop-filter-header strong {
+        color: var(--text);
+        font-size: 15px;
+      }
+
+      .desktop-filter-close {
+        display: grid;
+        width: 30px;
+        height: 30px;
+        place-items: center;
+        padding: 0;
+        border: 0;
+        border-radius: 5px;
+        color: var(--text-muted);
+        background: transparent;
+        cursor: pointer;
+      }
+
+      .desktop-filter-close:hover {
+        color: var(--text);
+        background: var(--surface2);
+      }
+
+      .desktop-filter-columns {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+      }
+
+      .desktop-filter-group {
+        min-width: 0;
+        padding: 12px 8px;
+        border: 0;
+      }
+
+      .desktop-filter-group + .desktop-filter-group {
+        border-left: 1px solid var(--border);
+      }
+
+      .desktop-filter-group h3 {
+        margin: 0 8px 7px;
+        color: var(--text-muted);
+        font-size: 12px;
+        font-weight: 700;
+      }
+
+      .desktop-filter-choices {
+        display: grid;
+        max-height: min(34dvh, 286px);
+        overflow-y: auto;
+        scrollbar-color: var(--surface3) transparent;
+        overscroll-behavior: contain;
+      }
+
+      .desktop-filter-choice {
+        display: grid;
+        grid-template-columns: 18px minmax(0, 1fr);
+        align-items: center;
+        gap: 9px;
+        min-height: 34px;
+        padding: 5px 8px;
+        border-radius: 5px;
+        color: var(--text);
+        font-size: 13px;
+        overflow-wrap: anywhere;
+        cursor: pointer;
+      }
+
+      .desktop-filter-choice:hover,
+      .desktop-filter-choice:focus-within {
+        background: var(--surface2);
+      }
+
+      .desktop-filter-choice input {
+        width: 15px;
+        height: 15px;
+        margin: 0;
+        accent-color: var(--accent);
+        color-scheme: dark;
+      }
+
+      .desktop-filter-footer {
+        min-height: 51px;
+        border-top: 1px solid var(--border);
+        color: var(--text-muted);
+        font-size: 12px;
+      }
+
+      .desktop-filter-footer .filter-clear-btn {
+        padding: 4px 0;
+        color: var(--accent);
+        background: transparent;
+        box-shadow: none;
+        border: 0;
+      }
+
+      .desktop-filter-footer .filter-clear-btn:disabled {
+        color: var(--text-muted);
+        opacity: .55;
+        cursor: default;
+      }
+
+      .desktop-filter-menu .filter-panel-empty {
+        display: block;
+        padding: 15px;
+      }
+    }
+
+    .header-actions .mobile-profile {
+      grid-column: 1 / -1;
+    }
+
+    @media (min-width: 1200px) {
+      .section-header .filter-panel.open {
+        inset-block-start: calc(100% - 4px);
+      }
+
+      .library-sidebar .header-actions .mobile-profile {
+        display: none !important;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .profile-stats-dialog {
+        inset: auto 0 0;
+        width: 100%;
+        max-width: none;
+        max-height: calc(100dvh - 36px);
+        margin: 0;
+        padding: 20px 18px calc(22px + env(safe-area-inset-bottom));
+        border-width: 1px 0 0;
+        border-radius: 18px 18px 0 0;
+      }
+
+      .profile-stats-header .btn {
+        min-height: 44px;
+      }
+
+      .profile-stats-metrics {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+      }
+    }
     #modalBackdrop .modal-footer {
       flex-wrap: wrap;
     }
@@ -9457,6 +9654,11 @@
             </svg>
           </span>
           <span id="syncLabel">Sem sync</span>
+        </button>
+
+        <button class="btn btn-ghost mobile-profile" type="button" onclick="openProfileStats(this)" aria-haspopup="dialog" aria-controls="profileStatsDialog">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 4v16h16M9 15v-4m5 4V7m5 8v-6"/></svg>
+          Estatísticas
         </button>
 
         <button class="btn btn-ghost" onclick="exportData()">
@@ -10595,6 +10797,13 @@
       if (filter === 'clear') {
         selections.genres.clear();
         selections.platforms.clear();
+        if (desktopFilterLayout.matches) {
+          panel.querySelectorAll('input[data-filter]').forEach(input => { input.checked = false; });
+          refreshDesktopFilterControls(tab);
+          (panel.querySelector('input[data-filter]') || panel.querySelector('.desktop-filter-close'))?.focus({ preventScroll: true });
+          filterAnimes();
+          return;
+        }
       } else {
         const selected = selections[filter];
         if (!selected.delete(value)) selected.add(value);
@@ -10609,7 +10818,6 @@
 
     function renderFilterPanel(tab) {
       const panel = document.getElementById(`filter-panel-${tab}`);
-      const btn = document.getElementById(`filter-btn-${tab}`);
       const selections = listFilters.get(tab);
       const { genres, platforms } = getTabMeta(tab);
       const genreOptions = new Set(genres);
@@ -10618,18 +10826,15 @@
 
       const activeCount = selections.genres.size + selections.platforms.size;
       const isOpen = openFilterTab === tab;
-      btn.classList.toggle('has-active', activeCount > 0);
-      btn.setAttribute('aria-expanded', String(isOpen));
-      btn.setAttribute('aria-controls', panel.id);
-      btn.innerHTML = `
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true">
-          <path d="M4 7h16M7 12h10M10 17h4"/>
-        </svg>
-        Filtrar${activeCount > 0 ? ` <span class="filter-btn-count">${activeCount}</span>` : ''}`;
+      updateFilterButton(tab, activeCount);
       panel.inert = !isOpen;
       if (!isOpen) return;
 
       const platformOptions = [...KNOWN_PLATFORMS, ...getCustomPlatforms()].filter(p => platforms.has(p.label));
+      if (desktopFilterLayout.matches) {
+        renderDesktopFilterMenu(tab, panel, platformOptions.map(option => option.label), genres);
+        return;
+      }
       const platformPills = platformOptions.map(({ label }) => {
         const selected = selections.platforms.has(label);
         return `<button type="button" class="filter-pill platform-choice${selected ? ' active' : ''}"
@@ -10661,6 +10866,72 @@
       </div>`;
     }
 
+    function updateFilterButton(tab, count) {
+      const button = document.getElementById(`filter-btn-${tab}`);
+      button.classList.toggle('has-active', count > 0);
+      button.setAttribute('aria-expanded', String(openFilterTab === tab));
+      button.setAttribute('aria-controls', `filter-panel-${tab}`);
+      button.innerHTML = `
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true">
+          <path d="M4 7h16M7 12h10M10 17h4"/>
+        </svg>
+        Filtrar${count ? ` <span class="filter-btn-count">${count}</span>` : ''}`;
+    }
+
+    const filterLabelOrder = new Intl.Collator('pt-BR');
+
+    function renderDesktopFilterMenu(tab, panel, platforms, genres) {
+      const focusedChoice = panel.contains(document.activeElement) ? document.activeElement : null;
+      const groups = [
+        { key: 'platforms', title: 'Plataformas', labels: platforms },
+        { key: 'genres', title: 'Gêneros', labels: genres }
+      ].filter(group => group.labels.length);
+      const selections = listFilters.get(tab);
+      panel.innerHTML = `<div class="desktop-filter-menu" aria-labelledby="desktop-filter-title-${tab}">
+        <div class="desktop-filter-header">
+          <strong id="desktop-filter-title-${tab}">Filtros</strong>
+          <button class="desktop-filter-close" type="button" onclick="toggleFilterPanel('${tab}')" aria-label="Fechar filtros">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+          </button>
+        </div>
+        ${groups.length ? `<div class="desktop-filter-columns">${groups.map(({ key, title, labels }) => `
+          <section class="desktop-filter-group" aria-labelledby="desktop-filter-${tab}-${key}">
+            <h3 id="desktop-filter-${tab}-${key}">${title}</h3>
+            <div class="desktop-filter-choices">
+              ${[...labels].sort(filterLabelOrder.compare).map(label => `<label class="desktop-filter-choice">
+                <input type="checkbox" data-filter="${key}" value="${escHtml(label)}"${selections[key].has(label) ? ' checked' : ''}>
+                <span>${escHtml(label)}</span>
+              </label>`).join('')}
+            </div>
+          </section>`).join('')}</div>` : '<p class="filter-panel-empty">Nenhuma plataforma ou gênero nesta lista.</p>'}
+        <div class="desktop-filter-footer">
+          <span data-filter-results aria-live="polite"></span>
+          <button type="button" class="filter-clear-btn" data-filter="clear">Limpar filtros</button>
+        </div>
+      </div>`;
+      refreshDesktopFilterControls(tab);
+      const label = document.querySelector(`#tab-${tab} .section-label`);
+      updateDesktopFilterCount(tab, Number(label.dataset.count?.split('/')[0] || 0));
+      if (focusedChoice?.dataset.filter) {
+        const input = [...panel.querySelectorAll('input[data-filter]')].find(option =>
+          option.dataset.filter === focusedChoice.dataset.filter && option.value === focusedChoice.value);
+        input?.focus({ preventScroll: true });
+      }
+    }
+
+    function refreshDesktopFilterControls(tab) {
+      const selections = listFilters.get(tab);
+      const count = selections.genres.size + selections.platforms.size;
+      updateFilterButton(tab, count);
+      document.querySelector(`#filter-panel-${tab} [data-filter="clear"]`).disabled = !count;
+    }
+
+    function updateDesktopFilterCount(tab, count) {
+      const message = document.querySelector(`#filter-panel-${tab} [data-filter-results]`);
+      const text = `${formatCount(count)} ${count === 1 ? 'anime encontrado' : 'animes encontrados'}`;
+      if (message && message.textContent !== text) message.textContent = text;
+    }
+
     function filterAnimes() {
       const query = document.getElementById('searchInput').value.trim().toLocaleLowerCase('pt-BR');
       syncSearchButtonState();
@@ -10682,11 +10953,40 @@
         const label = document.querySelector(`#tab-${tab} .section-label`);
         const total = document.getElementById('count-' + tab).textContent;
         label.dataset.count = String(count) === total ? total : `${count}/${total}`;
+        if (openFilterTab === tab && desktopFilterLayout.matches) updateDesktopFilterCount(tab, count);
       }
     }
 
     const swipeArea = document.getElementById('swipeArea');
     const desktopLayout = window.matchMedia('(min-width: 1200px)');
+    const desktopFilterLayout = window.matchMedia('(min-width: 900px)');
+    function placeFilterPanels() {
+      closeFilterPanel();
+      for (const tab of TABS_ORDER) {
+        const panel = document.getElementById(`filter-panel-${tab}`);
+        const header = document.querySelector(`#tab-${tab} .section-header`);
+        if (desktopFilterLayout.matches) header.append(panel);
+        else header.after(panel);
+      }
+    }
+    desktopFilterLayout.addEventListener('change', placeFilterPanels);
+    placeFilterPanels();
+
+    swipeArea.addEventListener('change', event => {
+      const input = event.target.closest('.desktop-filter-choice input[data-filter]');
+      if (!input || !openFilterTab) return;
+      const selections = listFilters.get(openFilterTab)[input.dataset.filter];
+      if (input.checked) selections.add(input.value);
+      else selections.delete(input.value);
+      refreshDesktopFilterControls(openFilterTab);
+      filterAnimes();
+    });
+
+    document.addEventListener('pointerdown', event => {
+      if (!desktopFilterLayout.matches || !openFilterTab) return;
+      if (event.target.closest(`#filter-panel-${openFilterTab}, #filter-btn-${openFilterTab}`)) return;
+      closeFilterPanel();
+    });
     const animeDetailRequests = new Map();
     let selectedAnimeId = null;
     let fillingProfileDurations = false;
@@ -10737,7 +11037,6 @@
       closeFilterPanel();
       scrollToActiveTab();
       if (desktopLayout.matches) renderDesktopInspector();
-      else document.getElementById('profileStatsDialog').close();
     });
 
     // SVG placeholders for empty states
@@ -11320,15 +11619,24 @@
         ? `A estimativa usa a duração de ${formatCount(covered)} de ${formatCount(episodes)} episódios registrados.`
         : 'Os números aparecem conforme você registra episódios e conclui animes.';
       dialog.querySelector('[data-stat-coverage]').textContent = incomplete
-        ? `${coverage} Há dados de temporadas pendentes em ${formatCount(incomplete)} título(s).`
+        ? `${coverage} Faltam dados de temporadas em ${formatCount(incomplete)} ${incomplete === 1 ? 'título' : 'títulos'}.`
         : coverage;
       const fill = dialog.querySelector('[data-fill-durations]');
       fill.hidden = !missing && !fillingProfileDurations;
       fill.disabled = fillingProfileDurations;
     }
 
-    function openProfileStats() {
+    function openProfileStats(trigger) {
       const dialog = document.getElementById('profileStatsDialog');
+      if (dialog.open) return;
+      if (trigger?.classList.contains('mobile-profile')) {
+        const header = document.querySelector('header');
+        if (!header.classList.contains('header-collapsed')) toggleHeader();
+        dialog.addEventListener('close', () => {
+          const entry = desktopLayout.matches ? document.querySelector('.desktop-profile') : document.getElementById('headerToggle');
+          entry.focus({ preventScroll: true });
+        }, { once: true });
+      }
       if (!fillingProfileDurations) dialog.querySelector('[data-profile-progress]').hidden = true;
       renderProfileStats();
       dialog.showModal();
