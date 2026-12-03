@@ -1,11 +1,12 @@
 // ── Anime Backlog Service Worker ──
 // HTML atualizado pela rede, com fallback offline.
 const CACHE_PREFIX = 'anime-backlog-';
-const CACHE_NAME = CACHE_PREFIX + 'v104';
+const CACHE_NAME = CACHE_PREFIX + 'v109';
 
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
+  './synopsis-translation.js',
   './manifest.json',
   './logo.svg',
   './icon-192.png',

@@ -8642,6 +8642,7 @@
     }
 
     .desktop-add,
+    .desktop-profile,
     .desktop-library-context {
       display: none;
     }
@@ -8662,7 +8663,7 @@
       .library-sidebar {
         grid-area: 1 / 1;
         display: grid;
-        grid-template-rows: auto auto auto minmax(min-content, 1fr) auto;
+        grid-template-rows: auto auto auto auto minmax(min-content, 1fr) auto;
         align-content: start;
         align-items: start;
         gap: 20px;
@@ -8802,7 +8803,7 @@
       }
 
       .library-sidebar .header-actions {
-        grid-row: 5;
+        grid-row: 6;
         position: static;
         display: grid !important;
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -8811,6 +8812,17 @@
         margin: 0 !important;
         padding: 16px 0 0 !important;
         border-top: 1px solid var(--border);
+      }
+
+      .library-sidebar .desktop-profile {
+        grid-row: 5;
+        display: flex;
+        justify-content: flex-start;
+        width: 100%;
+        min-height: 42px;
+        padding-inline: 12px;
+        border-radius: 7px;
+        font-size: 14px;
       }
 
       .library-sidebar .header-actions .sync-indicator {
@@ -8930,9 +8942,230 @@
       font-family: inherit;
     }
 
+    @media (min-width: 1200px) {
+      .desktop-library-context {
+        overflow-y: auto;
+        padding: 39px clamp(24px, 2vw, 40px) 30px 26px;
+        color: var(--text);
+        scrollbar-color: var(--surface3) transparent;
+      }
+
+      .desktop-inspector {
+        max-width: 540px;
+      }
+
+      .anime-card .card-genre-overlay {
+        display: none !important;
+      }
+
+      .anime-card {
+        cursor: pointer;
+      }
+
+      .anime-card:not(.status-concluido)[aria-current="true"] {
+        outline: 2px solid var(--accent);
+        outline-offset: -2px;
+      }
+
+      .desktop-inspector-heading {
+        display: grid;
+        grid-template-columns: minmax(68px, 24%) minmax(0, 1fr);
+        align-items: start;
+        gap: clamp(15px, 1.3vw, 24px);
+        padding-bottom: 24px;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .desktop-inspector-heading img,
+      .desktop-inspector-poster-placeholder {
+        width: 100%;
+        aspect-ratio: 2 / 3;
+        border-radius: 8px;
+        object-fit: cover;
+        background: var(--surface2);
+      }
+
+      .desktop-inspector-heading h2 {
+        margin: 4px 0 16px;
+        overflow-wrap: anywhere;
+        font-size: clamp(23px, 1.44vw, 32px);
+        line-height: 1.12;
+        letter-spacing: -0.025em;
+      }
+
+      .desktop-inspector-topline {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+      }
+
+      .desktop-inspector-close {
+        display: grid;
+        width: 32px;
+        height: 32px;
+        flex: none;
+        place-items: center;
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        background: transparent;
+        color: var(--text);
+        cursor: pointer;
+      }
+
+      .desktop-inspector-close:hover {
+        background: var(--surface2);
+      }
+
+      .desktop-inspector-status {
+        display: inline-block;
+        padding-left: 9px;
+        border-left: 2px solid var(--inspector-accent, var(--accent));
+        color: var(--text-muted);
+        font-size: 14px;
+        font-weight: 700;
+      }
+
+      .desktop-inspector[data-status="assistir"] { --inspector-accent: #6f9ee8; }
+      .desktop-inspector[data-status="esperando"] { --inspector-accent: #e9bd67; }
+      .desktop-inspector[data-status="concluido"] { --inspector-accent: #61d3a4; }
+      .desktop-inspector[data-status="dropado"] { --inspector-accent: #ef7181; }
+
+      .desktop-inspector .btn {
+        min-height: 40px;
+        border-radius: 7px;
+        font-size: 14px;
+      }
+
+      .desktop-inspector-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .desktop-inspector-status-menu {
+        padding-top: 14px;
+      }
+
+      .desktop-inspector-status-options {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 10px;
+      }
+
+      .desktop-inspector-progress + .inspector-notice {
+        margin-top: 9px;
+      }
+
+      .desktop-inspector-progress,
+      .desktop-inspector-metadata {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+        padding-block: 20px;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .desktop-inspector dt {
+        margin-bottom: 5px;
+        color: var(--text-muted);
+        font-size: 14px;
+      }
+
+      .desktop-inspector dd {
+        color: var(--text);
+        font-size: 15px;
+        line-height: 1.5;
+      }
+
+      .desktop-inspector-progress dd {
+        font-size: 21px;
+        font-weight: 750;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .desktop-progress-tracker {
+        margin-top: 19px;
+      }
+
+      .desktop-progress-tracker label {
+        display: block;
+        margin-bottom: 7px;
+        color: var(--text-muted);
+        font-size: 14px;
+      }
+
+      .desktop-progress-stepper {
+        display: grid;
+        grid-template-columns: 44px minmax(58px, 95px) 44px;
+        gap: 5px;
+        align-items: center;
+      }
+
+      .desktop-progress-stepper .form-input {
+        width: 100%;
+        min-width: 0;
+        appearance: textfield;
+        text-align: center;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .desktop-progress-stepper input::-webkit-inner-spin-button,
+      .desktop-progress-stepper input::-webkit-outer-spin-button {
+        appearance: none;
+      }
+
+      .desktop-progress-setup {
+        margin-top: 12px;
+      }
+
+      .desktop-inspector h3 {
+        margin: 22px 0 8px;
+        font-size: 17px;
+      }
+
+      .desktop-inspector .desktop-synopsis {
+        color: #c7cbd6;
+        font-size: 16px;
+        line-height: 1.65;
+        overflow-wrap: anywhere;
+        white-space: pre-line;
+      }
+
+      .desktop-inspector .inspector-notice {
+        color: var(--text-muted);
+        font-size: 15px;
+        line-height: 1.55;
+      }
+
+      .desktop-inspector .inspector-retry {
+        margin-top: 12px;
+      }
+
+      .desktop-inspector-empty h2 {
+        margin: 0 0 8px;
+        font-size: 25px;
+        letter-spacing: -0.02em;
+      }
+    }
+
+    @media (1200px <= width < 1760px) {
+      .desktop-library-context[data-selected] {
+        position: fixed;
+        inset: 0 0 0 auto;
+        z-index: 55;
+        display: block;
+        width: min(440px, 36vw);
+        border-left: 1px solid var(--border);
+        background: var(--surface);
+        box-shadow: -18px 0 42px rgba(0, 0, 0, 0.35);
+      }
+    }
+
     @media (min-width: 1760px) {
       :root {
-        --desktop-context: clamp(234px, 15vw, 356px);
+        --desktop-context: clamp(330px, 19vw, 420px);
       }
 
       body {
@@ -8942,170 +9175,228 @@
       .desktop-library-context {
         grid-area: 1 / 3;
         display: block;
-        overflow-y: auto;
-        padding: 39px clamp(24px, 2vw, 40px) 30px 26px;
         border-left: 1px solid var(--border);
-        color: var(--text);
       }
+    }
 
-      .desktop-context-block {
-        max-width: 320px;
-      }
+    .season-progress-settings {
+      display: block;
+      margin-bottom: 16px;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
 
-      .anime-card .card-genre-overlay {
-        display: none !important;
-      }
+    .season-progress-settings summary,
+    .desktop-inspector-status-menu summary {
+      cursor: pointer;
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 700;
+    }
 
-      .desktop-inspector-heading {
-        display: flex;
-        align-items: center;
-        gap: 12px;
-        margin-bottom: 14px;
-      }
+    .season-progress-settings label,
+    .season-progress-settings .form-hint {
+      display: block;
+      margin-block: 10px;
+    }
 
-      .desktop-inspector-heading img {
-        width: 44px;
-        height: 62px;
-        flex: none;
-        border-radius: 4px;
-        object-fit: cover;
-        background: var(--surface2);
-      }
+    .season-progress-settings > label {
+      margin-block: 0;
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 700;
+    }
 
-      .desktop-inspector-heading h3 {
-        overflow-wrap: anywhere;
-        font-size: 16px;
-        line-height: 1.24;
-      }
+    .season-progress-settings input[type="checkbox"] {
+      margin-right: 5px;
+      accent-color: var(--accent);
+    }
 
-      .desktop-inspector-heading span,
-      .desktop-inspector p {
-        color: var(--text-muted);
-        font-size: 12px;
-      }
+    .season-progress-settings [hidden] {
+      display: none !important;
+    }
 
-      .desktop-inspector dl {
-        display: grid;
-        gap: 9px;
-      }
+    #seasonProgressManual {
+      margin-top: 12px;
+    }
 
-      .desktop-inspector dt {
-        margin-bottom: 3px;
-        color: var(--text-muted);
-        font-size: 11px;
-      }
+    .season-progress-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 78px 78px;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+    }
 
-      .desktop-inspector dd {
-        color: var(--text);
-        font-size: 12px;
-      }
+    .season-progress-row .form-input {
+      min-width: 0;
+      padding-inline: 8px;
+    }
 
-      .desktop-inspector .desktop-synopsis {
-        max-height: 10em;
-        overflow-y: auto;
-        margin-top: 12px;
-        line-height: 1.5;
-        white-space: pre-line;
-      }
+    .progress-completion {
+      padding: 12px;
+      border-top: 1px solid var(--border);
+      color: var(--text);
+      font-size: 13px;
+    }
 
-      .desktop-inspector-actions {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 6px;
-        margin-top: 12px;
-      }
+    .progress-completion:empty {
+      display: none;
+    }
 
-      .desktop-inspector-actions .btn {
-        min-height: 34px;
-        padding-inline: 9px;
-        border-radius: 6px;
-        font-size: 12px;
-      }
+    .progress-completion-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
 
-      .desktop-inspector-actions .btn[hidden] {
+    .progress-completion .btn {
+      min-height: 38px;
+    }
+
+    .card-season-position {
+      padding: 0 12px 12px;
+      color: var(--text-muted);
+      font-size: 12px;
+      text-align: center;
+    }
+
+    .counter-row[data-auto-season] .counter-btn {
+      visibility: hidden;
+    }
+
+    .anime-card.status-concluido:is(:focus-visible, [aria-current="true"]) {
+      outline: none;
+    }
+
+    .anime-card.status-concluido:is(:focus-visible, [aria-current="true"]) .card-cover {
+      box-shadow: 0 0 0 2px var(--accent);
+    }
+
+    @media (min-width: 1200px) {
+      .card-progress-completion,
+      .card-season-position {
         display: none;
       }
+    }
 
-      .desktop-context-block + .desktop-context-block {
-        margin-top: 28px;
-        padding-top: 22px;
-        border-top: 1px solid var(--border);
-      }
+    .profile-stats-dialog {
+      position: fixed;
+      inset: 0;
+      width: min(580px, calc(100% - 36px));
+      max-height: calc(100dvh - 48px);
+      margin: auto;
+      padding: clamp(20px, 3vw, 32px);
+      overflow: auto;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: var(--surface);
+      color: var(--text);
+      scrollbar-color: var(--surface3) transparent;
+    }
 
-      .desktop-context-title {
-        margin: 0 0 12px;
-        color: var(--text);
-        font-size: 14px;
-        font-weight: 700;
-      }
+    .profile-stats-dialog::backdrop {
+      background: rgba(0, 0, 0, 0.66);
+    }
 
-      .desktop-context-total {
-        display: block;
-        margin-bottom: 10px;
-        color: var(--text-muted);
-        font-size: 12px;
-        font-variant-numeric: tabular-nums;
-      }
+    .profile-stats-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 22px;
+    }
 
-      .desktop-distribution {
-        display: flex;
-        height: 5px;
-        gap: 2px;
-        overflow: hidden;
-        border-radius: 2px;
-        background: var(--surface2);
-      }
+    .profile-stats-header h2 {
+      font-size: 25px;
+      letter-spacing: -0.025em;
+    }
 
-      .desktop-distribution span {
-        --segment-color: #9f95ff;
-        min-width: 0;
-        background: var(--segment-color);
-        opacity: 0.85;
-      }
+    .profile-stats-metrics {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      padding-block: 20px;
+      border-block: 1px solid var(--border);
+    }
 
-      .desktop-distribution [data-status="assistir"] { --segment-color: #6f9ee8; }
-      .desktop-distribution [data-status="esperando"] { --segment-color: #e9bd67; }
-      .desktop-distribution [data-status="concluido"] { --segment-color: #61d3a4; }
-      .desktop-distribution [data-status="dropado"] { --segment-color: #ef7181; }
+    .profile-stats-metrics dt,
+    .profile-stats-dialog p {
+      color: var(--text-muted);
+      font-size: 14px;
+      line-height: 1.5;
+    }
 
-      .desktop-recent-list {
-        display: grid;
-        gap: 2px;
-      }
+    .profile-stats-metrics dd {
+      margin-top: 4px;
+      color: var(--text);
+      font-size: clamp(22px, 2vw, 32px);
+      font-weight: 750;
+      font-variant-numeric: tabular-nums;
+    }
 
-      .desktop-recent-item {
-        display: grid;
-        gap: 3px;
-        width: 100%;
-        min-height: 48px;
-        padding: 7px 8px;
-        border: 0;
-        border-radius: 6px;
-        background: transparent;
-        color: var(--text);
-        cursor: pointer;
-        font: inherit;
-        text-align: left;
-      }
+    .profile-stats-dialog p {
+      margin-top: 14px;
+    }
 
-      .desktop-recent-item:hover,
-      .desktop-recent-item:focus-visible {
-        background: var(--surface2);
-      }
+    .profile-stats-dialog [data-fill-durations] {
+      margin-top: 16px;
+    }
 
-      .desktop-recent-item strong {
-        overflow: hidden;
-        font-size: 13px;
-        text-overflow: ellipsis;
-        white-space: nowrap;
-      }
+    .profile-stats-dialog [data-fill-durations][hidden] {
+      display: none;
+    }
+    #modalBackdrop .modal-footer {
+      flex-wrap: wrap;
+    }
 
-      .desktop-recent-item span,
-      .desktop-context-empty {
-        color: var(--text-muted);
-        font-size: 11px;
-        line-height: 1.4;
-      }
+    .registration-lookups {
+      flex: 1 0 100%;
+      min-width: 0;
+      padding-bottom: 9px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .registration-lookups[hidden] {
+      display: none;
+    }
+
+    .registration-lookups strong {
+      display: block;
+      color: var(--text);
+      font-size: 13px;
+    }
+
+    .registration-lookups ul {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(170px, 100%), 1fr));
+      gap: 4px 14px;
+      margin-top: 5px;
+      list-style: none;
+    }
+
+    .registration-lookups li {
+      display: flex;
+      align-items: baseline;
+      gap: 7px;
+      color: var(--text-muted);
+      font-size: 12px;
+      line-height: 1.35;
+    }
+
+    .registration-lookups li > span:first-child {
+      color: var(--accent);
+    }
+
+    .registration-lookups li[data-state="warning"] > span:first-child {
+      color: var(--yellow);
+    }
+
+    #modalConfirmBtn:disabled {
+      opacity: 0.55;
+      cursor: default;
     }
   </style>
 </head>
@@ -9227,6 +9518,10 @@
       <span class="stat-label">Dropados</span><span class="stat-count" id="count-dropado">0</span>
     </button>
   </nav>
+  <button class="btn btn-ghost desktop-profile" type="button" onclick="openProfileStats()" aria-haspopup="dialog" aria-controls="profileStatsDialog">
+    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 4v16h16M9 15v-4m5 4V7m5 8v-6"/></svg>
+    Estatísticas
+  </button>
   </div>
   <div class="backfill-banner" id="backfillBanner">
     <div class="spinner" style="border-color:rgba(64,128,224,0.3);border-top-color:#80b0ff;flex-shrink:0"></div>
@@ -9327,23 +9622,30 @@
     </div>
   </main>
 
-  <aside class="desktop-library-context" aria-label="Resumo da biblioteca">
-    <div class="desktop-context-block">
-      <h2 class="desktop-context-title">Em foco</h2>
-      <div class="desktop-inspector" id="desktopInspector"></div>
-    </div>
-
-    <div class="desktop-context-block">
-      <h2 class="desktop-context-title">Alterados recentemente</h2>
-      <div class="desktop-recent-list" id="desktopRecentList"></div>
-    </div>
-
-    <div class="desktop-context-block">
-      <h2 class="desktop-context-title">Biblioteca</h2>
-      <span class="desktop-context-total" id="desktopContextTotal">0 títulos</span>
-      <div class="desktop-distribution" id="desktopDistribution" aria-label="Distribuição entre listas"></div>
+  <aside class="desktop-library-context" aria-label="Detalhes do anime">
+    <div class="desktop-inspector" id="desktopInspector">
+      <div class="desktop-inspector-empty">
+        <h2>Detalhes</h2>
+        <p class="inspector-notice">Selecione um anime para ver a sinopse e o progresso.</p>
+      </div>
     </div>
   </aside>
+
+  <dialog class="profile-stats-dialog" id="profileStatsDialog" aria-labelledby="profileStatsTitle">
+    <div class="profile-stats-header">
+      <h2 id="profileStatsTitle">Seu histórico</h2>
+      <form method="dialog"><button class="btn btn-ghost" type="submit">Fechar</button></form>
+    </div>
+    <dl class="profile-stats-metrics">
+      <div><dt>Animes concluídos</dt><dd data-stat="completed">0</dd></div>
+      <div><dt>Episódios registrados</dt><dd data-stat="episodes">0</dd></div>
+      <div><dt>Tempo estimado assistindo</dt><dd data-stat="time">—</dd></div>
+      <div><dt>Duração média por episódio</dt><dd data-stat="average">—</dd></div>
+    </dl>
+    <p data-stat-coverage></p>
+    <button class="btn btn-ghost" type="button" data-fill-durations onclick="fillProfileDurations()">Buscar durações restantes</button>
+    <p data-profile-progress role="status" hidden></p>
+  </dialog>
 
   <div class="mobile-bottom-bar">
     <button class="btn btn-primary btn-mobile-add" onclick="openModal()" aria-label="Adicionar anime">
@@ -9366,7 +9668,7 @@
         </svg>
       </button>
       <div class="modal-title" id="modalTitle">Novo Anime</div>
-      <div class="modal-subtitle" id="modalSubtitle">Capa e banner são buscados automaticamente pelo nome.</div>
+      <div class="modal-subtitle" id="modalSubtitle">Buscamos as informações pelo nome do anime.</div>
 
       <div class="editor-identity">
         <div class="editor-cover-stage">
@@ -9417,7 +9719,7 @@
       <div class="form-row">
         <div class="form-group">
           <label class="form-label">Temporada</label>
-          <input type="number" class="form-input" id="inputSeason" placeholder="Opcional" min="1">
+          <input type="number" class="form-input" id="inputSeason" placeholder="Opcional" min="1" oninput="updateSeasonProgressEditor()">
           <div class="form-hint">Deixe vazio para animes sem temporada.</div>
         </div>
         <div class="form-group">
@@ -9425,6 +9727,20 @@
           <input type="number" class="form-input" id="inputEpisode" placeholder="1" min="0">
         </div>
       </div>
+
+      <section class="season-progress-settings" id="seasonProgressSettings">
+        <label><input type="checkbox" id="seasonProgressEnabled" onchange="toggleAutomaticSeasons()" checked> Avançar temporadas automaticamente</label>
+        <p class="form-hint" id="seasonProgressHint">Ative quando a numeração dos episódios reinicia a cada temporada.</p>
+        <div id="seasonProgressFields" hidden>
+          <p class="form-hint" id="seasonProgressFeedback" role="status"></p>
+          <button type="button" class="btn btn-ghost" id="seasonProgressFetch" onclick="suggestSeasonProgress(true)">Buscar no AniList</button>
+          <details id="seasonProgressManual">
+            <summary>Editar temporadas manualmente</summary>
+            <div id="seasonProgressRows" oninput="captureSeasonProgressEditor(event)"></div>
+            <button type="button" class="btn btn-ghost" onclick="addManualSeason()">Adicionar temporada</button>
+          </details>
+        </div>
+      </section>
 
       <div class="form-row">
         <div class="form-group">
@@ -9478,6 +9794,10 @@
         <div class="platform-toggles" id="platformToggles"></div>
       </div>
       <div class="modal-footer">
+        <div class="registration-lookups" id="registrationLookups" role="status" aria-live="polite" hidden>
+          <strong id="registrationLookupTitle"></strong>
+          <ul id="registrationLookupSteps"></ul>
+        </div>
         <button class="btn btn-danger" id="modalDeleteBtn" style="display: none; flex: 0 1 auto; padding: 12px 18px;"
           onclick="deleteAnimeFromModal()">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
@@ -9487,7 +9807,7 @@
           </svg>
         </button>
         <button class="btn btn-ghost" onclick="closeModal()">Cancelar</button>
-        <button class="btn btn-primary" id="modalConfirmBtn" onclick="saveAnime()">Adicionar</button>
+        <button class="btn btn-primary" id="modalConfirmBtn" onclick="saveAnime()" disabled>Adicionar</button>
       </div>
     </div>
   </div>
@@ -9645,6 +9965,7 @@
 
   <div class="toast-container" id="toastContainer" role="status"></div>
 
+  <script src="synopsis-translation.js"></script>
   <script>
     // ── PLATFORM CONFIG ──
     const KNOWN_PLATFORMS = [
@@ -9997,6 +10318,7 @@
     let modalBannerUrl = '';
     let modalPosterUrl = '';
     let fetchedMalId = null;
+    let fetchedEpisodeDuration = 0;
     let activeTab = 'acompanhando';
     let editingId = null;
     let modalCoverFocus = null;
@@ -10200,7 +10522,7 @@
       const merged = { ...target };
       if (getAnimeRevision(target) === getAnimeRevision(source) && target.title === source.title &&
           Date.parse(source.metadataUpdatedAt) > (Date.parse(target.metadataUpdatedAt) || 0)) {
-        for (const field of ['genres', 'platforms', 'malId', 'bannerImage', 'posterImage', 'metadataUpdatedAt', 'metadataFetchStatus', 'metadataCheckedAt', 'artCheckedAt']) {
+        for (const field of ['genres', 'platforms', 'malId', 'bannerImage', 'posterImage', 'episodeDuration', 'metadataUpdatedAt', 'metadataFetchStatus', 'metadataCheckedAt', 'artCheckedAt']) {
           if (source[field] !== undefined) merged[field] = source[field];
         }
       }
@@ -10210,6 +10532,12 @@
       if (!merged.bannerImage && source.bannerImage) merged.bannerImage = source.bannerImage;
       if (!merged.posterImage && source.posterImage) merged.posterImage = source.posterImage;
       if (!merged.coverFocus && source.coverFocus) merged.coverFocus = normalizeCoverFocus(source.coverFocus);
+      const sameTitle = cacheKeyForTitle(target.title) === cacheKeyForTitle(source.title);
+      const bothHaveMalId = target.malId && source.malId;
+      if ((bothHaveMalId ? Number(target.malId) === Number(source.malId) : sameTitle) &&
+          !normalizeEpisodeDuration(merged.episodeDuration) && normalizeEpisodeDuration(source.episodeDuration)) {
+        merged.episodeDuration = Number(source.episodeDuration);
+      }
       return merged;
     }
 
@@ -10355,20 +10683,20 @@
         const total = document.getElementById('count-' + tab).textContent;
         label.dataset.count = String(count) === total ? total : `${count}/${total}`;
       }
-      if (desktopInspectorLayout.matches) {
-        const grid = document.getElementById('grid-' + activeTab);
-        const shown = Array.from(grid.querySelectorAll('.anime-card')).filter(card => card.style.display !== 'none');
-        if (!shown.some(card => card.id === 'card-' + focusedAnimeId)) {
-          focusAnimeInInspector(shown[0]?.id.slice(5) ?? null);
-        }
-      }
     }
 
     const swipeArea = document.getElementById('swipeArea');
     const desktopLayout = window.matchMedia('(min-width: 1200px)');
-    const desktopInspectorLayout = window.matchMedia('(min-width: 1760px)');
-    const synopsisCache = new Map();
-    let focusedAnimeId = null;
+    const animeDetailRequests = new Map();
+    let selectedAnimeId = null;
+    let fillingProfileDurations = false;
+    const statusActions = {
+      acompanhando: 'Começar a assistir',
+      assistir: 'Mover para o backlog',
+      esperando: 'Colocar em espera',
+      concluido: 'Marcar como concluído',
+      dropado: 'Marcar como dropado'
+    };
     const tabObserver = new IntersectionObserver(entries => {
       if (desktopLayout.matches) return;
       const entry = entries.find(item => item.isIntersecting);
@@ -10387,10 +10715,6 @@
         if (selected) button.setAttribute('aria-current', 'true');
         else button.removeAttribute('aria-current');
       });
-      if (desktopInspectorLayout.matches) {
-        const first = document.querySelector(`#grid-${tab} .anime-card:not([style*="display: none"])`);
-        focusAnimeInInspector(first?.id.slice(5) ?? null);
-      }
     }
 
     function scrollToActiveTab(behavior = 'instant') {
@@ -10412,18 +10736,8 @@
     desktopLayout.addEventListener('change', () => {
       closeFilterPanel();
       scrollToActiveTab();
-    });
-    desktopInspectorLayout.addEventListener('change', () => setActiveTab(activeTab));
-
-    swipeArea.addEventListener('pointerover', event => {
-      if (!desktopInspectorLayout.matches || event.pointerType === 'touch') return;
-      const card = event.target.closest('.anime-card');
-      if (card) focusAnimeInInspector(card.id.slice(5));
-    });
-    swipeArea.addEventListener('focusin', event => {
-      if (!desktopInspectorLayout.matches) return;
-      const card = event.target.closest('.anime-card');
-      if (card) focusAnimeInInspector(card.id.slice(5));
+      if (desktopLayout.matches) renderDesktopInspector();
+      else document.getElementById('profileStatsDialog').close();
     });
 
     // SVG placeholders for empty states
@@ -10464,112 +10778,604 @@
       document.querySelectorAll('.tab-content').forEach(t => tabObserver.observe(t));
       TABS_ORDER.forEach(t => renderFilterPanel(t));
       filterAnimes();
-      updateDesktopLibraryContext();
-      if (desktopInspectorLayout.matches) renderDesktopInspector();
+      if (desktopLayout.matches) renderDesktopInspector();
+      if (document.getElementById('profileStatsDialog').open) renderProfileStats();
     }
 
-    function updateDesktopLibraryContext() {
-      const live = animes.filter(anime => !anime.deleted && listFilters.has(anime.status));
-      const distribution = document.getElementById('desktopDistribution');
-      document.getElementById('desktopContextTotal').textContent =
-        `${live.length} ${live.length === 1 ? 'título' : 'títulos'}`;
-      distribution.replaceChildren();
-      for (const tab of TABS_ORDER) {
-        const count = document.getElementById('count-' + tab).textContent;
-        if (!Number(count)) continue;
-        const segment = document.createElement('span');
-        segment.dataset.status = tab;
-        segment.style.flex = count;
-        segment.title = `${STATUS_MAP[tab].label} — ${count}`;
-        distribution.append(segment);
-      }
-
-      const recentList = document.getElementById('desktopRecentList');
-      const recent = live
-        .map(anime => ({ anime, timestamp: Date.parse(anime.updatedAt || anime.addedAt) }))
-        .filter(({ anime, timestamp }) => String(anime.title ?? '').trim() && Number.isFinite(timestamp))
-        .sort((a, b) => b.timestamp - a.timestamp)
-        .slice(0, 5);
-      recentList.replaceChildren();
-      if (!recent.length) {
-        const empty = document.createElement('p');
-        empty.className = 'desktop-context-empty';
-        empty.textContent = 'Suas alterações aparecem aqui.';
-        recentList.append(empty);
+    function activateAnimeCard(id, focusDetails = false) {
+      if (!desktopLayout.matches) {
+        openModal(id);
         return;
       }
-      for (const { anime } of recent) {
-        const button = document.createElement('button');
-        button.type = 'button';
-        button.className = 'desktop-recent-item';
-        button.title = anime.title;
-        const title = document.createElement('strong');
-        title.textContent = anime.title;
-        const status = document.createElement('span');
-        status.textContent = STATUS_MAP[anime.status].label;
-        button.append(title, status);
-        button.addEventListener('click', () => focusAnimeInInspector(anime.id));
-        recentList.append(button);
-      }
-    }
 
-    function focusAnimeInInspector(id) {
-      if (focusedAnimeId === id && document.getElementById('desktopInspector').hasChildNodes()) return;
-      focusedAnimeId = id;
-      renderDesktopInspector();
+      if (selectedAnimeId !== id) {
+        document.getElementById('card-' + selectedAnimeId)?.removeAttribute('aria-current');
+        selectedAnimeId = id;
+        document.getElementById('card-' + id)?.setAttribute('aria-current', 'true');
+        document.getElementById('desktopInspector').closest('aside').scrollTop = 0;
+        renderDesktopInspector();
+      }
+      const anime = animes.find(entry => entry.id === id && !entry.deleted);
+      if (anime?.status === 'acompanhando') hydrateAutomaticSeasons(anime);
+      if (focusDetails) document.getElementById('desktopInspectorTitle')?.focus({ preventScroll: true });
     }
 
     function renderDesktopInspector() {
       const panel = document.getElementById('desktopInspector');
-      const anime = animes.find(entry => entry.id === focusedAnimeId && !entry.deleted);
+      const anime = animes.find(entry => entry.id === selectedAnimeId && !entry.deleted);
+      panel.closest('aside').toggleAttribute('data-selected', Boolean(anime));
       if (!anime) {
-        panel.innerHTML = '<p>Passe o mouse sobre um card ou selecione um título recente.</p>';
+        selectedAnimeId = null;
+        delete panel.dataset.status;
+        panel.innerHTML = `<div class="desktop-inspector-empty">
+          <h2>Detalhes</h2>
+          <p class="inspector-notice">Selecione um anime para ver a sinopse e o progresso.</p>
+        </div>`;
         return;
       }
       const { id, title } = anime;
-      const key = `${anime.malId || ''}:${cacheKeyForTitle(title)}`;
       const poster = anime.posterImage || anime.image;
       const genres = (anime.genres || []).join(' · ');
       const platforms = (anime.platforms || []).join(' · ');
+      const progress = getAnimeWatchProgress(anime);
+      panel.dataset.status = anime.status;
       panel.innerHTML = `
         <div class="desktop-inspector-heading">
-          ${poster ? `<img src="${escHtml(poster)}" alt="" loading="lazy">` : ''}
-          <div><span>${STATUS_MAP[anime.status].label}</span><h3>${escHtml(title)}</h3></div>
+          ${poster ? `<img src="${escHtml(poster)}" alt="" loading="lazy">` : '<div class="desktop-inspector-poster-placeholder" aria-hidden="true"></div>'}
+          <div>
+            <div class="desktop-inspector-topline">
+              <span class="desktop-inspector-status">${STATUS_MAP[anime.status].label}</span>
+              <button class="desktop-inspector-close" type="button" data-close-inspector aria-label="Fechar detalhes">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+              </button>
+            </div>
+            <h2 id="desktopInspectorTitle" tabindex="-1">${escHtml(title)}</h2>
+            <div class="desktop-inspector-actions">
+              ${anime.status === 'assistir' ? '<button class="btn btn-primary" type="button" data-next-status="acompanhando">Começar a assistir</button>' : ''}
+              <button class="btn btn-ghost" type="button" data-edit>Editar anime</button>
+            </div>
+            <details class="desktop-inspector-status-menu">
+              <summary>${anime.status === 'assistir' ? 'Outros status' : 'Mudar status'}</summary>
+              <div class="desktop-inspector-status-options">
+                ${Object.entries(statusActions).filter(([status]) => status !== anime.status && (anime.status !== 'assistir' || status !== 'acompanhando'))
+                  .map(([status, label]) => `<button class="btn btn-ghost" type="button" data-next-status="${status}">${label}</button>`).join('')}
+              </div>
+            </details>
+          </div>
         </div>
-        ${genres || platforms ? `<dl>
+        <div data-inspector-progress>${getInspectorProgressMarkup(anime, progress)}</div>
+        ${genres || platforms ? `<dl class="desktop-inspector-metadata">
           ${platforms ? `<div><dt>Plataformas</dt><dd>${escHtml(platforms)}</dd></div>` : ''}
           ${genres ? `<div><dt>Gêneros</dt><dd>${escHtml(genres)}</dd></div>` : ''}
         </dl>` : ''}
-        <div class="desktop-inspector-actions">
-          <button class="btn btn-ghost" type="button" data-synopsis>Ver sinopse</button>
-          <button class="btn btn-ghost" type="button" data-edit>Editar</button>
-        </div>
-        <p class="desktop-synopsis" aria-live="polite" hidden></p>`;
+        <section aria-labelledby="desktopSynopsisHeading">
+          <h3 id="desktopSynopsisHeading">Sinopse</h3>
+          <p class="desktop-synopsis" aria-live="polite"></p>
+        </section>`;
       panel.querySelector('[data-edit]').addEventListener('click', () => openModal(id));
-      const button = panel.querySelector('[data-synopsis]');
-      const output = panel.querySelector('.desktop-synopsis');
-      const showSynopsis = synopsis => {
-        output.textContent = synopsis || 'Sinopse indisponível no momento.';
-        output.hidden = false;
-        button.hidden = !!synopsis;
-      };
-      if (synopsisCache.has(key)) showSynopsis(synopsisCache.get(key));
-      button.addEventListener('click', async () => {
-        button.disabled = true;
-        output.hidden = false;
-        output.textContent = 'Buscando sinopse…';
-        try {
-          const byId = anime.malId ? await fetchAniListMedia(anime.malId, title) : null;
-          const media = byId?.description ? byId : await fetchMediaByName(title);
-          const description = (media?.description || '').replace(/<br\s*\/?\s*>/gi, '\n').replace(/<[^>]*>/g, '').trim();
-          if (description) synopsisCache.set(key, description);
-          showSynopsis(description);
-        } catch {
-          showSynopsis('');
-        } finally {
-          button.disabled = false;
+      panel.querySelector('[data-close-inspector]').addEventListener('click', closeDesktopInspector);
+      panel.addEventListener('click', event => {
+        const status = event.target.closest('[data-next-status]');
+        const delta = event.target.closest('[data-progress-step]');
+        if (status) {
+          updateStatus(id, status.dataset.nextStatus);
+          document.getElementById('desktopInspectorTitle')?.focus({ preventScroll: true });
         }
+        if (delta) changeValue(id, 'episode', Number(delta.dataset.progressStep));
+        if (event.target.closest('[data-season-setup]')) {
+          openModal(id);
+          const toggle = document.getElementById('seasonProgressEnabled');
+          requestAnimationFrame(() => {
+            toggle.scrollIntoView({ block: 'center' });
+            toggle.focus({ preventScroll: true });
+          });
+        }
+      }, { signal: resetInspectorListeners() });
+      panel.addEventListener('change', event => {
+        if (event.target.matches('[data-inspector-episode]')) updateField(id, 'episode', event.target.value);
+      }, { signal: inspectorListeners.signal });
+      panel.addEventListener('keydown', event => {
+        if (event.key === 'Enter' && event.target.matches('[data-inspector-episode]')) event.target.blur();
+      }, { signal: inspectorListeners.signal });
+      showInspectorSynopsis(anime, panel.querySelector('.desktop-synopsis'));
+    }
+
+    let inspectorListeners;
+    function resetInspectorListeners() {
+      inspectorListeners?.abort();
+      inspectorListeners = new AbortController();
+      return inspectorListeners.signal;
+    }
+
+    function closeDesktopInspector() {
+      const card = document.getElementById('card-' + selectedAnimeId);
+      card?.removeAttribute('aria-current');
+      selectedAnimeId = null;
+      renderDesktopInspector();
+      const focusTarget = card?.getClientRects().length ? card : document.querySelector('.stat-pill.active');
+      focusTarget?.focus({ preventScroll: true });
+    }
+
+    async function showInspectorSynopsis(anime, output) {
+      const reference = { id: anime.id, title: anime.title, malId: anime.malId };
+      const isCurrent = () => desktopLayout.matches && output.isConnected && selectedAnimeId === reference.id;
+      output.nextElementSibling?.remove();
+      output.removeAttribute('lang');
+      output.classList.add('inspector-notice');
+      output.textContent = 'Buscando sinopse…';
+      const details = await fetchAnimeDetails(reference);
+      saveEpisodeDuration(reference, details?.duration);
+      if (!isCurrent()) return;
+      if (details?.synopsis) {
+        const target = typeof synopsisTranslation !== 'undefined'
+          ? synopsisTranslation.targetLanguage() : 'en';
+        let translated = null;
+        if (target !== 'en') {
+          output.textContent = 'Traduzindo sinopse…';
+          translated = await synopsisTranslation.translate(details.synopsis, reference.title, target, isCurrent);
+        }
+        if (!isCurrent()) return;
+        output.lang = translated ? target : 'en';
+        output.textContent = translated || details.synopsis;
+        output.classList.remove('inspector-notice');
+        return;
+      }
+      output.textContent = navigator.onLine ? 'Sinopse indisponível no momento.' : 'Conecte-se à internet para carregar a sinopse.';
+      const retry = document.createElement('button');
+      retry.type = 'button';
+      retry.className = 'btn btn-ghost inspector-retry';
+      retry.textContent = 'Tentar de novo';
+      retry.addEventListener('click', () => showInspectorSynopsis(reference, output), { once: true });
+      output.after(retry);
+    }
+
+    function updateInspectorProgress(anime) {
+      if (anime.id !== selectedAnimeId || !desktopLayout.matches) return;
+      const progress = document.querySelector('[data-inspector-progress]');
+      if (!progress) return;
+      const editor = progress.querySelector('[data-inspector-episode]');
+      if (editor) editor.value = episodeCounterValue(anime);
+      const summary = progress.querySelector('[data-inspector-summary]');
+      if (summary) summary.innerHTML = getInspectorProgressSummary(anime, getAnimeWatchProgress(anime));
+    }
+
+    function getInspectorProgressMarkup(anime, progress) {
+      if (anime.status === 'assistir') return '';
+      const auto = usesTotalEpisodeCounter(anime);
+      return `${anime.status === 'acompanhando' ? `<div class="desktop-progress-tracker">
+        <label for="inspectorEpisode">${auto ? 'Total de episódios assistidos' : anime.seasonProgress ? 'Episódio na temporada' : 'Episódio atual'}</label>
+        <div class="desktop-progress-stepper">
+          <button class="btn btn-ghost" type="button" data-progress-step="-1" aria-label="Diminuir episódio">−</button>
+          <input type="number" min="0" step="1" class="form-input" id="inspectorEpisode" data-inspector-episode value="${episodeCounterValue(anime)}">
+          <button class="btn btn-ghost" type="button" data-progress-step="1" aria-label="Acrescentar episódio">+</button>
+        </div>
+      </div>` : ''}
+      <div data-inspector-summary>${getInspectorProgressSummary(anime, progress)}</div>
+      ${!anime.seasonProgress && anime.status === 'acompanhando' ? '<button class="btn btn-ghost desktop-progress-setup" type="button" data-season-setup>Ajustar temporadas</button>' : ''}`;
+    }
+
+    function getInspectorProgressSummary(anime, progress) {
+      const isCounting = anime.status === 'acompanhando';
+      const showsTotal = usesTotalEpisodeCounter(anime);
+      return `<dl class="desktop-inspector-progress">
+        ${!isCounting || (anime.seasonProgress && !showsTotal) ? `<div><dt>Episódios registrados</dt><dd data-inspector-episodes>${formatCount(progress.episodes)}</dd></div>` : ''}
+        <div><dt>Tempo estimado</dt><dd data-inspector-time>${formatWatchTime(progress.minutes) || '—'}</dd></div>
+      </dl>
+      ${anime.seasonProgress ? `<p class="inspector-notice">${getSeasonPositionLabel(anime)}</p>` : ''}
+      ${progress.missingSeasons ? '<p class="inspector-notice">Faltam episódios de temporadas anteriores para completar a soma.</p>' : ''}
+      ${progress.covered > 0 && progress.covered < progress.episodes ? '<p class="inspector-notice">A estimativa cobre os episódios com duração conhecida.</p>' : ''}
+      <div class="progress-completion" aria-live="polite">${getProgressCompletionMarkup(anime)}</div>`;
+    }
+
+    function getSeasonPositionLabel(anime) {
+      const season = currentSeason(anime);
+      const limit = seasonEpisodeLimit(anime, season);
+      return `Temporada ${season} · Episódio ${formatCount(normalizeEpisodeCount(anime.episode))}${limit ? ` de ${formatCount(limit)}` : ''}`;
+    }
+
+    function getProgressCompletionMarkup(anime) {
+      const season = currentSeason(anime);
+      const limit = seasonEpisodeLimit(anime, season);
+      if (anime.status !== 'acompanhando' || !limit || normalizeEpisodeCount(anime.episode) < limit ||
+        seasonEpisodeLimit(anime, season + 1)) return '';
+      const airing = anime.seasonCatalogState === 'airing';
+      const heading = airing ? 'Em dia com os episódios disponíveis' :
+        anime.seasonCatalogState === 'complete' ? 'Último episódio assistido' : 'Último episódio cadastrado';
+      return `<strong>${heading}</strong>
+        <div class="progress-completion-actions">
+          <button class="btn btn-ghost" type="button" data-next-status="esperando">Colocar em espera</button>
+          ${airing ? '' : '<button class="btn btn-primary" type="button" data-next-status="concluido">Concluir anime</button>'}
+        </div>`;
+    }
+
+    const episodeCountFormat = new Intl.NumberFormat('pt-BR');
+
+    function formatCount(value) {
+      return episodeCountFormat.format(value);
+    }
+
+    function normalizeEpisodeDuration(value) {
+      const minutes = Number(value);
+      return Number.isFinite(minutes) && minutes > 0 && minutes <= 1440 ? minutes : 0;
+    }
+
+    function normalizeEpisodeCount(value) {
+      const count = Number(value);
+      return Number.isSafeInteger(count) && count > 0 ? count : 0;
+    }
+
+    function currentSeason(anime) {
+      return normalizeEpisodeCount(anime.season) || 1;
+    }
+
+    function seasonEpisodeLimit(anime, season) {
+      return normalizeEpisodeCount(anime.seasonProgress?.[season]?.episodes);
+    }
+
+    function usesTotalEpisodeCounter(anime) {
+      if (!anime.seasonProgress) return false;
+      const season = currentSeason(anime);
+      if (season > MAX_TRACKED_SEASONS) return false;
+      for (let number = 1; number < season; number++) {
+        if (!seasonEpisodeLimit(anime, number)) return false;
+      }
+      return true;
+    }
+
+    function episodeCounterValue(anime) {
+      return usesTotalEpisodeCounter(anime) ? getAnimeWatchProgress(anime).episodes : normalizeEpisodeCount(anime.episode);
+    }
+
+    function applyAutomaticEpisodes(anime, total, startSeason = 1) {
+      let season = startSeason;
+      let episode = normalizeEpisodeCount(total);
+      let limit = seasonEpisodeLimit(anime, season);
+      while (limit && episode > limit && season < MAX_TRACKED_SEASONS && seasonEpisodeLimit(anime, season + 1)) {
+        episode -= limit;
+        limit = seasonEpisodeLimit(anime, ++season);
+      }
+      anime.season = season;
+      anime.episode = limit ? Math.min(episode, limit) : episode;
+    }
+
+    const MAX_TRACKED_SEASONS = 50;
+    let seasonProgressDraft = {};
+    let seasonCatalogDraft = '';
+    let seasonProgressRows = 1;
+    let seasonProgressRequest = 0;
+    let seasonEpisodeBeforeManual = null;
+    let seasonSuggestion = null;
+    const seasonCatalogRequests = new Map();
+
+    function automaticSeasonsEnabled(anime) {
+      return anime?.automaticSeasons !== false;
+    }
+
+    function loadSeasonCatalog(title, malId, refresh = false) {
+      const key = malId ? `mal:${malId}` : cacheKeyForTitle(title);
+      const existing = seasonCatalogRequests.get(key);
+      if (existing && (!existing.expires || (!refresh && existing.expires > Date.now()))) return existing.promise;
+      const entry = { expires: 0, promise: null };
+      entry.promise = fetchAniListSeasons(malId, title).then(catalog => {
+        entry.expires = Date.now() + (catalog.seasons.length ? 30 : 5) * 60000;
+        return catalog;
+      }, () => {
+        entry.expires = Date.now() + 5 * 60000;
+        return { seasons: [], state: 'partial' };
       });
+      if (seasonCatalogRequests.size >= 64) seasonCatalogRequests.delete(seasonCatalogRequests.keys().next().value);
+      seasonCatalogRequests.set(key, entry);
+      return entry.promise;
+    }
+
+    function seasonCatalogProgress(catalog, draft = {}) {
+      const progress = { ...draft };
+      catalog.seasons.forEach((item, index) => {
+        const number = index + 1;
+        if (progress[number]?.manual) return;
+        progress[number] = {
+          episodes: normalizeEpisodeCount(item.availableEpisodes),
+          duration: normalizeEpisodeDuration(item.duration) || progress[number]?.duration || 0
+        };
+      });
+      return progress;
+    }
+
+    function inferStoredSeasonPosition(anime, seasonProgress) {
+      if (!normalizeEpisodeCount(seasonProgress[1]?.episodes)) return null;
+      const episode = normalizeEpisodeCount(anime.episode);
+      const season = currentSeason(anime);
+      const position = { seasonProgress, status: 'acompanhando' };
+      applyAutomaticEpisodes(position, episode);
+      if (episodeCounterValue(position) !== episode) return null;
+      if (season > 1 && (position.season !== season || episode <= seasonEpisodeLimit(position, season))) return null;
+      return position;
+    }
+
+    async function hydrateAutomaticSeasons(anime, newEntry = false, pendingCatalog = null) {
+      if (!navigator.onLine || !automaticSeasonsEnabled(anime) || anime.seasonProgress || !anime.title) return;
+      const { id, title, malId } = anime;
+      const catalog = await (pendingCatalog || loadSeasonCatalog(title, malId));
+      const current = animes.find(entry => entry.id === id && !entry.deleted);
+      const focused = document.activeElement;
+      const editingProgress = focused?.matches('.counter-input, [data-inspector-episode]') &&
+        (focused.closest('.anime-card')?.id === 'card-' + id ||
+          (focused.matches('[data-inspector-episode]') && selectedAnimeId === id));
+      if (!catalog.seasons.length || !current || current.title !== title ||
+        (current.malId && malId && current.malId !== malId) ||
+        !automaticSeasonsEnabled(current) || current.seasonProgress || editingProgress ||
+        (editingId === id && document.getElementById('modalBackdrop').classList.contains('visible'))) return;
+      const seasonProgress = seasonCatalogProgress(catalog);
+      const position = newEntry ? { ...current, seasonProgress } : inferStoredSeasonPosition(current, seasonProgress);
+      if (!position || !normalizeEpisodeCount(seasonProgress[1]?.episodes) ||
+        (newEntry && currentSeason(current) > 1 && !seasonEpisodeLimit(position, currentSeason(current)))) return;
+      if (newEntry) applyAutomaticEpisodes(position, position.episode, currentSeason(position));
+      Object.assign(current, {
+        season: position.season,
+        episode: position.episode,
+        seasonProgress,
+        seasonCatalogState: catalog.state
+      });
+      touchAnime(current);
+      saveData();
+      renderAll();
+    }
+
+    function toggleAutomaticSeasons() {
+      const enabled = document.getElementById('seasonProgressEnabled').checked;
+      const episode = document.getElementById('inputEpisode');
+      if (enabled && seasonEpisodeBeforeManual && episode.value === seasonEpisodeBeforeManual.total) {
+        episode.value = seasonEpisodeBeforeManual.local;
+      }
+      seasonEpisodeBeforeManual = null;
+      if (!enabled && Object.keys(seasonProgressDraft).length) {
+        const position = { status: 'acompanhando', season: document.getElementById('inputSeason').value, episode: episode.value, seasonProgress: seasonProgressDraft };
+        if (usesTotalEpisodeCounter(position)) {
+          seasonEpisodeBeforeManual = { local: episode.value, total: String(episodeCounterValue(position)) };
+          episode.value = seasonEpisodeBeforeManual.total;
+        }
+      }
+      seasonProgressRequest++;
+      document.getElementById('seasonProgressFetch').disabled = false;
+      updateSeasonProgressEditor();
+      if (!enabled) clearRegistrationLookup('seasons');
+      if (enabled && !Object.keys(seasonProgressDraft).length && document.getElementById('inputName').value.trim()) {
+        suggestSeasonProgress();
+      }
+    }
+
+    function updateSeasonProgressEditor() {
+      const enabled = document.getElementById('seasonProgressEnabled').checked;
+      const season = Math.min(MAX_TRACKED_SEASONS, Math.max(1, parseInt(document.getElementById('inputSeason').value) || 1));
+      const rows = document.getElementById('seasonProgressRows');
+      document.getElementById('seasonProgressFields').hidden = !enabled;
+      document.getElementById('seasonProgressHint').textContent = enabled
+        ? 'Com os dados do AniList, o contador acompanha o total assistido e avança a temporada.'
+        : 'A temporada e o episódio ficam sob seu controle.';
+      if (!enabled) return;
+      seasonProgressRows = Math.max(season, seasonProgressRows, ...Object.keys(seasonProgressDraft).map(Number).filter(number => number > 0 && number <= MAX_TRACKED_SEASONS));
+      rows.innerHTML = `<div class="season-progress-row" aria-hidden="true"><span></span><span>Episódios</span><span>Min/ep.</span></div>` +
+        Array.from({ length: seasonProgressRows }, (_, index) => {
+          const number = index + 1;
+          const entry = seasonProgressDraft[number] || {};
+          return `<div class="season-progress-row" data-season="${number}">
+            <span>Temporada ${number}</span>
+            <input class="form-input" type="number" min="1" step="1" data-season-episodes aria-label="Total de episódios da temporada ${number}" value="${normalizeEpisodeCount(entry.episodes) || ''}">
+            <input class="form-input" type="number" min="1" max="1440" step="1" data-season-duration aria-label="Minutos por episódio da temporada ${number}" value="${normalizeEpisodeDuration(entry.duration) || ''}">
+          </div>`;
+        }).join('');
+    }
+
+    function captureSeasonProgressEditor(event) {
+      const row = event.target.closest('[data-season]');
+      if (!row) return;
+      seasonCatalogDraft = '';
+      const episodes = normalizeEpisodeCount(row.querySelector('[data-season-episodes]').value);
+      const duration = normalizeEpisodeDuration(row.querySelector('[data-season-duration]').value);
+      if (episodes || duration) seasonProgressDraft[row.dataset.season] = { episodes, duration, manual: true };
+      else delete seasonProgressDraft[row.dataset.season];
+    }
+
+    function addManualSeason() {
+      if (seasonProgressRows >= MAX_TRACKED_SEASONS) return;
+      seasonProgressRows++;
+      updateSeasonProgressEditor();
+      document.querySelector(`#seasonProgressRows [data-season="${seasonProgressRows}"] input`)?.focus();
+    }
+
+    async function suggestSeasonProgress(refresh = false) {
+      if (!document.getElementById('seasonProgressEnabled').checked) return;
+      const title = document.getElementById('inputName').value.trim();
+      const season = normalizeEpisodeCount(document.getElementById('inputSeason').value) || 1;
+      const feedback = document.getElementById('seasonProgressFeedback');
+      const button = document.getElementById('seasonProgressFetch');
+      if (!title) {
+        feedback.textContent = 'Preencha o nome do anime antes de buscar.';
+        return;
+      }
+      const lookup = startRegistrationLookup('seasons', 'Consultando temporadas no AniList…');
+      if (!navigator.onLine || season > MAX_TRACKED_SEASONS) {
+        feedback.textContent = navigator.onLine ? 'Informe uma temporada de 1 a 50 para buscar.' : 'Conecte-se à internet para consultar o AniList.';
+        updateRegistrationLookup(lookup, navigator.onLine ? 'Temporadas · informe um número entre 1 e 50' : 'Temporadas · sem conexão', true, true);
+        return;
+      }
+      const request = ++seasonProgressRequest;
+      button.disabled = true;
+      feedback.textContent = 'Consultando as temporadas…';
+      const promise = loadSeasonCatalog(title, fetchedMalId, refresh);
+      seasonSuggestion = { title, promise };
+      let result = 'Temporadas · dados indisponíveis no AniList';
+      let warning = true;
+      try {
+        const catalog = await promise;
+        if (request !== seasonProgressRequest) return;
+        if (title !== document.getElementById('inputName').value.trim()) return;
+        const { seasons, state } = catalog;
+        if (!seasons.length) {
+          feedback.textContent = 'A sequência de temporadas é incerta. Você pode preencher as quantidades manualmente.';
+          if (refresh) document.getElementById('seasonProgressManual').open = true;
+          return;
+        }
+        const progress = seasonCatalogProgress(catalog, seasonProgressDraft);
+        if (!normalizeEpisodeCount(progress[1]?.episodes) && !Object.keys(seasonProgressDraft).length) {
+          feedback.textContent = 'O AniList ainda não informou quantos episódios estão disponíveis.';
+          return;
+        }
+        const saved = animes.find(anime => anime.id === editingId);
+        const seasonInput = document.getElementById('inputSeason');
+        const episodeInput = document.getElementById('inputEpisode');
+        if (saved && !saved.seasonProgress && !Object.keys(seasonProgressDraft).length &&
+          seasonInput.value === String(saved.season ?? '') && episodeInput.value === String(saved.episode ?? '')) {
+          const position = inferStoredSeasonPosition(saved, progress);
+          if (!position) {
+            feedback.textContent = 'A numeração salva precisa de revisão. Confira a temporada e o episódio antes de aplicar o catálogo.';
+            if (refresh) document.getElementById('seasonProgressManual').open = true;
+            return;
+          }
+          seasonInput.value = position.season;
+          episodeInput.value = position.episode;
+        }
+        seasonCatalogDraft = state;
+        seasonProgressDraft = progress;
+        updateSeasonProgressEditor();
+        const counted = seasons.filter(item => item.availableEpisodes).length;
+        if (counted) {
+          result = `Temporadas · ${counted} ${counted === 1 ? 'encontrada' : 'encontradas'}`;
+          warning = false;
+        }
+        feedback.textContent = counted
+          ? `AniList preencheu ${counted} ${counted === 1 ? 'temporada' : 'temporadas'} com episódios cadastrados.`
+          : 'O AniList ainda não tem quantidades disponíveis. Você pode preencher manualmente.';
+        if (seasons.length < currentSeason({ season: seasonInput.value })) feedback.textContent += ' Confira a temporada atual antes de salvar.';
+      } catch {
+        if (request === seasonProgressRequest) feedback.textContent = 'Não foi possível consultar o AniList. Você pode preencher os dados manualmente.';
+      } finally {
+        if (request === seasonProgressRequest) button.disabled = false;
+        updateRegistrationLookup(lookup, result, true, warning);
+      }
+    }
+
+    function getAnimeWatchProgress(anime) {
+      const progress = { episodes: 0, minutes: 0, covered: 0, missingSeasons: 0 };
+      if (anime.deleted || !listFilters.has(anime.status) || anime.status === 'assistir') return progress;
+      const episode = normalizeEpisodeCount(anime.episode);
+      const duration = normalizeEpisodeDuration(anime.episodeDuration);
+      const season = Math.max(1, parseInt(anime.season) || 1);
+      if (!anime.seasonProgress) {
+        return { ...progress, episodes: episode, minutes: episode * duration, covered: duration ? episode : 0 };
+      }
+
+      const currentDuration = normalizeEpisodeDuration(anime.seasonProgress[season]?.duration) || (season === 1 ? duration : 0);
+      const coveredCurrent = currentDuration ? Math.min(episode, seasonEpisodeLimit(anime, season) || episode) : 0;
+      progress.episodes = episode;
+      progress.minutes = coveredCurrent * currentDuration;
+      progress.covered = coveredCurrent;
+      progress.missingSeasons = season - 1;
+      for (const [number, entry] of Object.entries(anime.seasonProgress)) {
+        if (!normalizeEpisodeCount(number) || Number(number) >= season) continue;
+        const count = normalizeEpisodeCount(entry?.episodes);
+        if (!count) continue;
+        const previousDuration = normalizeEpisodeDuration(entry.duration) || (number === '1' ? duration : 0);
+        progress.episodes += count;
+        progress.minutes += count * previousDuration;
+        if (previousDuration) progress.covered += count;
+        progress.missingSeasons--;
+      }
+      return progress;
+    }
+
+    function formatWatchTime(minutes) {
+      if (!minutes) return '';
+      const rounded = Math.max(1, Math.round(minutes));
+      const hours = Math.floor(rounded / 60);
+      const remainder = rounded % 60;
+      return [hours ? `${formatCount(hours)} h` : '', remainder ? `${remainder} min` : ''].filter(Boolean).join(' ');
+    }
+
+    function renderProfileStats() {
+      const dialog = document.getElementById('profileStatsDialog');
+      let completed = 0;
+      let episodes = 0;
+      let covered = 0;
+      let minutes = 0;
+      let missing = 0;
+      let incomplete = 0;
+      for (const anime of animes) {
+        if (!anime.deleted && anime.status === 'concluido') completed++;
+        const progress = getAnimeWatchProgress(anime);
+        episodes += progress.episodes;
+        covered += progress.covered;
+        minutes += progress.minutes;
+        if (!anime.seasonProgress && progress.covered < progress.episodes) missing++;
+        if (progress.missingSeasons || (anime.seasonProgress && progress.covered < progress.episodes)) incomplete++;
+      }
+      const values = {
+        completed: formatCount(completed),
+        episodes: formatCount(episodes),
+        time: formatWatchTime(minutes) || '—',
+        average: covered ? `${formatCount(Math.round(minutes / covered))} min` : '—'
+      };
+      for (const [key, value] of Object.entries(values)) dialog.querySelector(`[data-stat="${key}"]`).textContent = value;
+      const coverage = episodes
+        ? `A estimativa usa a duração de ${formatCount(covered)} de ${formatCount(episodes)} episódios registrados.`
+        : 'Os números aparecem conforme você registra episódios e conclui animes.';
+      dialog.querySelector('[data-stat-coverage]').textContent = incomplete
+        ? `${coverage} Há dados de temporadas pendentes em ${formatCount(incomplete)} título(s).`
+        : coverage;
+      const fill = dialog.querySelector('[data-fill-durations]');
+      fill.hidden = !missing && !fillingProfileDurations;
+      fill.disabled = fillingProfileDurations;
+    }
+
+    function openProfileStats() {
+      const dialog = document.getElementById('profileStatsDialog');
+      if (!fillingProfileDurations) dialog.querySelector('[data-profile-progress]').hidden = true;
+      renderProfileStats();
+      dialog.showModal();
+    }
+
+    async function fillProfileDurations() {
+      if (fillingProfileDurations) return;
+      const status = document.querySelector('[data-profile-progress]');
+      status.hidden = false;
+      if (!navigator.onLine) {
+        status.textContent = 'Conecte-se à internet para buscar as durações.';
+        return;
+      }
+      const pending = animes
+        .filter(anime => !anime.seasonProgress && getAnimeWatchProgress(anime).episodes && !normalizeEpisodeDuration(anime.episodeDuration))
+        .map(({ id, title, malId }) => ({ id, title, malId }));
+      fillingProfileDurations = true;
+      renderProfileStats();
+      let found = 0;
+      try {
+        for (const [index, anime] of pending.entries()) {
+          if (!navigator.onLine) break;
+          status.textContent = `Consultando ${index + 1} de ${pending.length} títulos…`;
+          const details = await fetchAnimeDetails(anime);
+          saveEpisodeDuration(anime, details?.duration);
+          const current = animes.find(entry => entry.id === anime.id && !entry.deleted);
+          if (current && current.title === anime.title && normalizeEpisodeDuration(current.episodeDuration)) found++;
+        }
+      } finally {
+        fillingProfileDurations = false;
+        renderProfileStats();
+        status.textContent = found === pending.length ? 'Durações atualizadas.' :
+          found ? `Duração encontrada para ${found} de ${pending.length} títulos.` : 'Nenhuma duração encontrada nesta busca.';
+      }
+    }
+
+    function saveEpisodeDuration(reference, minutes) {
+      const duration = normalizeEpisodeDuration(minutes);
+      if (!duration) return false;
+      const anime = animes.find(entry => entry.id === reference.id && !entry.deleted);
+      if (!anime || anime.title !== reference.title || anime.malId !== reference.malId ||
+        normalizeEpisodeDuration(anime.episodeDuration)) return false;
+      anime.episodeDuration = duration;
+      saveData();
+      updateInspectorProgress(anime);
+      if (document.getElementById('profileStatsDialog').open) renderProfileStats();
+      return true;
     }
 
     function getEmptyTitle(t) { return { acompanhando: 'Nenhum anime aqui', assistir: 'Backlog vazio', esperando: 'Nenhum em espera', concluido: 'Nenhum concluído ainda', dropado: 'Nenhum dropado' }[t]; }
@@ -10665,9 +11471,21 @@
       card.id = 'card-' + anime.id;
       card.tabIndex = 0;
       card.setAttribute('aria-label', anime.title);
+      if (anime.id === selectedAnimeId) card.setAttribute('aria-current', 'true');
+      card.addEventListener('click', event => {
+        if (event.target.closest('button, input, select, a, label')) return;
+        if (desktopLayout.matches || event.target.closest('.card-cover, .completed-content')) {
+          activateAnimeCard(anime.id);
+        }
+      });
       card.addEventListener('keydown', event => {
-        if (event.target !== card || event.key !== 'Enter') return;
-        openModal(anime.id);
+        if (event.key === 'Enter' && event.target.matches('.counter-input')) {
+          event.target.blur();
+          return;
+        }
+        if (event.target !== card || (event.key !== 'Enter' && event.key !== ' ')) return;
+        event.preventDefault();
+        activateAnimeCard(anime.id, true);
       });
       const sInfo = STATUS_MAP[anime.status];
       const isWatching = anime.status === 'acompanhando';
@@ -10719,12 +11537,14 @@
       </div>` : '';
 
       const readonly = !isWatching ? ' readonly' : '';
+      const autoEpisodes = usesTotalEpisodeCounter(anime);
+      const episodeLabel = autoEpisodes ? 'Episódios vistos' : anime.seasonProgress ? 'Ep. na temporada' : 'Episódio';
       const metricCount = isBacklog ? 0 : 1 + (hasSeason ? 1 : 0) + (hasManga ? 1 : 0);
-      const seasonRow = !isBacklog && hasSeason ? `<div class="counter-row counter-season">
+      const seasonRow = !isBacklog && hasSeason ? `<div class="counter-row counter-season"${anime.seasonProgress ? ' data-auto-season' : ''}>
     <span class="counter-label">${isCompleted ? 'Temporadas vistas' : 'Temporada'}</span>
-    <button class="counter-btn" type="button" aria-label="Diminuir temporada de ${escHtml(anime.title)}" onclick="changeValue('${anime.id}','season',-1)">−</button>
-    <input class="counter-input" aria-label="Temporada atual de ${escHtml(anime.title)}" type="number" value="${anime.season}" min="1" data-field="season" onchange="updateField('${anime.id}','season',this.value)"${readonly}>
-    <button class="counter-btn" type="button" aria-label="Aumentar temporada de ${escHtml(anime.title)}" onclick="changeValue('${anime.id}','season',1)">+</button>
+    <button class="counter-btn" type="button" ${anime.seasonProgress ? 'disabled' : ''} aria-label="Diminuir temporada de ${escHtml(anime.title)}" onclick="changeValue('${anime.id}','season',-1)">−</button>
+    <input class="counter-input" aria-label="Temporada atual de ${escHtml(anime.title)}" type="number" value="${anime.season}" min="1" data-field="season" onchange="updateField('${anime.id}','season',this.value)"${anime.seasonProgress ? ' readonly' : readonly}>
+    <button class="counter-btn" type="button" ${anime.seasonProgress ? 'disabled' : ''} aria-label="Aumentar temporada de ${escHtml(anime.title)}" onclick="changeValue('${anime.id}','season',1)">+</button>
   </div>` : '';
       const chapterRow = !isBacklog && hasManga ? `<div class="counter-row counter-chapter">
     <span class="counter-label">${isCompleted ? 'Capítulos lidos' : 'Capítulo'}</span>
@@ -10733,9 +11553,9 @@
     <button class="counter-btn" type="button" aria-label="Aumentar capítulo de ${escHtml(anime.title)}" onclick="changeValue('${anime.id}','chapter',1)">+</button>
   </div>` : '';
       const episodeRow = !isBacklog ? `<div class="counter-row counter-episode">
-    <span class="counter-label">${isCompleted ? 'Episódios vistos' : 'Episódio'}</span>
+    <span class="counter-label" data-episode-label>${episodeLabel}</span>
     <button class="counter-btn" type="button" aria-label="Diminuir episódio de ${escHtml(anime.title)}" onclick="changeValue('${anime.id}','episode',-1)">−</button>
-    <input class="counter-input" aria-label="Episódio atual de ${escHtml(anime.title)}" type="number" value="${anime.episode}" min="0" data-field="episode" onchange="updateField('${anime.id}','episode',this.value)"${readonly}>
+    <input class="counter-input" aria-label="${episodeLabel} de ${escHtml(anime.title)}" type="number" value="${episodeCounterValue(anime)}" min="0" data-field="episode" onchange="updateField('${anime.id}','episode',this.value)"${readonly}>
     <button class="counter-btn" type="button" aria-label="Aumentar episódio de ${escHtml(anime.title)}" onclick="changeValue('${anime.id}','episode',1)">+</button>
   </div>` : '';
       const selectEl = `<select class="status-select" aria-label="Alterar status de ${escHtml(anime.title)}" onchange="updateStatus('${anime.id}', this.value)" onblur="finishStatusEdit(this)" onkeydown="if(event.key === 'Escape') finishStatusEdit(this)">
@@ -10745,7 +11565,7 @@
 
       if (isCompleted) {
         const completionMetrics = [
-          { label: Number(anime.episode) === 1 ? 'episódio' : 'episódios', value: anime.episode },
+          { label: episodeCounterValue(anime) === 1 ? 'episódio' : 'episódios', value: episodeCounterValue(anime) },
           ...(hasSeason ? [{ label: Number(anime.season) === 1 ? 'temporada' : 'temporadas', value: anime.season }] : []),
           ...(hasManga ? [{ label: Number(anime.chapter) === 1 ? 'capítulo' : 'capítulos', value: anime.chapter }] : [])
         ].map(metric => `<div class="completion-metric">
@@ -10755,11 +11575,11 @@
 
         const completedDate = formatLongDate(anime.concludedAt);
         card.innerHTML = `
-    <div class="card-cover"${coverStyle} onclick="openModal('${anime.id}')" title="Clique para editar">
+    <div class="card-cover"${coverStyle}>
       ${coverHTML}
       <div class="card-cover-placeholder" ${placeholderStyle}>${PLACEHOLDER_SVG}</div>
     </div>
-    <div class="completed-content" onclick="openModal('${anime.id}')" title="Clique para editar">
+    <div class="completed-content">
       <div class="completed-title">${escHtml(anime.title)}</div>
       <div class="completion-date">
         <span>Concluído</span>
@@ -10773,7 +11593,7 @@
       }
 
       card.innerHTML = `
-    <div class="card-cover"${coverStyle} onclick="openModal('${anime.id}')" title="Clique para editar">
+    <div class="card-cover"${coverStyle}>
       ${coverHTML}
       <div class="card-cover-placeholder" ${placeholderStyle}>${PLACEHOLDER_SVG}</div>
       ${genreOverlayHTML}
@@ -10786,9 +11606,15 @@
         ${isBacklog ? `<div class="card-mobile-metadata">${platformsMobileHTML}${genresMobileHTML}</div>` : ''}
       </div>
       ${!isBacklog ? `<div class="card-counters metric-count-${metricCount}">${seasonRow}${episodeRow}${chapterRow}</div>` : ''}
+      ${isWatching && anime.seasonProgress ? `<p class="card-season-position">${getSeasonPositionLabel(anime)}</p>` : ''}
+      ${isWatching && anime.seasonProgress ? `<div class="progress-completion card-progress-completion" aria-live="polite">${getProgressCompletionMarkup(anime)}</div>` : ''}
       ${!isBacklog ? `<div class="card-mobile-metadata">${platformsMobileHTML}${genresMobileHTML}</div>` : ''}
       ${selectBlock}
     </div>`;
+      card.querySelector('.card-progress-completion')?.addEventListener('click', event => {
+        const button = event.target.closest('[data-next-status]');
+        if (button) updateStatus(anime.id, button.dataset.nextStatus);
+      });
       return card;
     }
     function escHtml(str) { return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
@@ -10809,23 +11635,48 @@
     function saveAnime() {
       const name = document.getElementById('inputName').value.trim();
       if (!name) return showToast('Digite o nome do anime.');
+      if (!editingId && hasRegistrationLookupsPending()) return;
+      if (!editingId && !registrationLookups.get('catalog')?.finished) {
+        searchAnimeImage();
+        return;
+      }
       const epVal = document.getElementById('inputEpisode').value;
       const chVal = document.getElementById('inputChapter').value;
       const seVal = document.getElementById('inputSeason').value;
       const status = document.getElementById('inputStatus').value;
       const imgUrl = document.getElementById('inputImage').value.trim() || fetchedImageUrl || '';
+      const useSeasonProgress = document.getElementById('seasonProgressEnabled').checked;
+      const seasonProgress = useSeasonProgress && Object.keys(seasonProgressDraft).length ? seasonProgressDraft : undefined;
+      const season = seVal !== '' ? parseInt(seVal) : (seasonProgress ? 1 : null);
+      const position = { season, episode: epVal !== '' ? normalizeEpisodeCount(epVal) : 1, seasonProgress };
+      if (seasonProgress) applyAutomaticEpisodes(position, position.episode, currentSeason(position));
+      const newEntry = !editingId;
+      const pendingCatalog = seasonSuggestion?.title === name ? seasonSuggestion.promise : null;
+      let savedAnime;
 
       if (editingId) {
         const anime = animes.find(a => a.id === editingId); if (!anime) return;
+        savedAnime = anime;
+        if (useSeasonProgress) delete anime.automaticSeasons;
+        else anime.automaticSeasons = false;
         anime.genres = [...modalGenres];
         anime.platforms = sanitizePlatformList([...modalPlatforms]);
         anime.title = name; anime.image = imgUrl;
         anime.bannerImage = modalBannerUrl || '';
         anime.posterImage = modalPosterUrl || anime.posterImage || '';
+        if (fetchedMalId && anime.malId && Number(fetchedMalId) !== Number(anime.malId)) delete anime.episodeDuration;
+        if (fetchedEpisodeDuration) anime.episodeDuration = fetchedEpisodeDuration;
         anime.malId = fetchedMalId || anime.malId || null;
         anime.coverFocus = normalizeCoverFocus(modalCoverFocus);
-        anime.season = seVal !== '' ? parseInt(seVal) : null;
-        anime.episode = epVal !== '' ? parseInt(epVal) : 1;
+        anime.season = position.season;
+        anime.episode = position.episode;
+        if (seasonProgress) {
+          anime.seasonProgress = seasonProgress;
+          anime.seasonCatalogState = seasonCatalogDraft || undefined;
+        } else {
+          delete anime.seasonProgress;
+          delete anime.seasonCatalogState;
+        }
         anime.chapter = chVal !== '' ? parseInt(chVal) : null;
         if (status === 'concluido' && !anime.concludedAt) anime.concludedAt = now();
         if (status !== 'concluido') anime.concludedAt = null;
@@ -10836,23 +11687,29 @@
         showToast(`${name} atualizado.`);
       } else {
         const ts = now();
-        animes.push({
+        savedAnime = {
           id: genId(), title: name, image: imgUrl,
           bannerImage: modalBannerUrl || '',
           posterImage: modalPosterUrl || imgUrl || '',
           malId: fetchedMalId || null,
+          episodeDuration: fetchedEpisodeDuration || undefined,
           coverFocus: normalizeCoverFocus(modalCoverFocus),
-          season: seVal !== '' ? parseInt(seVal) : null,
-          episode: epVal !== '' ? parseInt(epVal) : 1,
+          season: position.season,
+          automaticSeasons: useSeasonProgress ? undefined : false,
+          seasonProgress,
+          seasonCatalogState: seasonProgress && seasonCatalogDraft || undefined,
+          episode: position.episode,
           chapter: chVal !== '' ? parseInt(chVal) : null,
           genres: [...modalGenres],
           platforms: sanitizePlatformList([...modalPlatforms]),
           status, concludedAt: status === 'concluido' ? ts : null, addedAt: ts, updatedAt: ts
-        });
+        };
+        animes.push(savedAnime);
         showToast(`${name} adicionado.`);
       }
       saveData(); renderAll(); closeModal();
       switchTab(status);
+      if (!newEntry) hydrateAutomaticSeasons(savedAnime, false, pendingCatalog);
     }
 
     function deleteAnime(id) {
@@ -10873,31 +11730,57 @@
     function deleteAnimeFromModal() { if (editingId && deleteAnime(editingId)) closeModal(); }
 
     function updateField(id, field, val) {
-      const anime = animes.find(a => a.id === id); if (!anime) return;
+      const anime = animes.find(a => a.id === id && !a.deleted);
+      if (!anime || (field === 'season' && anime.seasonProgress)) return;
       const num = parseInt(val), min = field === 'season' ? 1 : 0;
-      const value = isNaN(num) ? min : Math.max(min, num);
-      if (anime[field] !== value) {
+      const value = Number.isSafeInteger(num) ? Math.max(min, num) : min;
+      const previous = anime[field];
+      const previousSeason = anime.season;
+      if (field === 'episode' && anime.seasonProgress) {
+        applyAutomaticEpisodes(anime, value, usesTotalEpisodeCounter(anime) ? 1 : currentSeason(anime));
+      } else {
         anime[field] = value;
-        touchAnime(anime); saveData();
-        updateDesktopLibraryContext();
       }
+      if (previous !== anime[field] || previousSeason !== anime.season) {
+        touchAnime(anime); saveData();
+        if (document.getElementById('profileStatsDialog').open) renderProfileStats();
+      }
+      updateInspectorProgress(anime);
       const card = document.getElementById('card-' + id);
-      if (card) card.querySelector(`[data-field="${field}"]`).value = anime[field];
+      const input = card?.querySelector(`[data-field="${field}"]`);
+      if (input) input.value = field === 'episode' ? episodeCounterValue(anime) : anime[field];
+      if (field === 'episode' && anime.seasonProgress && card) {
+        const season = card.querySelector('[data-field="season"]');
+        if (season) season.value = anime.season;
+        const completion = card.querySelector('.card-progress-completion');
+        if (completion) completion.innerHTML = getProgressCompletionMarkup(anime);
+        const position = card.querySelector('.card-season-position');
+        if (position) position.textContent = getSeasonPositionLabel(anime);
+      }
+      if (field === 'episode' && anime.seasonProgress && value > episodeCounterValue(anime)) {
+        showToast('Você chegou ao último episódio cadastrado.');
+      }
+      if (field === 'episode' && anime.status === 'acompanhando' &&
+        automaticSeasonsEnabled(anime) && !anime.seasonProgress) {
+        hydrateAutomaticSeasons(anime);
+      }
     }
     function changeValue(id, field, delta) {
       const anime = animes.find(a => a.id === id); if (!anime) return;
       const min = field === 'season' ? 1 : 0;
-      const cur = parseInt(anime[field]) || min;
+      const cur = field === 'episode' ? episodeCounterValue(anime) : parseInt(anime[field]) || min;
       updateField(id, field, cur + delta);
     }
     function updateStatus(id, newStatus) {
-      const anime = animes.find(a => a.id === id); if (!anime) return;
+      const anime = animes.find(a => a.id === id && !a.deleted);
+      if (!anime || !listFilters.has(newStatus) || anime.status === newStatus) return;
       anime.status = newStatus;
       if (newStatus === 'concluido' && !anime.concludedAt) anime.concludedAt = now();
       if (newStatus !== 'concluido') anime.concludedAt = null;
       touchAnime(anime); saveData(); renderAll();
       switchTab(newStatus);
       showToast('Status atualizado.');
+      if (newStatus === 'acompanhando') hydrateAutomaticSeasons(anime);
     }
 
     function beginStatusEdit(trigger) {
@@ -10929,8 +11812,8 @@
     function buildAnimeHash(list) {
       const normalized = [...list]
         .sort((a, b) => a.id.localeCompare(b.id))
-        .map(({ id, title, status, episode, chapter, season, image, updatedAt, concludedAt, deleted, genres, platforms, bannerImage, posterImage, malId, coverFocus }) =>
-          ({ id, title, status, episode, chapter, season, image, updatedAt, concludedAt, deleted, genres, platforms: sanitizePlatformList(platforms), bannerImage, posterImage, malId, coverFocus }));
+        .map(({ id, title, status, episode, chapter, season, image, updatedAt, concludedAt, deleted, genres, platforms, bannerImage, posterImage, malId, coverFocus, episodeDuration, seasonProgress, seasonCatalogState, automaticSeasons }) =>
+          ({ id, title, status, episode, chapter, season, image, updatedAt, concludedAt, deleted, genres, platforms: sanitizePlatformList(platforms), bannerImage, posterImage, malId, coverFocus, episodeDuration: normalizeEpisodeDuration(episodeDuration) || undefined, seasonProgress, seasonCatalogState, automaticSeasons }));
       return JSON.stringify(normalized);
     }
     function hasUnpushedChanges() { return buildAnimeHash(animes) !== (localStorage.getItem(LAST_HASH_KEY) || ''); }
@@ -11374,14 +12257,29 @@
       clearTimeout(nameInputTimer);
       searchRequestSeq += 1;
       editingId = id;
+      registrationLookups.clear();
       const isEdit = !!id;
       const anime = isEdit ? animes.find(a => a.id === id) : null;
       document.getElementById('modalTitle').textContent = isEdit ? 'Editar Anime' : 'Novo Anime';
       document.getElementById('modalConfirmBtn').textContent = isEdit ? 'Salvar' : 'Adicionar';
       document.getElementById('modalDeleteBtn').style.display = isEdit ? 'inline-flex' : 'none';
       document.getElementById('inputName').value = anime?.title ?? '';
+      updateRegistrationLookups();
       document.getElementById('inputSeason').value = anime?.season ?? '';
       document.getElementById('inputEpisode').value = anime?.episode ?? '';
+      seasonProgressRequest++;
+      seasonProgressDraft = { ...(anime?.seasonProgress || {}) };
+      seasonCatalogDraft = anime?.seasonCatalogState || '';
+      seasonProgressRows = 1;
+      seasonEpisodeBeforeManual = null;
+      seasonSuggestion = null;
+      document.getElementById('seasonProgressManual').open = false;
+      document.getElementById('seasonProgressEnabled').checked = automaticSeasonsEnabled(anime);
+      document.getElementById('seasonProgressFetch').disabled = false;
+      document.getElementById('seasonProgressFeedback').textContent = anime?.seasonProgress
+        ? 'Os dados de temporadas estão salvos neste anime.'
+        : '';
+      updateSeasonProgressEditor();
       document.getElementById('inputChapter').value = anime?.chapter ?? '';
       document.getElementById('inputImage').value = anime?.image ?? '';
       document.getElementById('inputStatus').value = anime?.status ?? 'assistir';
@@ -11389,6 +12287,7 @@
       modalBannerUrl = anime?.bannerImage || '';
       modalPosterUrl = anime?.posterImage || anime?.image || '';
       fetchedMalId = anime?.malId || null;
+      fetchedEpisodeDuration = 0;
       modalCoverFocus = normalizeCoverFocus(anime?.coverFocus);
       modalGenres = anime?.genres ? [...anime.genres] : [];
       modalPlatforms = new Set(sanitizePlatformList(anime?.platforms || []));
@@ -11403,17 +12302,20 @@
       const backdrop = document.getElementById('modalBackdrop');
       backdrop.classList.add('open');
       requestAnimationFrame(() => backdrop.classList.add('visible'));
+      if (anime && automaticSeasonsEnabled(anime) && !anime.seasonProgress) suggestSeasonProgress();
       if (isEdit && anime?.image && !anime?.bannerImage && navigator.onLine) {
         searchAniListBanner(anime.malId, anime.title);
       }
     }
 
     function closeModal() {
+      seasonProgressRequest++;
       clearTimeout(modalCloseTimer);
       clearTimeout(nameInputTimer);
       searchRequestSeq += 1; // invalida buscas pendentes ao fechar
       const backdrop = document.getElementById('modalBackdrop');
       backdrop.classList.remove('visible');
+      registrationLookups.clear();
       if (document.activeElement) document.activeElement.blur();
       modalCloseTimer = setTimeout(() => { backdrop.classList.remove('open'); editingId = null; }, 400);
     }
@@ -11553,8 +12455,13 @@
     function handleSettingsBackdrop(e) { if (e.target === document.getElementById('settingsBackdrop')) closeSettings(); }
     document.addEventListener('keydown', e => {
       if (e.key !== 'Escape') return;
+      if (document.getElementById('profileStatsDialog').open) return;
       if (openFilterTab) {
         toggleFilterPanel(openFilterTab);
+        return;
+      }
+      if (desktopLayout.matches && selectedAnimeId && !document.querySelector('.modal-backdrop.open')) {
+        closeDesktopInspector();
         return;
       }
       closeSearch();
@@ -11564,6 +12471,58 @@
       closePlatformPickerModal();
       closeDeviceConflictModal();
     });
+
+    const registrationLookups = new Map();
+
+    function hasRegistrationLookupsPending() {
+      return [...registrationLookups.values()].some(lookup => !lookup.finished);
+    }
+
+    function updateRegistrationLookups() {
+      const button = document.getElementById('modalConfirmBtn');
+      const pending = hasRegistrationLookupsPending();
+      const hasTitle = Boolean(document.getElementById('inputName').value.trim());
+      button.disabled = !editingId && (pending || !hasTitle);
+      button.textContent = editingId ? 'Salvar' : pending ? 'Buscando dados…' : 'Adicionar';
+
+      const summary = document.getElementById('registrationLookups');
+      summary.hidden = Boolean(editingId) || !registrationLookups.size;
+      if (summary.hidden) return;
+      const hasWarning = [...registrationLookups.values()].some(lookup => lookup.warning);
+      document.getElementById('registrationLookupTitle').textContent = pending ? 'Consultas do cadastro' :
+        hasWarning ? 'Você pode adicionar com os dados disponíveis' : 'Consultas encerradas';
+      const steps = document.getElementById('registrationLookupSteps');
+      steps.replaceChildren();
+      for (const lookup of registrationLookups.values()) {
+        const row = document.createElement('li');
+        row.dataset.state = !lookup.finished ? 'pending' : lookup.warning ? 'warning' : 'done';
+        const marker = document.createElement('span');
+        marker.setAttribute('aria-hidden', 'true');
+        marker.textContent = !lookup.finished ? '↻' : lookup.warning ? '!' : '✓';
+        const label = document.createElement('span');
+        label.textContent = lookup.message;
+        row.append(marker, label);
+        steps.append(row);
+      }
+    }
+
+    function startRegistrationLookup(key, message) {
+      const lookup = { key, message, finished: false };
+      registrationLookups.set(key, lookup);
+      updateRegistrationLookups();
+      return lookup;
+    }
+
+    function updateRegistrationLookup(lookup, message, finished = false, warning = false) {
+      if (registrationLookups.get(lookup.key) !== lookup) return;
+      Object.assign(lookup, { message, finished, warning });
+      updateRegistrationLookups();
+    }
+
+    function clearRegistrationLookup(key) {
+      registrationLookups.delete(key);
+      updateRegistrationLookups();
+    }
 
     // ── BUSCA DE IMAGEM ──
     function setFetchStatus(type, msg) {
@@ -11653,26 +12612,81 @@
       return task;
     }
 
-    async function fetchAniListMedia(malId, title) {
+    async function queryAniListMedia(query, variables) {
       try {
-        const byMalId = Number.isFinite(Number(malId)) && Number(malId) > 0;
-        const mediaFields = 'idMal genres bannerImage description(asHtml: false) coverImage { extraLarge large } externalLinks { site url type }';
-        const query = byMalId
-          ? `query ($idMal: Int) { Media(idMal: $idMal, type: ANIME) { ${mediaFields} } }`
-          : `query ($search: String) { Media(search: $search, type: ANIME) { ${mediaFields} } }`;
-        const variables = byMalId ? { idMal: Number(malId) } : { search: title };
         const response = await enqueueAniList(() => fetchWithTimeout('https://graphql.anilist.co', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
           body: JSON.stringify({ query, variables })
         }, API_TIMEOUT_MS));
         if (!response.ok) return null;
-        const media = (await response.json()).data?.Media;
-        return media || { idMal: null, bannerImage: '', notFound: true };
+        return (await response.json()).data?.Media || null;
       } catch { return null; }
     }
 
-    // Kitsu entra só se o AniList não achar nada. É CORS-friendly e raramente fica fora.
+    function fetchAniListMedia(malId, title) {
+      const mediaFields = 'idMal genres bannerImage duration description(asHtml: true) coverImage { extraLarge large } externalLinks { site url type }';
+      return normalizeEpisodeCount(malId)
+        ? queryAniListMedia(`query ($idMal: Int!) { Media(idMal: $idMal, type: ANIME) { ${mediaFields} } }`, { idMal: Number(malId) })
+        : queryAniListMedia(`query ($search: String!) { Media(search: $search, type: ANIME) { ${mediaFields} } }`, { search: title });
+    }
+
+    async function fetchAniListSeasons(malId, title) {
+      const fields = 'id format status(version: 2) episodes duration nextAiringEpisode { episode } relations { edges { relationType node { id type format } } }';
+      const lookup = (field, type, value) => queryAniListMedia(
+        `query ($value: ${type}!) { Media(${field}: $value, type: ANIME) { ${fields} } }`, { value }
+      );
+      const formats = new Set(['TV', 'TV_SHORT', 'ONA']);
+      const related = (media, relation) => (media.relations?.edges || []).filter(edge =>
+        edge.relationType === relation && edge.node?.type === 'ANIME' && formats.has(edge.node.format));
+      const anchor = normalizeEpisodeCount(malId)
+        ? await lookup('idMal', 'Int', Number(malId))
+        : await lookup('search', 'String', title);
+      const uncertain = { seasons: [], state: 'partial' };
+      if (!anchor || !formats.has(anchor.format)) return uncertain;
+
+      const seasons = [anchor];
+      const seen = new Set([anchor.id]);
+      const limit = 12;
+      let previous = related(anchor, 'PREQUEL');
+      while (previous.length) {
+        if (previous.length !== 1 || seasons.length >= limit || seen.has(previous[0].node.id)) return uncertain;
+        const media = await lookup('id', 'Int', previous[0].node.id);
+        if (!media) return uncertain;
+        seen.add(media.id);
+        seasons.unshift(media);
+        previous = related(media, 'PREQUEL');
+      }
+
+      let next = related(anchor, 'SEQUEL');
+      while (seasons.length < limit && next.length === 1 && !seen.has(next[0].node.id)) {
+        const media = await lookup('id', 'Int', next[0].node.id);
+        if (!media) break;
+        seen.add(media.id);
+        seasons.push(media);
+        next = related(media, 'SEQUEL');
+        if (media.status === 'NOT_YET_RELEASED') break;
+      }
+
+      const last = seasons.at(-1);
+      const airing = last.status === 'RELEASING' || last.status === 'NOT_YET_RELEASED';
+      return {
+        state: airing ? 'airing' : !next.length && last.status === 'FINISHED' ? 'complete' : 'partial',
+        seasons: seasons.map(media => {
+          const scheduled = normalizeEpisodeCount(media.nextAiringEpisode?.episode);
+          const total = normalizeEpisodeCount(media.episodes);
+          let availableEpisodes = total;
+          if (media.status === 'RELEASING') {
+            availableEpisodes = scheduled > 1 ? Math.min(total || scheduled - 1, scheduled - 1) : 0;
+          } else if (media.status === 'NOT_YET_RELEASED') {
+            availableEpisodes = 0;
+          }
+          return { availableEpisodes, duration: media.duration };
+        })
+      };
+    }
+
+    // Kitsu fornece a alternativa quando o AniList não retorna o título.
     async function fetchKitsuMedia(title) {
       try {
         const url = `https://kitsu.io/api/edge/anime?filter[text]=${encodeURIComponent(title)}&page[limit]=1&include=genres`;
@@ -11689,6 +12703,7 @@
         return {
           idMal: null,
           description: attrs.synopsis || attrs.description || '',
+          duration: attrs.episodeLength,
           genres,
           bannerImage: attrs.coverImage?.large || attrs.coverImage?.original || '',
           coverImage: {
@@ -11715,6 +12730,7 @@
     function metadataFromMedia(media) {
       return {
         malId: media.idMal || null,
+        episodeDuration: normalizeEpisodeDuration(media.duration) || undefined,
         genres: media.genres || [],
         platforms: platformsFromAniList(media),
         bannerImage: media.bannerImage || '',
@@ -11740,9 +12756,66 @@
       return null;
     }
 
+    function parseJikanDuration(text) {
+      const hours = text?.match(/(\d+)\s*hr/i)?.[1] || 0;
+      const minutes = text?.match(/(\d+)\s*min/i)?.[1] || 0;
+      return normalizeEpisodeDuration(Number(hours) * 60 + Number(minutes));
+    }
+
+    function normalizeSynopsis(value) {
+      if (typeof value !== 'string') return '';
+      const text = value
+        .replace(/<br\s*\/?\s*>/gi, '\n')
+        .replace(/<\/(p|div|li)>\s*/gi, '\n\n')
+        .replace(/<[^>]*>/g, '')
+        .replace(/\n{3,}/g, '\n\n');
+      const decoder = document.createElement('textarea');
+      decoder.innerHTML = text.replace(/</g, '&lt;');
+      return decoder.value.trim();
+    }
+
+    function fetchAnimeDetails({ malId, title }) {
+      const key = `${malId || ''}:${cacheKeyForTitle(title)}`;
+      if (animeDetailRequests.has(key)) return animeDetailRequests.get(key);
+      if (!navigator.onLine) return Promise.resolve(null);
+
+      const request = (async () => {
+        const byId = malId ? await fetchAniListMedia(malId, title) : null;
+        const media = byId && !byId.notFound ? byId : await fetchMediaByName(title);
+        const match = media && (!malId || !media.idMal || Number(media.idMal) === Number(malId));
+        const details = {
+          synopsis: match ? normalizeSynopsis(media.description) : '',
+          duration: match ? normalizeEpisodeDuration(media.duration) : 0
+        };
+        const matchedId = Number(malId || (match && media.idMal));
+        if ((!details.synopsis || !details.duration) && Number.isSafeInteger(matchedId) && matchedId > 0) {
+          try {
+            const response = await fetchJikan(`https://api.jikan.moe/v4/anime/${matchedId}`);
+            const data = (await response.json()).data;
+            if (!details.synopsis) details.synopsis = normalizeSynopsis(data?.synopsis);
+            if (!details.duration) details.duration = parseJikanDuration(data?.duration);
+          } catch { /* Mantém os detalhes encontrados na primeira fonte. */ }
+        }
+        return details;
+      })().catch(() => null).then(details => {
+        if (!details?.synopsis || !details?.duration) animeDetailRequests.delete(key);
+        return details;
+      });
+      animeDetailRequests.set(key, request);
+      return request;
+    }
+
     // Busca plataformas no Jikan em segundo plano, sem bloquear a interface.
     async function enrichPlatformsFromJikan(malId, requestId) {
-      if (!malId || !jikanIsAvailable()) return;
+      if (!malId) {
+        const lookup = startRegistrationLookup('platforms', 'Verificando plataformas disponíveis…');
+        const count = modalPlatforms.size;
+        updateRegistrationLookup(lookup, count ? `Plataformas · ${count} disponíveis` : 'Plataformas · sem dados no catálogo', true, !count);
+        return;
+      }
+      const lookup = startRegistrationLookup('platforms', 'Plataformas · consultando Jikan…');
+      let result = 'Plataformas · consulta ao Jikan indisponível';
+      let warning = true;
       try {
         const res = await fetchJikan(`https://api.jikan.moe/v4/anime/${malId}/streaming`);
         if (requestId !== undefined && requestId !== searchRequestSeq) return;
@@ -11755,10 +12828,15 @@
           const norm = normalizePlatform(sp.name);
           if (norm.slug && !seen.has(norm.label)) { seen.add(norm.label); found.push(norm.label); }
         });
-        if (!found.length) return;
         found.forEach(p => modalPlatforms.add(p));
         renderModalPlatforms();
-      } catch { /* Jikan é apenas enriquecimento opcional */ }
+        result = modalPlatforms.size ? `Plataformas · ${modalPlatforms.size} disponíveis` : 'Plataformas · nenhuma encontrada';
+        warning = false;
+      } catch {
+        if (modalPlatforms.size) result = 'Plataformas do catálogo mantidas · Jikan indisponível';
+      } finally {
+        updateRegistrationLookup(lookup, result, true, warning);
+      }
     }
 
     async function searchAniListBanner(malId, title) {
@@ -11767,6 +12845,7 @@
         const media = await fetchAniListMedia(malId, title);
         if (!media || media.notFound || requestId !== searchRequestSeq) return '';
         fetchedMalId = media.idMal || fetchedMalId || null;
+        fetchedEpisodeDuration = normalizeEpisodeDuration(media.duration);
         modalPosterUrl = media.coverImage?.extraLarge || media.coverImage?.large || modalPosterUrl || '';
         if (media.bannerImage) {
           modalBannerUrl = media.bannerImage;
@@ -11781,11 +12860,20 @@
     function onNameInput() {
       clearTimeout(nameInputTimer);
       searchRequestSeq += 1; // descarta qualquer busca anterior ainda em andamento
+      seasonProgressRequest++;
+      seasonSuggestion = null;
+      document.getElementById('seasonProgressFetch').disabled = false;
       fetchedImageUrl = '';
       if (!editingId) {
+        seasonProgressDraft = {};
+        seasonCatalogDraft = '';
+        seasonProgressRows = 1;
+        document.getElementById('seasonProgressFeedback').textContent = '';
+        updateSeasonProgressEditor();
         modalBannerUrl = '';
         modalPosterUrl = '';
         fetchedMalId = null;
+        fetchedEpisodeDuration = 0;
         const preview = document.getElementById('imgPreview');
         if (preview) { preview.classList.remove('visible'); preview.src = ''; }
         updateCoverFramingPreview();
@@ -11793,65 +12881,88 @@
       const name = document.getElementById('inputName').value.trim();
       document.getElementById('coverFocusTitle').textContent = name || 'Anime';
       setFetchStatus('hidden', '');
+      registrationLookups.clear();
+      if (!editingId && name) startRegistrationLookup('catalog', 'Busca pelo título em instantes…');
+      else updateRegistrationLookups();
       if (!name) return;
-      nameInputTimer = setTimeout(() => searchAnimeImage(), 900);
+      nameInputTimer = setTimeout(searchAnimeImage, 900);
     }
     async function searchAnimeImage() {
       clearTimeout(nameInputTimer);
-      if (!navigator.onLine) return setFetchStatus('error', 'Sem internet para buscar capa.');
       const name = document.getElementById('inputName').value.trim();
-      if (!name || document.getElementById('inputImage').value.trim() || editingId) return;
-      const requestId = ++searchRequestSeq;
-      setFetchStatus('loading', 'Buscando capa...');
+      if (!name) return;
+      if (seasonSuggestion?.title !== name && !Object.keys(seasonProgressDraft).length) suggestSeasonProgress();
+      if (editingId) return;
 
-      // AniList é a fonte principal e Kitsu entra como reserva.
-      const media = await fetchMediaByName(name);
-      if (requestId !== searchRequestSeq) return;
-      const poster = media?.coverImage?.extraLarge || media?.coverImage?.large || '';
-      if (poster) {
-        fetchedImageUrl = poster;
+      const running = registrationLookups.get('catalog');
+      if (running?.title === name) return;
+      const lookup = startRegistrationLookup('catalog', 'Capa e metadados · consultando AniList e Kitsu…');
+      lookup.title = name;
+      const requestId = ++searchRequestSeq;
+      let result = 'Capa e metadados · não encontrados';
+      let warning = true;
+      try {
+        if (!navigator.onLine) {
+          setFetchStatus('error', 'Sem conexão para buscar dados.');
+          result = 'Capa e metadados · sem conexão';
+          return;
+        }
+        setFetchStatus('loading', 'Buscando capa e metadados…');
+        let media = await fetchMediaByName(name);
+        if (requestId !== searchRequestSeq) return;
+        if (!media) {
+          updateRegistrationLookup(lookup, 'Capa e metadados · consultando Jikan…');
+          const response = await fetchJikan(`https://api.jikan.moe/v4/anime?q=${encodeURIComponent(name)}&limit=1&sfw`);
+          const item = (await response.json()).data?.[0];
+          if (requestId !== searchRequestSeq) return;
+          if (item) {
+            media = {
+              idMal: item.mal_id,
+              duration: parseJikanDuration(item.duration),
+              genres: (item.genres || []).map(genre => genre.name),
+              coverImage: { extraLarge: item.images?.jpg?.large_image_url }
+            };
+          }
+        }
+        if (!media) {
+          setFetchStatus('error', 'Anime não encontrado nas APIs.');
+          return;
+        }
+
         fetchedMalId = media.idMal || null;
-        modalPosterUrl = poster;
-        modalBannerUrl = media.bannerImage || '';
+        fetchedEpisodeDuration = normalizeEpisodeDuration(media.duration);
         modalGenres = media.genres || [];
         modalPlatforms = new Set(platformsFromAniList(media));
+        const customImage = document.getElementById('inputImage').value.trim();
+        const poster = media.coverImage?.extraLarge || media.coverImage?.large || '';
+        if (!customImage) {
+          fetchedImageUrl = poster;
+          modalPosterUrl = poster;
+          modalBannerUrl = media.bannerImage || '';
+          const preview = document.getElementById('imgPreview');
+          preview.src = poster;
+          preview.classList.toggle('visible', Boolean(poster));
+          updateCoverFramingPreview();
+        }
         renderModalGenres();
         renderModalPlatforms();
-        const p = document.getElementById('imgPreview');
-        p.src = poster; p.classList.add('visible');
-        updateCoverFramingPreview();
-        setFetchStatus('success', 'Capa encontrada.');
-        if (media.idMal) enrichPlatformsFromJikan(media.idMal, requestId);
-        return;
-      }
 
-      // Último recurso: Jikan. Se estiver fora do ar, o circuit breaker evita
-      // que as próximas buscas paguem o timeout novamente.
-      try {
-        const res = await fetchJikan(`https://api.jikan.moe/v4/anime?q=${encodeURIComponent(name)}&limit=1&sfw`);
-        const data = await res.json();
-        const item = data.data?.[0];
-        if (requestId !== searchRequestSeq) return;
-        if (item?.images?.jpg?.large_image_url) {
-          fetchedImageUrl = item.images.jpg.large_image_url;
-          fetchedMalId = item.mal_id || null;
-          modalPosterUrl = fetchedImageUrl;
-          modalGenres = (item.genres || []).map(g => g.name);
-          renderModalGenres();
-          const p = document.getElementById('imgPreview');
-          p.src = fetchedImageUrl; p.classList.add('visible');
-          updateCoverFramingPreview();
-          setFetchStatus('success', 'Capa encontrada.');
-          enrichPlatformsFromJikan(item.mal_id, requestId);
-        } else {
-          setFetchStatus('error', 'Capa não encontrada.');
-        }
+        warning = !customImage && !poster;
+        result = warning ? 'Metadados encontrados · capa indisponível' :
+          customImage ? 'Metadados encontrados · capa manual' : 'Capa e metadados encontrados';
+        setFetchStatus('success', result + '.');
+        const streaming = enrichPlatformsFromJikan(media.idMal, requestId);
+        updateRegistrationLookup(lookup, result, true, warning);
+        await streaming;
       } catch {
-        if (requestId === searchRequestSeq) setFetchStatus('error', 'APIs temporariamente indisponíveis.');
+        if (requestId === searchRequestSeq) setFetchStatus('error', 'As APIs de metadados estão indisponíveis.');
+        result = 'Capa e metadados · APIs indisponíveis';
+      } finally {
+        updateRegistrationLookup(lookup, result, true, warning);
       }
     }
     function onImageUrlInput() {
-      searchRequestSeq += 1;
+      if (editingId) searchRequestSeq += 1;
       const url = document.getElementById('inputImage').value.trim();
       const p = document.getElementById('imgPreview');
       modalBannerUrl = '';
@@ -11980,6 +13091,7 @@
         } catch { partial = true; }
         return {
           malId,
+          episodeDuration: parseJikanDuration(item.duration) || undefined,
           genres,
           platforms,
           bannerImage: '',
@@ -12064,6 +13176,9 @@
               posterImage: force && meta.posterImage ? meta.posterImage : anime.posterImage || meta.posterImage || anime.image || '',
               bannerImage: force && meta.bannerImage ? meta.bannerImage : anime.bannerImage || meta.bannerImage || (meta.bannerResolved ? '' : undefined)
             };
+            if (meta.episodeDuration && (!anime.malId || !meta.malId || Number(anime.malId) === Number(meta.malId))) {
+              next.episodeDuration = meta.episodeDuration;
+            }
             if (needsMetadata) {
               next.genres = [...new Set([...(anime.genres || []), ...(meta.genres || [])])];
               next.platforms = sanitizePlatformList([...(anime.platforms || []), ...(meta.platforms || [])]);
@@ -12222,16 +13337,23 @@
       }
       if (meta.bannerResolved) modalBannerUrl = meta.bannerImage || '';
       fetchedMalId = meta.malId || fetchedMalId;
+      fetchedEpisodeDuration = normalizeEpisodeDuration(meta.episodeDuration);
       updateCoverFramingPreview();
     }
 
     async function refreshModalMeta() {
       const name = document.getElementById('inputName').value.trim();
       if (!name) return showToast('Digite o nome do anime primeiro.');
+      clearTimeout(nameInputTimer);
+      if (!editingId && !Object.keys(seasonProgressDraft).length && seasonSuggestion?.title !== name) suggestSeasonProgress();
+      clearRegistrationLookup('platforms');
+      const lookup = startRegistrationLookup('catalog', 'Capa e metadados · atualizando a consulta…');
       const btn = document.getElementById('metaRefreshBtn');
       const requestId = ++searchRequestSeq;
       btn.disabled = true;
       btn.innerHTML = '<div class="spinner" style="width:11px;height:11px;border-width:1.5px;flex-shrink:0"></div> Buscando...';
+      let result = 'Capa e metadados · dados indisponíveis';
+      let warning = true;
       try {
         const meta = await fetchAnimeMetadata(name, { bypassCache: true });
         if (requestId !== searchRequestSeq) return;
@@ -12240,11 +13362,16 @@
           modalPlatforms = new Set(meta.platforms);
           applyMetaArtwork(meta);
           renderModalGenres(); renderModalPlatforms();
-          if (meta.malId) enrichPlatformsFromJikan(meta.malId, requestId);
+          result = 'Metadados atualizados';
+          warning = false;
+          const streaming = enrichPlatformsFromJikan(meta.malId, requestId);
+          updateRegistrationLookup(lookup, result, true);
+          await streaming;
         } else { showToast('Anime não encontrado na API.'); }
       } catch {
         if (requestId === searchRequestSeq) showToast('Erro ao buscar metadados.');
       } finally {
+        updateRegistrationLookup(lookup, result, true, warning);
         btn.disabled = false;
         btn.innerHTML = `<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M23 4v6h-6"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg> Buscar`;
       }
